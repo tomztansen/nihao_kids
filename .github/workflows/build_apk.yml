@@ -35,39 +35,40 @@ jobs:
           mkdir -p /tmp/android_backup
           cp android/app/src/main/AndroidManifest.xml /tmp/android_backup/AndroidManifest.xml
           cp -r android/app/src/main/res /tmp/android_backup/res
-          if [ -f android/key.properties ]; then
-            cp android/key.properties /tmp/android_backup/key.properties
-          fi
-          if [ -f android/upload-keystore.jks ]; then
-            cp android/upload-keystore.jks /tmp/android_backup/upload-keystore.jks
-          fi
-
-          flutter create --platforms=android --org com.example .
+          flutter create --no-pub --platforms=android --org com.example .
 
           cp /tmp/android_backup/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
           cp -r /tmp/android_backup/res/* android/app/src/main/res/
-          if [ -f /tmp/android_backup/key.properties ]; then
-            cp /tmp/android_backup/key.properties android/key.properties
-          fi
-          if [ -f /tmp/android_backup/upload-keystore.jks ]; then
-            cp /tmp/android_backup/upload-keystore.jks android/upload-keystore.jks
-          fi
 
-          sed -i -E 's/id "org\.jetbrains\.kotlin\.android" version "[^"]+"/id "org.jetbrains.kotlin.android" version "2.1.0"/' android/settings.gradle || true
-          if [ -f android/build.gradle ]; then
-            sed -i -E "s/ext\.kotlin_version = '[^']+'/ext.kotlin_version = '2.1.0'/" android/build.gradle || true
-          fi
-
-          python3 tools/configure_signing.py
+          python3 tools/configure_android_release.py
 
       - name: Install Dependencies
         run: flutter pub get
 
-      - name: Build Universal Release APK (For Direct Phone Install)
-        run: flutter build apk --release
+      - name: Test quiz progress and rewards
+        run: flutter test test/quiz_rewards_test.dart
 
-      - name: Build Android App Bundle (AAB for Google Play Store)
-        run: flutter build appbundle --release
+      - name: Build and verify signed APK and AAB
+        env:
+          NIHAO_RELEASE_STORE_B64: ${{ secrets.NIHAO_RELEASE_STORE_B64 }}
+          NIHAO_RELEASE_PASSWORD: ${{ secrets.NIHAO_RELEASE_PASSWORD }}
+          NIHAO_LEGACY_STORE_B64: ${{ secrets.NIHAO_LEGACY_STORE_B64 }}
+          NIHAO_LEGACY_PASSWORD: ${{ secrets.NIHAO_LEGACY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          : "${NIHAO_RELEASE_STORE_B64:?}" "${NIHAO_RELEASE_PASSWORD:?}" "${NIHAO_LEGACY_STORE_B64:?}" "${NIHAO_LEGACY_PASSWORD:?}"
+          umask 077
+          export NIHAO_RELEASE_STORE="$RUNNER_TEMP/nihao-release.p12"
+          export NIHAO_LEGACY_STORE="$RUNNER_TEMP/nihao-legacy.p12"
+          trap 'rm -f "$NIHAO_RELEASE_STORE" "$NIHAO_LEGACY_STORE"' EXIT
+          printf '%s' "$NIHAO_RELEASE_STORE_B64" | base64 --decode > "$NIHAO_RELEASE_STORE"
+          printf '%s' "$NIHAO_LEGACY_STORE_B64" | base64 --decode > "$NIHAO_LEGACY_STORE"
+          unset NIHAO_RELEASE_STORE_B64 NIHAO_LEGACY_STORE_B64
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;35.0.0"
+          flutter build apk --release
+          flutter build appbundle --release
+          python3 tools/sign_release_apk.py "$ANDROID_HOME/build-tools/35.0.0/lib/apksigner.jar" \
+            build/app/outputs/flutter-apk/app-release.apk build/app/outputs/bundle/release/app-release.aab
 
       - name: Upload APK Installer Artifact
         uses: actions/upload-artifact@v4

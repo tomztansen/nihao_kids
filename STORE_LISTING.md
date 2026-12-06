@@ -26,8 +26,8 @@ Belajar bahasa Mandarin kini menjadi petualangan yang ceria, interaktif, dan mud
    * **Penjelajah (SD Kelas 1-3 - 7-9 Tahun):** Jam, hari, pakaian, cuaca, percakapan sehari-hari & persiapan YCT Level 1.
    * **Pendekar YCT (SD Kelas 4-6 - 10-12 Tahun):** Arah, hobi, belanja, wisata, profesi, dan pola kalimat YCT Level 2.
 
-2. 🔊 **Audio Pelafalan Penutur Asli (Native Speaker)**
-   * Dilengkapi suara guru wanita penutur asli Mandarin yang hangat dan jernih.
+2. 🔊 **Audio Pelafalan Mandarin**
+   * Dengarkan pelafalan setiap kata dalam Mandarin standar dengan suara sintetis.
    * Artikulasi nada diatur dengan kecepatan pas agar anak mudah menirukan lafal yang benar.
 
 3. 🎮 **Gamifikasi & Lemari Kostum Panda**

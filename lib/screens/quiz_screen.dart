@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../data/curriculum_data.dart';
 import '../models/models.dart';
 import '../services/admob_service.dart';
 import '../services/audio_service.dart';
@@ -108,23 +109,25 @@ class _QuizScreenState extends State<QuizScreen> {
     }
 
     final prevStars = RewardService().getLessonStars(widget.lesson.id);
-    const level1Ids = ['xx_num1', 'xx_tk_num', 'sd_greetings', 'sd_upper_intro'];
-    final isFirstTimeLevel1 = prevStars == 0 && level1Ids.contains(widget.lesson.id);
+    final isFirstTimeLevel1 =
+        prevStars == 0 && CurriculumData.firstLessonIds.contains(widget.lesson.id);
 
     // Simpan progres ke RewardService secara permanen
-    RewardService().saveLessonProgress(
+    final progressSaved = RewardService().saveLessonProgress(
       lessonId: widget.lesson.id,
       starsEarned: starsEarned,
       nextLessonId: widget.nextLessonId,
     );
 
-    showDialog(
+    bool bonusCredited = false;
+    showDialog<void>(
       context: context,
       barrierDismissible: false,
       builder: (ctx) => ValueListenableBuilder<AppLanguage>(
         valueListenable: loc.languageNotifier,
         builder: (context, lang, _) {
-          return AlertDialog(
+          return StatefulBuilder(builder: (dialogContext, refresh) => AlertDialog(
+            scrollable: true,
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
             contentPadding: const EdgeInsets.all(24),
             content: Column(
@@ -232,9 +235,15 @@ class _QuizScreenState extends State<QuizScreen> {
 
                 // Rewarded Ad Button for bonus stars
                 OutlinedButton.icon(
-                  onPressed: () {
+                  onPressed: bonusCredited ? null : () {
                     AdMobService().showRewardedAd(
-                      onUserEarnedReward: () {
+                      onUserEarnedReward: () async {
+                        if (bonusCredited) return;
+                        bonusCredited = true;
+                        if (dialogContext.mounted) refresh(() {});
+                        await progressSaved;
+                        await RewardService().addStars(2);
+                        if (!context.mounted) return;
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
                             backgroundColor: AppColors.secondaryGreen,
@@ -243,6 +252,7 @@ class _QuizScreenState extends State<QuizScreen> {
                         );
                       },
                       onAdUnavailable: (msg) {
+                        if (!context.mounted) return;
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
                             backgroundColor: Colors.orange.shade800,
@@ -272,28 +282,14 @@ class _QuizScreenState extends State<QuizScreen> {
                   text: loc.t('quiz_back_to_map'),
                   color: AppColors.secondaryGreen,
                   shadowColor: const Color(0xFF2E7D32),
-                  onPressed: () {
-                    Navigator.of(ctx).pop(); // Close completion dialog
-                    _handleExitQuiz();
-                  },
+                  onPressed: () => Navigator.of(ctx).pop(),
                 ),
               ],
             ),
-          );
+          ));
         },
       ),
-    );
-  }
-
-  void _handleExitQuiz() {
-    final adService = AdMobService();
-
-    // Cek apakah iklan otomatis pasca-kuis diizinkan tayang
-    if (adService.canShowAutoAd(lessonId: widget.lesson.id)) {
-      _showChildFriendlyAdTransition();
-    } else {
-      _exitToLessonMap();
-    }
+    ).then((_) => _exitToLessonMap());
   }
 
   void _exitToLessonMap() {
@@ -302,67 +298,6 @@ class _QuizScreenState extends State<QuizScreen> {
     Navigator.of(context).pop(); // Back to lesson map
   }
 
-  void _showChildFriendlyAdTransition() {
-    final loc = LocalizationService();
-
-    // Tampilkan modal transisi ramah anak 1.5 detik (Peringatan & Istirahat minum air)
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (waitCtx) => PopScope(
-        canPop: false,
-        child: AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-          contentPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 28),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const PandaAvatar(
-                size: 80,
-                mood: PandaMood.happy,
-              ),
-              const SizedBox(height: 16),
-              Text(
-                loc.t('water_break_title'),
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.pandaBlack,
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                loc.t('water_break_desc'),
-                textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 13, color: Colors.black54),
-              ),
-              const SizedBox(height: 20),
-              const CircularProgressIndicator(
-                strokeWidth: 3,
-                valueColor: AlwaysStoppedAnimation<Color>(AppColors.secondaryGreen),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-
-    // Tunggu 1.5 detik agar anak bersiap dan tidak kaget, lalu tampilkan iklan
-    Future.delayed(const Duration(milliseconds: 1500), () {
-      if (!mounted) return;
-      Navigator.of(context, rootNavigator: true).pop(); // Tutup modal transisi
-
-      AdMobService().showAutoInterstitialAd(
-        onAdClosed: () {
-          _exitToLessonMap();
-        },
-        onAdUnavailable: (msg) {
-          _exitToLessonMap();
-        },
-      );
-    });
-  }
 
   @override
   Widget build(BuildContext context) {

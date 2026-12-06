@@ -30,6 +30,10 @@ migrate_working_dir/
 /build/
 
 # Android related
+/android/key.properties
+*.jks
+*.keystore
+*.p12
 **/android/**/gradle-wrapper.jar
 **/android/.gradle
 **/android/captures/

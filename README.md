@@ -6,13 +6,13 @@ Aplikasi Android interaktif yang dirancang khusus untuk anak-anak belajar bahasa
 
 ## 🚀 1. Coba Prototipe Interaktif Langsung (Tanpa Setup)
 
-Anda bisa langsung melihat tampilan aplikasi, animasi maskot Panda Bao Bao, suara pengucapan bahasa Mandarin asli, dan mini game kuis saat ini juga:
+Anda bisa langsung melihat tampilan aplikasi, animasi maskot Panda Bao Bao, mendengar audio pelafalan Mandarin, dan mencoba kuis.
 1. Buka folder: D:\PROJECT GMN\nihao\preview\
 2. Klik dua kali berkas **index.html** untuk membukanya di browser (Google Chrome / Microsoft Edge).
 3. Anda dapat langsung:
    - Memilih Grade (TK, SD 1-3, SD 4-6).
    - Menjelajahi Peta Petualangan.
-   - Memutar pengucapan suara Mandarin dengan pelafalan asli (*Speech Synthesis*).
+   - Mendengarkan pelafalan Mandarin dari audio sintetis.
    - Memainkan Kuis Bintang.
    - Menguji simulasi **AdMob Rewarded Video** untuk klaim Bambu & Bintang.
 

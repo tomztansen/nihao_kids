@@ -200,8 +200,8 @@ class LocalizationService {
 
       // SnackBar & Notifications
       'audio_playing': {
-        AppLanguage.id: '🔊 Memutar suara penutur asli:',
-        AppLanguage.en: '🔊 Playing native speaker audio:',
+        AppLanguage.id: '🔊 Memutar pelafalan Mandarin',
+        AppLanguage.en: '🔊 Playing Mandarin pronunciation',
       },
       'ad_buffering': {
         AppLanguage.id: 'Video iklan sedang disiapkan, silakan coba 5-10 detik lagi ya! ⏳',
@@ -317,14 +317,6 @@ class LocalizationService {
       'later_btn': {
         AppLanguage.id: 'Nanti Saja',
         AppLanguage.en: 'Later',
-      },
-      'water_break_title': {
-        AppLanguage.id: 'Istirahat Minum Air Dulu Ya! 🐼💧',
-        AppLanguage.en: 'Time for a Quick Water Break! 🐼💧',
-      },
-      'water_break_desc': {
-        AppLanguage.id: 'Bao Bao bangga padamu! Bersiap dalam sekejap...',
-        AppLanguage.en: 'Bao Bao is proud of you! Getting ready in a moment...',
       },
       'level1_starter_bamboo': {
         AppLanguage.id: '🎁 Bonus Pemula: +5 Bambu Energi Kuis!',

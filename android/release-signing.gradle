@@ -1,0 +1,7 @@
+android.signingConfigs.create('nihaoRelease') {
+    storeFile file(System.getenv('NIHAO_RELEASE_STORE'))
+    storePassword System.getenv('NIHAO_RELEASE_PASSWORD')
+    keyAlias 'nihao-release'
+    keyPassword System.getenv('NIHAO_RELEASE_PASSWORD')
+}
+android.buildTypes.release.signingConfig = android.signingConfigs.nihaoRelease

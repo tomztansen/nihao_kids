@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
 import '../data/curriculum_data.dart';
-import '../data/curriculum_xingxing.dart';
-import '../data/curriculum_meihua_lower.dart';
-import '../data/curriculum_meihua_upper.dart';
 import '../models/models.dart';
 import '../services/admob_service.dart';
 import '../services/localization_service.dart';
@@ -31,13 +28,7 @@ class _LessonMapScreenState extends State<LessonMapScreen> {
   }
 
   void _loadLessons() {
-    _lessons = widget.gradeLevel.grade == SchoolGrade.paud
-        ? XingxingCurriculum.getPaudLessons()
-        : widget.gradeLevel.grade == SchoolGrade.tk
-            ? XingxingCurriculum.getTkLessons()
-            : widget.gradeLevel.grade == SchoolGrade.sdLower
-                ? MeiHuaLowerCurriculum.getLessons()
-                : MeiHuaUpperCurriculum.getLessons();
+    _lessons = CurriculumData.getLessonsForGrade(widget.gradeLevel.grade);
 
     _syncLessons();
   }

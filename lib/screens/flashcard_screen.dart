@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../data/curriculum_data.dart';
 import '../models/models.dart';
 import '../services/admob_service.dart';
 import '../services/audio_service.dart';
@@ -63,8 +64,7 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
     final loc = LocalizationService();
 
     // Level 1 selalu 100% GRATIS tanpa biaya bambu untuk onboarding
-    const level1Ids = ['xx_num1', 'xx_tk_num', 'sd_greetings', 'sd_upper_intro'];
-    final isLevel1 = level1Ids.contains(widget.lesson.id);
+    final isLevel1 = CurriculumData.firstLessonIds.contains(widget.lesson.id);
 
     if (reward.isPremium || isLevel1) {
       _navigateToQuiz();

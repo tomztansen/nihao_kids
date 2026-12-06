@@ -69,6 +69,10 @@ class CurriculumData {
     }
   }
 
+  static final Set<String> firstLessonIds = Set.unmodifiable(
+    SchoolGrade.values.map((grade) => getLessonsForGrade(grade).first.id),
+  );
+
   /// Total seluruh kosakata yang tersedia
   static int getTotalVocabCount() {
     int count = 0;

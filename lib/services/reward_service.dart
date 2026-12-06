@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../data/curriculum_data.dart';
 
 /// Service untuk mengelola reward anak (Bambu, Bintang, XP, dan Bao Bao Premium) secara aman (Anti-Hack Checksum)
 class RewardService {
@@ -19,12 +20,7 @@ class RewardService {
   // Kunci garam rahasia aplikasi untuk mencegah manipulasi data lokal
   static const String _secretSalt = 'NiHaoKidsSecureSalt2026_BaoBaoPremium';
 
-  static const List<String> _defaultUnlocked = [
-    'xx_num1',        // PAUD (Level 1)
-    'xx_tk_num',      // TK (Level 1)
-    'sd_greetings',   // SD 1-3 (Level 1)
-    'sd_upper_intro', // SD 4-6 (Level 1)
-  ];
+  static Set<String> get _defaultUnlocked => CurriculumData.firstLessonIds;
 
   int _bamboo = 0;
   int _stars = 0;
