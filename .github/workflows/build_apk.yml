@@ -40,7 +40,7 @@ jobs:
           mkdir -p /tmp/android_backup
           cp android/app/src/main/AndroidManifest.xml /tmp/android_backup/AndroidManifest.xml
           cp -r android/app/src/main/res /tmp/android_backup/res
-          flutter create --no-pub --platforms=android --org com.example .
+          flutter create --no-pub --empty --platforms=android --org com.example .
 
           cp /tmp/android_backup/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
           cp -r /tmp/android_backup/res/* android/app/src/main/res/
