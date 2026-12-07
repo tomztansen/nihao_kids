@@ -16,6 +16,7 @@ def parse_lessons(filename):
         
         tid = re.search(r"id:\s*'([^']+)'", header)
         title = re.search(r"title:\s*'([^']+)'", header)
+        title_en = re.search(r'''titleEn:\s*(['"])(.*?)\1''', header)
         emoji = re.search(r"emoji:\s*'([^']+)'", header)
         sub = re.search(r"subtitle:\s*'([^']+)'", header)
         unlocked = 'isUnlocked: true' in header
@@ -30,8 +31,9 @@ def parse_lessons(filename):
             
             vid = re.search(r"id:\s*'([^']+)'", v_body)
             hz = re.search(r"hanzi:\s*'([^']+)'", v_body)
-            py = re.search(r"pinyin:\s*'([^']+)'", v_body)
+            py = re.search(r'''pinyin:\s*(['"])(.*?)\1''', v_body)
             m = re.search(r"meaningId:\s*'([^']+)'", v_body)
+            meaning_en = re.search(r'''meaningEn:\s*(['"])(.*?)\1''', v_body)
             t = re.search(r"tone:\s*(\d+)", v_body)
             e = re.search(r"emoji:\s*'([^']+)'", v_body)
             ex_hz = re.search(r"exampleSentenceHanzi:\s*'([^']+)'", v_body)
@@ -42,8 +44,9 @@ def parse_lessons(filename):
                 item = {
                     'id': vid.group(1) if vid else '',
                     'hanzi': hz.group(1),
-                    'pinyin': py.group(1),
+                    'pinyin': py.group(2),
                     'meaning': m.group(1),
+                    'meaningEn': meaning_en.group(2) if meaning_en else m.group(1),
                     'tone': int(t.group(1)) if t else 1,
                     'emoji': e.group(1) if e else '✨'
                 }
@@ -57,6 +60,7 @@ def parse_lessons(filename):
             results.append({
                 'id': tid.group(1),
                 'title': title.group(1),
+                'titleEn': title_en.group(2) if title_en else title.group(1),
                 'subtitle': sub.group(1) if sub else '',
                 'emoji': emoji.group(1) if emoji else '📚',
                 'starsEarned': 3 if unlocked else 0,

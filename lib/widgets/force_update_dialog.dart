@@ -118,9 +118,9 @@ class _ForceUpdateDialogState extends State<ForceUpdateDialog> {
       child: Dialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
         backgroundColor: Colors.white,
-        insetPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
-        child: Padding(
-          padding: const EdgeInsets.all(24),
+        insetPadding: const EdgeInsets.all(16),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(20),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -129,7 +129,7 @@ class _ForceUpdateDialogState extends State<ForceUpdateDialog> {
                 alignment: Alignment.bottomRight,
                 children: [
                   PandaAvatar(
-                    size: 90,
+                    size: 64,
                     mood: _isInstalling
                         ? PandaMood.cheering
                         : (_isDownloading ? PandaMood.thinking : PandaMood.happy),
@@ -199,8 +199,10 @@ class _ForceUpdateDialogState extends State<ForceUpdateDialog> {
                   ),
                 ),
                 const SizedBox(height: 8),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  spacing: 12,
+                  runSpacing: 4,
                   children: [
                     Text(
                       _isInstalling ? '100% Selesai' : '$percent%',
@@ -273,9 +275,8 @@ class _ForceUpdateDialogState extends State<ForceUpdateDialog> {
               // Tombol Aksi Utama
               if (!_isDownloading && !_isInstalling) ...[
                 KidButton(
-                  text: '⚡ Update Otomatis Sekarang',
+                  text: 'Perbarui aplikasi',
                   color: AppColors.secondaryGreen,
-                  shadowColor: const Color(0xFF2E7D32),
                   onPressed: _startInAppUpdate,
                 ),
                 const SizedBox(height: 10),
@@ -284,7 +285,7 @@ class _ForceUpdateDialogState extends State<ForceUpdateDialog> {
                 TextButton(
                   onPressed: _openManualFallback,
                   child: const Text(
-                    '🌐 Unduh Manual di Browser / Scan QR',
+                    'Unduh dari browser',
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.bold,

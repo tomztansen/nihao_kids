@@ -1,89 +1,54 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 
-class KidButton extends StatefulWidget {
+class KidButton extends StatelessWidget {
   final String text;
   final VoidCallback onPressed;
   final Color color;
-  final Color shadowColor;
   final IconData? icon;
   final String? emoji;
   final double height;
   final double fontSize;
 
   const KidButton({
-    Key? key,
+    super.key,
     required this.text,
     required this.onPressed,
-    this.color = const Color(0xFF4CAF50),
-    this.shadowColor = const Color(0xFF2E7D32),
+    this.color = AppColors.secondaryGreen,
     this.icon,
     this.emoji,
-    this.height = 56,
+    this.height = 52,
     this.fontSize = 18,
-  }) : super(key: key);
-
-  @override
-  State<KidButton> createState() => _KidButtonState();
-}
-
-class _KidButtonState extends State<KidButton> {
-  bool _isPressed = false;
+  });
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTapDown: (_) => setState(() => _isPressed = true),
-      onTapUp: (_) {
-        setState(() => _isPressed = false);
-        widget.onPressed();
-      },
-      onTapCancel: () => setState(() => _isPressed = false),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 100),
-        height: widget.height,
-        margin: EdgeInsets.only(
-          top: _isPressed ? 6 : 0,
-          bottom: _isPressed ? 0 : 6,
+    return SizedBox(
+      width: double.infinity,
+      child: FilledButton(
+        onPressed: onPressed,
+        style: FilledButton.styleFrom(
+          backgroundColor: color,
+          foregroundColor: AppColors.readableOn(color),
+          minimumSize: Size(48, height),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          textStyle: TextStyle(fontSize: fontSize, fontWeight: FontWeight.w600),
         ),
-        decoration: BoxDecoration(
-          color: widget.color,
-          borderRadius: BorderRadius.circular(20),
-          boxShadow: _isPressed
-              ? []
-              : [
-                  BoxShadow(
-                    color: widget.shadowColor,
-                    offset: const Offset(0, 6),
-                    blurRadius: 0,
-                  ),
-                ],
-        ),
-        child: Center(
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (widget.emoji != null) ...[
-                Text(
-                  widget.emoji!,
-                  style: TextStyle(fontSize: widget.fontSize + 4),
-                ),
-                const SizedBox(width: 8),
-              ],
-              if (widget.icon != null) ...[
-                Icon(widget.icon, color: Colors.white, size: widget.fontSize + 4),
-                const SizedBox(width: 8),
-              ],
-              Text(
-                widget.text,
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: widget.fontSize,
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: 0.5,
-                ),
-              ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (icon != null) ...[
+              Icon(icon, size: 20),
+              const SizedBox(width: 8),
             ],
-          ),
+            if (emoji != null) ...[
+              ExcludeSemantics(child: Text(emoji!)),
+              const SizedBox(width: 8),
+            ],
+            Flexible(child: Text(text, textAlign: TextAlign.center)),
+          ],
         ),
       ),
     );

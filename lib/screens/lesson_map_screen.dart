@@ -279,35 +279,8 @@ class _LessonMapScreenState extends State<LessonMapScreen> {
       builder: (context, _, __) {
         return Scaffold(
           appBar: AppBar(
-            title: Text(widget.gradeLevel.localizedTitle),
+            title: Text(loc.isEnglish ? 'Lesson map' : 'Peta'),
             actions: [
-              // Bintang terkumpul badge
-              Container(
-                alignment: Alignment.center,
-                margin: const EdgeInsets.symmetric(vertical: 10),
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                decoration: BoxDecoration(
-                  color: Colors.amber.shade100,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: Colors.amber.shade400),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(Icons.star_rounded, color: Colors.amber, size: 18),
-                    const SizedBox(width: 4),
-                    Text(
-                      '$_totalGradeStars',
-                      style: const TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 13,
-                        color: Colors.brown,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 6),
               const LanguageSwitchButton(compact: true),
               const SizedBox(width: 4),
               IconButton(
@@ -345,8 +318,24 @@ class _LessonMapScreenState extends State<LessonMapScreen> {
           body: SafeArea(
             child: ListView.builder(
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-              itemCount: _lessons.length,
-              itemBuilder: (context, index) {
+              itemCount: _lessons.length + 1,
+              itemBuilder: (context, position) {
+                if (position == 0) {
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(widget.gradeLevel.localizedTitle,
+                          style: Theme.of(context).textTheme.titleLarge),
+                        const SizedBox(height: 4),
+                        Text('$_totalGradeStars ${loc.isEnglish ? 'stars' : 'bintang'}',
+                          style: const TextStyle(color: AppColors.mutedInk)),
+                      ],
+                    ),
+                  );
+                }
+                final index = position - 1;
                 final lesson = _lessons[index];
                 final isEven = index % 2 == 0;
 

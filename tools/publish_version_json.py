@@ -1,22 +1,17 @@
 import os
-import re
 import json
 import datetime
 import subprocess
+from pathlib import Path
+
+from publish_android_release import read_app_version
 
 def main():
-    pubspec_path = 'pubspec.yaml'
-    with open(pubspec_path, 'r', encoding='utf-8') as f:
-        content = f.read()
-
-    match = re.search(r'version:\s*([0-9\.]+)\+([0-9]+)', content)
-    if not match:
-        print("Error: Could not find version in pubspec.yaml")
-        return
-
-    version = match.group(1)
-    build_number = int(match.group(2))
-    today = datetime.date.today().isoformat()
+    version, build_number = read_app_version()
+    previous = json.loads(Path('version.json').read_text(encoding='utf-8'))
+    release_date = (previous['release_date']
+                    if (version, build_number) == (previous['latest_version'], previous['latest_build_number'])
+                    else datetime.date.today().isoformat())
 
     version_data = {
         "latest_version": version,
@@ -24,7 +19,7 @@ def main():
         "min_required_version": version,
         "min_required_build_number": build_number,
         "force_update": True,
-        "release_date": today,
+        "release_date": release_date,
         "title": f"Pembaruan Resmi v{version} Tersedia! 🐼🚀",
         "title_en": f"Official Update v{version} Available! 🐼🚀",
         "message": f"Pembaruan v{version} telah dirilis dan siap dipasang langsung di dalam aplikasi.",

@@ -158,16 +158,16 @@ class LocalizationService {
         AppLanguage.en: 'Parents Corner',
       },
       'listen_audio': {
-        AppLanguage.id: 'DENGARKAN SUARA 🔊',
-        AppLanguage.en: 'LISTEN AUDIO 🔊',
+        AppLanguage.id: 'Dengarkan pengucapan',
+        AppLanguage.en: 'Listen to pronunciation',
       },
       'stroke_order': {
-        AppLanguage.id: 'URUTAN GORESAN ✍️',
-        AppLanguage.en: 'STROKE ORDER ✍️',
+        AppLanguage.id: 'Urutan goresan',
+        AppLanguage.en: 'Stroke order',
       },
       'vocab_card': {
-        AppLanguage.id: 'KARTU KATA 🎴',
-        AppLanguage.en: 'VOCAB CARD 🎴',
+        AppLanguage.id: 'Kartu kata',
+        AppLanguage.en: 'Word cards',
       },
       'practice_writing': {
         AppLanguage.id: 'LATIHAN TULIS JARI 🎨',
@@ -186,16 +186,16 @@ class LocalizationService {
         AppLanguage.en: 'Strokes',
       },
       'next': {
-        AppLanguage.id: 'Berikutnya ▶',
-        AppLanguage.en: 'Next ▶',
+        AppLanguage.id: 'Berikutnya',
+        AppLanguage.en: 'Next',
       },
       'previous': {
-        AppLanguage.id: '◀ Sebelumnya',
-        AppLanguage.en: '◀ Previous',
+        AppLanguage.id: 'Sebelumnya',
+        AppLanguage.en: 'Previous',
       },
       'quiz': {
-        AppLanguage.id: 'Kuis 🎯',
-        AppLanguage.en: 'Quiz 🎯',
+        AppLanguage.id: 'Kuis',
+        AppLanguage.en: 'Quiz',
       },
 
       // SnackBar & Notifications
@@ -240,8 +240,8 @@ class LocalizationService {
         AppLanguage.en: '🎉 Congrats! Bonus stars to unlock the next level!',
       },
       'next_level_unlocked': {
-        AppLanguage.id: '🎉 Level berikutnya telah TERBUKA!',
-        AppLanguage.en: '🎉 Next level is now UNLOCKED!',
+        AppLanguage.id: 'Pelajaran berikutnya terbuka',
+        AppLanguage.en: 'Next lesson is open',
       },
       'level_unlocked_success': {
         AppLanguage.id: '🎉 Hore! Level berhasil dibuka!',
@@ -259,43 +259,39 @@ class LocalizationService {
         AppLanguage.id: 'Tonton Video Singkat (Buka Gratis) 🎬',
         AppLanguage.en: 'Watch Short Video (Unlock Free) 🎬',
       },
-      'not_enough_bamboo': {
-        AppLanguage.id: 'Bambu tidak cukup! Tonton video atau selesaikan kuis ya.',
-        AppLanguage.en: 'Not enough bamboo! Watch video or complete quizzes.',
-      },
 
       // Quiz
       'quiz_title': {
-        AppLanguage.id: 'Kuis NiHao Kids 🎯',
-        AppLanguage.en: 'NiHao Kids Quiz 🎯',
+        AppLanguage.id: 'Kuis NiHao Kids',
+        AppLanguage.en: 'NiHao Kids Quiz',
       },
       'quiz_prompt': {
         AppLanguage.id: 'Apa arti dari karakter ini?',
         AppLanguage.en: 'What does this character mean?',
       },
       'quiz_completed': {
-        AppLanguage.id: 'Latihan Selesai!',
-        AppLanguage.en: 'Quiz Completed!',
+        AppLanguage.id: 'Latihan selesai',
+        AppLanguage.en: 'Quiz complete',
       },
       'quiz_cheer': {
-        AppLanguage.id: 'Hore! Kamu hebat sekali! 🌟',
-        AppLanguage.en: 'Hurray! You did great! 🌟',
+        AppLanguage.id: 'Bagus, lanjutkan latihan',
+        AppLanguage.en: 'Good work',
       },
       'quiz_bonus_stars_btn': {
-        AppLanguage.id: 'Tonton Video (Bintang +2) 🎁',
-        AppLanguage.en: 'Watch Video (+2 Stars) 🎁',
+        AppLanguage.id: 'Tonton untuk 2 bintang',
+        AppLanguage.en: 'Watch for 2 stars',
       },
       'quiz_back_to_map': {
-        AppLanguage.id: 'Kembali ke Peta 🗺️',
-        AppLanguage.en: 'Back to Map 🗺️',
+        AppLanguage.id: 'Kembali ke peta',
+        AppLanguage.en: 'Back to map',
       },
       'quiz_next': {
-        AppLanguage.id: 'Lanjut ➡️',
-        AppLanguage.en: 'Next ➡️',
+        AppLanguage.id: 'Lanjut',
+        AppLanguage.en: 'Next',
       },
       'quiz_see_results': {
-        AppLanguage.id: 'Lihat Hasil! 🏆',
-        AppLanguage.en: 'See Results! 🏆',
+        AppLanguage.id: 'Lihat hasil',
+        AppLanguage.en: 'See results',
       },
       // Stamina Gate & Auto-Ad Break
       'stamina_empty_title': {
@@ -377,14 +373,14 @@ class LocalizationService {
         AppLanguage.en: '👑 Exclusive Bao Bao Premium',
       },
       'not_enough_bamboo': {
-        AppLanguage.id: 'Bambu tidak cukup! Tonton video atau beli di Pojok Orang Tua.',
-        AppLanguage.en: 'Not enough bamboo! Watch video or visit Parents Corner.',
+        AppLanguage.id: 'Bambu belum cukup. Tonton video atau selesaikan kuis.',
+        AppLanguage.en: 'Not enough bamboo. Watch a video or finish a quiz.',
       },
 
       // Parental Gate & Billing
       'parental_gate_title': {
-        AppLanguage.id: 'Pojok Orang Tua (Parental Gate)',
-        AppLanguage.en: 'Parents Corner (Parental Gate)',
+        AppLanguage.id: 'Pojok orang tua',
+        AppLanguage.en: 'For parents',
       },
       'parental_gate_prompt': {
         AppLanguage.id: 'Tolong selesaikan soal matematika berikut untuk melanjutkan:',
@@ -399,8 +395,8 @@ class LocalizationService {
         AppLanguage.en: 'Type Answer',
       },
       'continue_btn': {
-        AppLanguage.id: 'Lanjutkan ➔',
-        AppLanguage.en: 'Continue ➔',
+        AppLanguage.id: 'Lanjutkan',
+        AppLanguage.en: 'Continue',
       },
       'enter_answer_error': {
         AppLanguage.id: 'Masukkan jawaban Anda.',

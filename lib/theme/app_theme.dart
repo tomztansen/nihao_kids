@@ -1,22 +1,32 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 class AppColors {
   // Brand Colors
   static const Color primaryYellow = Color(0xFFFFCA28);
-  static const Color secondaryGreen = Color(0xFF66BB6A);
-  static const Color pandaBlack = Color(0xFF263238);
+  static const Color secondaryGreen = Color(0xFF285743);
+  static const Color pandaBlack = Color(0xFF252C27);
   static const Color skyBlue = Color(0xFF4FC3F7);
   static const Color sweetPink = Color(0xFFFF80AB);
   static const Color coralOrange = Color(0xFFFF7043);
-  static const Color backgroundLight = Color(0xFFF9FBE7); // Lembut di mata anak
+  static const Color backgroundLight = Color(0xFFF7F4EE);
   static const Color cardSurface = Colors.white;
+  static const Color paperLine = Color(0xFFDED9CE);
+  static const Color mutedInk = Color(0xFF615D53);
+
+  static Color readableOn(Color color) {
+    final luminance = color.computeLuminance();
+    if (1.05 / (luminance + .05) >= 4.5) return Colors.white;
+    final inkContrast = (luminance + .05) / (pandaBlack.computeLuminance() + .05);
+    return inkContrast >= 4.5 ? pandaBlack : Colors.black;
+  }
 
   // Tone Colors (Pedagogi Standar Belajar Mandarin untuk Anak)
-  static const Color tone1 = Color(0xFFE53935); // Merah (Datar / Tinggi)
-  static const Color tone2 = Color(0xFFFFB300); // Kuning/Oranye (Naik)
-  static const Color tone3 = Color(0xFF43A047); // Hijau (Turun-Naik)
-  static const Color tone4 = Color(0xFF1E88E5); // Biru (Turun Tegas)
-  static const Color toneNeutral = Color(0xFF78909C); // Abu-abu
+  static const Color tone1 = Color(0xFFAA302D); // Merah (Datar / Tinggi)
+  static const Color tone2 = Color(0xFF82520A); // Kuning/Oranye (Naik)
+  static const Color tone3 = Color(0xFF286243); // Hijau (Turun-Naik)
+  static const Color tone4 = Color(0xFF215A91); // Biru (Turun Tegas)
+  static const Color toneNeutral = Color(0xFF53616A); // Abu-abu
 
   static Color getToneColor(int tone) {
     switch (tone) {
@@ -48,12 +58,14 @@ class AppTheme {
       appBarTheme: const AppBarTheme(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        centerTitle: true,
+        centerTitle: false,
+        titleSpacing: 4,
+        systemOverlayStyle: SystemUiOverlayStyle.dark,
         iconTheme: IconThemeData(color: AppColors.pandaBlack),
         titleTextStyle: TextStyle(
           color: AppColors.pandaBlack,
-          fontSize: 22,
-          fontWeight: FontWeight.bold,
+          fontSize: 18,
+          fontWeight: FontWeight.w600,
         ),
       ),
     );

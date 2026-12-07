@@ -118,6 +118,7 @@ class PandaAvatar extends StatelessWidget {
                     // Smile
                     Text(
                       mood == PandaMood.excited ? '▽' : '‿',
+                      textScaler: TextScaler.noScaling,
                       style: TextStyle(
                         fontSize: size * 0.2,
                         fontWeight: FontWeight.bold,

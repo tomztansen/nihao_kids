@@ -36,7 +36,6 @@ class _QuizScreenState extends State<QuizScreen> {
   int _score = 0;
   int? _selectedOptionIndex;
   bool _answered = false;
-  bool _isCorrect = false;
 
   late List<_QuizItem> _quizItems;
 
@@ -75,7 +74,6 @@ class _QuizScreenState extends State<QuizScreen> {
     setState(() {
       _selectedOptionIndex = index;
       _answered = true;
-      _isCorrect = correct;
       if (correct) {
         _score++;
         AudioService().playSuccess();
@@ -89,7 +87,6 @@ class _QuizScreenState extends State<QuizScreen> {
         _questionIndex++;
         _answered = false;
         _selectedOptionIndex = null;
-        _isCorrect = false;
       });
       Future.delayed(const Duration(milliseconds: 250), _playCurrentQuestionAudio);
     } else {
@@ -281,7 +278,6 @@ class _QuizScreenState extends State<QuizScreen> {
                 KidButton(
                   text: loc.t('quiz_back_to_map'),
                   color: AppColors.secondaryGreen,
-                  shadowColor: const Color(0xFF2E7D32),
                   onPressed: () => Navigator.of(ctx).pop(),
                 ),
               ],
@@ -319,116 +315,46 @@ class _QuizScreenState extends State<QuizScreen> {
           body: SafeArea(
             child: Padding(
               padding: const EdgeInsets.all(20),
-              child: Column(
+              child: ListView(
                 children: [
-                  // Progress Bar
                   LinearProgressIndicator(
                     value: (_questionIndex + 1) / total,
-                    backgroundColor: Colors.black12,
-                    valueColor: const AlwaysStoppedAnimation<Color>(AppColors.coralOrange),
-                    minHeight: 8,
-                    borderRadius: BorderRadius.circular(4),
+                    minHeight: 4,
+                    color: AppColors.secondaryGreen,
+                    backgroundColor: AppColors.paperLine,
+                    semanticsLabel: '${_questionIndex + 1}/$total',
                   ),
-                  const SizedBox(height: 24),
-
-                  // Question Card
+                  const SizedBox(height: 16),
                   Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
+                    padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(24),
-                      border: Border.all(color: Colors.black12),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.06),
-                          blurRadius: 10,
-                          offset: const Offset(0, 4),
-                        ),
-                      ],
+                      color: AppColors.cardSurface,
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: AppColors.paperLine),
                     ),
                     child: Column(
                       children: [
-                        Text(
-                          loc.t('quiz_prompt'),
-                          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-                        ),
-                        const SizedBox(height: 12),
-                        Text(
-                          item.target.hanzi,
-                          style: const TextStyle(
-                            fontSize: 68,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.pandaBlack,
-                          ),
-                        ),
+                        Text(loc.t('quiz_prompt'), textAlign: TextAlign.center),
                         const SizedBox(height: 8),
+                        Text(item.target.hanzi, locale: const Locale('zh', 'CN'),
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(fontSize: 52, fontWeight: FontWeight.w700)),
                         IconButton(
-                          icon: const Icon(Icons.volume_up_rounded, color: AppColors.coralOrange, size: 34),
+                          icon: const Icon(Icons.volume_up_outlined),
                           tooltip: loc.t('listen_audio'),
                           onPressed: _playCurrentQuestionAudio,
                         ),
                       ],
                     ),
                   ),
-
-                  const SizedBox(height: 24),
-
-                  // Options
-                  Expanded(
-                    child: ListView.builder(
-                      itemCount: item.options.length,
-                      itemBuilder: (context, index) {
-                        final optionVocab = item.options[index];
-                        final optionText = optionVocab.meaning;
-                        Color btnColor = Colors.white;
-                        Color textColor = AppColors.pandaBlack;
-                        Color borderColor = Colors.black12;
-
-                        if (_answered) {
-                          if (optionVocab.id == item.target.id) {
-                            btnColor = AppColors.secondaryGreen;
-                            textColor = Colors.white;
-                            borderColor = const Color(0xFF2E7D32);
-                          } else if (index == _selectedOptionIndex) {
-                            btnColor = Colors.redAccent;
-                            textColor = Colors.white;
-                            borderColor = Colors.red;
-                          }
-                        }
-
-                        return Container(
-                          margin: const EdgeInsets.only(bottom: 12),
-                          child: OutlinedButton(
-                            onPressed: () => _chooseOption(index),
-                            style: OutlinedButton.styleFrom(
-                              backgroundColor: btnColor,
-                              side: BorderSide(color: borderColor, width: 2),
-                              padding: const EdgeInsets.symmetric(vertical: 18),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(18),
-                              ),
-                            ),
-                            child: Text(
-                              optionText,
-                              style: TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.bold,
-                                color: textColor,
-                              ),
-                            ),
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-
-                  // Bottom Continue Button if answered
+                  const SizedBox(height: 16),
+                  for (var index = 0; index < item.options.length; index++)
+                    _answerButton(item, index, loc.isEnglish),
                   if (_answered) ...[
+                    const SizedBox(height: 8),
                     KidButton(
-                      text: _questionIndex == total - 1 ? loc.t('quiz_see_results') : loc.t('quiz_next'),
-                      color: _isCorrect ? AppColors.secondaryGreen : AppColors.coralOrange,
-                      shadowColor: _isCorrect ? const Color(0xFF2E7D32) : const Color(0xFFD84315),
+                      text: loc.t(_questionIndex == total - 1
+                          ? 'quiz_see_results' : 'quiz_next'),
                       onPressed: _nextQuestion,
                     ),
                   ],
@@ -438,6 +364,44 @@ class _QuizScreenState extends State<QuizScreen> {
           ),
         );
       },
+    );
+  }
+
+  Widget _answerButton(_QuizItem item, int index, bool english) {
+    final vocab = item.options[index];
+    final correct = _answered && vocab.id == item.target.id;
+    final incorrect = _answered && !correct && index == _selectedOptionIndex;
+    final color = correct ? AppColors.secondaryGreen
+        : incorrect ? AppColors.tone1 : AppColors.pandaBlack;
+    final feedback = correct ? (english ? 'Correct' : 'Benar')
+        : incorrect ? (english ? 'Incorrect' : 'Kurang tepat') : '';
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Semantics(
+        selected: _answered && index == _selectedOptionIndex,
+        label: feedback.isEmpty ? null : feedback,
+        liveRegion: feedback.isNotEmpty,
+        child: OutlinedButton(
+          onPressed: _answered ? null : () => _chooseOption(index),
+          style: OutlinedButton.styleFrom(
+            foregroundColor: color,
+            disabledForegroundColor: color,
+            backgroundColor: AppColors.cardSurface,
+            disabledBackgroundColor: feedback.isEmpty ? AppColors.cardSurface
+                : color.withOpacity(.08),
+            side: BorderSide(color: feedback.isEmpty ? AppColors.paperLine : color),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          ),
+          child: Row(
+            children: [
+              Expanded(child: Text(vocab.meaning, style: const TextStyle(fontSize: 16))),
+              if (feedback.isNotEmpty)
+                Icon(correct ? Icons.check_circle_outline : Icons.close, size: 20),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

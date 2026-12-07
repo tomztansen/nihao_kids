@@ -3,7 +3,6 @@ import '../services/admob_service.dart';
 import '../services/localization_service.dart';
 import '../services/reward_service.dart';
 import '../theme/app_theme.dart';
-import '../widgets/kid_button.dart';
 import '../widgets/language_switch_button.dart';
 import '../widgets/panda_avatar.dart';
 import '../widgets/parental_gate_dialog.dart';
@@ -150,7 +149,7 @@ class _PandaShopScreenState extends State<PandaShopScreen> {
           children: [
             const Text('🎋', style: TextStyle(fontSize: 28)),
             const SizedBox(width: 8),
-            Text(loc.t('not_enough_bamboo_title')),
+            Flexible(child: Text(loc.t('not_enough_bamboo_title'))),
           ],
         ),
         content: Text(
@@ -229,24 +228,9 @@ class _PandaShopScreenState extends State<PandaShopScreen> {
         return Scaffold(
           appBar: AppBar(
             title: Text(loc.t('wardrobe_title')),
-            actions: [
-              const LanguageSwitchButton(),
-              Container(
-                margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: AppColors.secondaryGreen, width: 2),
-                ),
-                child: Row(
-                  children: [
-                    const Text('🎋', style: TextStyle(fontSize: 16)),
-                    const SizedBox(width: 6),
-                    Text('$bamboo', style: const TextStyle(fontWeight: FontWeight.bold)),
-                  ],
-                ),
-              ),
+            actions: const [
+              LanguageSwitchButton(compact: true),
+              SizedBox(width: 8),
             ],
           ),
           body: SafeArea(
@@ -281,11 +265,12 @@ class _PandaShopScreenState extends State<PandaShopScreen> {
                         ],
                       ),
                       const SizedBox(height: 10),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
+                      Wrap(
+                        alignment: WrapAlignment.center,
+                        spacing: 8,
                         children: [
                           Text(
-                            loc.t('panda_ready_style'),
+                            '$bamboo ${loc.t('bamboo_currency')}',
                             style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: AppColors.pandaBlack),
                           ),
                           if (isPremium) ...[
@@ -317,7 +302,7 @@ class _PandaShopScreenState extends State<PandaShopScreen> {
                           ),
                           icon: const Text('👨‍👩‍👧', style: TextStyle(fontSize: 18)),
                           label: Text(
-                            loc.t('parents_corner_shop_btn'),
+                            loc.t('parents_corner'),
                             style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
                           ),
                         ),
@@ -365,24 +350,20 @@ class _PandaShopScreenState extends State<PandaShopScreen> {
                                     style: const TextStyle(fontSize: 11, color: Colors.black54),
                                   ),
                                   const SizedBox(height: 3),
-                                  Row(
-                                    children: [
-                                      const Text('🎋 ', style: TextStyle(fontSize: 11)),
-                                      Text(
-                                        isFreeForPrem ? loc.t('free_premium') : '${item.cost} ${loc.t('bamboo_currency')}',
-                                        style: TextStyle(
-                                          fontSize: 11,
-                                          fontWeight: FontWeight.bold,
-                                          color: isOwned ? Colors.grey : AppColors.secondaryGreen,
-                                        ),
-                                      ),
-                                    ],
+                                  Text(
+                                    isFreeForPrem
+                                        ? loc.t('free_premium')
+                                        : '${item.cost} ${loc.t('bamboo_currency')}',
+                                    style: const TextStyle(
+                                      fontSize: 12,
+                                      color: AppColors.mutedInk,
+                                    ),
                                   ),
                                 ],
                               ),
                             ),
                             ElevatedButton(
-                              onPressed: () => _buyItem(item),
+                              onPressed: isEquipped ? null : () => _buyItem(item),
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: isEquipped
                                     ? Colors.grey[300]

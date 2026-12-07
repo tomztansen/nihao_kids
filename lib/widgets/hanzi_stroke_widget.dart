@@ -1,5 +1,11 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+import 'package:webview_flutter_android/webview_flutter_android.dart';
 import '../models/models.dart';
 import '../services/hanzi_data_service.dart';
 import '../services/localization_service.dart';
@@ -7,12 +13,10 @@ import '../theme/app_theme.dart';
 
 class HanziStrokeWidget extends StatefulWidget {
   final VocabItem vocab;
-  final VoidCallback? onPlaySound;
 
   const HanziStrokeWidget({
     Key? key,
     required this.vocab,
-    this.onPlaySound,
   }) : super(key: key);
 
   @override
@@ -22,6 +26,9 @@ class HanziStrokeWidget extends StatefulWidget {
 class _HanziStrokeWidgetState extends State<HanziStrokeWidget> {
   WebViewController? _webViewController;
   bool _isWebViewReady = false;
+  bool _loadFailed = false;
+  int _loadId = 0;
+  Timer? _loadTimeout;
   bool _isTracingMode = false;
   double _animSpeed = 0.5;
   bool _quizCompleted = false;
@@ -65,28 +72,26 @@ class _HanziStrokeWidgetState extends State<HanziStrokeWidget> {
   void _initWebViewController() {
     final controller = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
-      ..setBackgroundColor(Colors.transparent)
-      ..addJavaScriptChannel(
-        'FlutterBridge',
-        onMessageReceived: (JavaScriptMessage msg) {
-          if (msg.message == 'complete') {
+      ..setBackgroundColor(const Color(0xFFFFFDF9))
+      ..addJavaScriptChannel('FlutterBridge', onMessageReceived: (msg) {
+        if (!mounted || !msg.message.startsWith('$_loadId:')) return;
+        switch (msg.message.split(':').last) {
+          case 'ready':
+            _loadTimeout?.cancel();
             setState(() {
-              _quizCompleted = true;
+              _isWebViewReady = true;
+              _loadFailed = false;
             });
-          }
-        },
-      )
-      ..setNavigationDelegate(
-        NavigationDelegate(
-          onPageFinished: (_) {
-            if (mounted) {
-              setState(() {
-                _isWebViewReady = true;
-              });
-            }
-          },
-        ),
-      );
+            break;
+          case 'error':
+            _loadTimeout?.cancel();
+            setState(() => _loadFailed = true);
+            break;
+          case 'complete':
+            setState(() => _quizCompleted = true);
+            break;
+        }
+      });
 
     _webViewController = controller;
     _loadCharacterInWebView();
@@ -94,23 +99,34 @@ class _HanziStrokeWidgetState extends State<HanziStrokeWidget> {
 
   void _loadCharacterInWebView() {
     if (_webViewController == null) return;
+    _loadTimeout?.cancel();
+    final loadId = ++_loadId;
+    _isWebViewReady = false;
+    _loadFailed = false;
+    _loadTimeout = Timer(const Duration(seconds: 5), () {
+      if (mounted) setState(() => _loadFailed = true);
+    });
     final char = _currentChar;
     final charDataJson = HanziDataService().getCharDataJson(char);
     final writerJs = HanziDataService().hanziWriterJs ?? '';
 
     final html = _buildHtmlContent(
       char: char,
+      loadId: loadId,
       charDataJson: charDataJson,
       writerJs: writerJs,
       speed: _animSpeed,
       isQuizMode: _isTracingMode,
     );
 
-    _webViewController!.loadHtmlString(html, baseUrl: 'https://localhost');
+    unawaited(_webViewController!.loadHtmlString(html).catchError((Object _) {
+      if (mounted && _loadId == loadId) setState(() => _loadFailed = true);
+    }));
   }
 
   String _buildHtmlContent({
     required String char,
+    required int loadId,
     required String charDataJson,
     required String writerJs,
     required double speed,
@@ -118,10 +134,10 @@ class _HanziStrokeWidgetState extends State<HanziStrokeWidget> {
   }) {
     return '''
 <!DOCTYPE html>
-<html>
+<html lang="zh-Hans">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <style>
     * {
       margin: 0;
@@ -142,8 +158,8 @@ class _HanziStrokeWidgetState extends State<HanziStrokeWidget> {
     }
     .tianzige-box {
       position: relative;
-      width: 220px;
-      height: 220px;
+      width: 100%;
+      height: 100%;
       border: 3px solid #E57373;
       border-radius: 16px;
       background: #FFFDF9;
@@ -160,8 +176,10 @@ class _HanziStrokeWidgetState extends State<HanziStrokeWidget> {
     }
     #hanzi-target {
       position: relative;
-      width: 220px;
-      height: 220px;
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
       z-index: 2;
     }
   </style>
@@ -178,23 +196,26 @@ class _HanziStrokeWidgetState extends State<HanziStrokeWidget> {
       <line x1="0" y1="0" x2="220" y2="220" stroke="#EF9A9A" stroke-width="1.0" stroke-dasharray="4,4" opacity="0.4"/>
       <line x1="0" y1="220" x2="220" y2="0" stroke="#EF9A9A" stroke-width="1.0" stroke-dasharray="4,4" opacity="0.4"/>
     </svg>
-    <div id="hanzi-target"></div>
+    <svg id="hanzi-target" viewBox="0 0 220 220"></svg>
   </div>
 
   <script>
-    var currentChar = '$char';
+    var currentChar = ${jsonEncode(char)};
+    function notifyFlutter(event) {
+      if (window.FlutterBridge) window.FlutterBridge.postMessage('$loadId:' + event);
+    }
     var charData = $charDataJson;
     var writer = null;
     var isQuiz = ${isQuizMode ? 'true' : 'false'};
     var speed = $speed;
 
-    function initWriter() {
+    async function initWriter() {
       var target = document.getElementById('hanzi-target');
       if (!target) return;
       target.innerHTML = '';
 
       if (typeof HanziWriter === 'undefined') {
-        target.innerHTML = '<div style="font-size:110px; line-height:220px; color:#D32F2F; text-align:center;">' + currentChar + '</div>';
+        notifyFlutter('error');
         return;
       }
 
@@ -211,20 +232,28 @@ class _HanziStrokeWidgetState extends State<HanziStrokeWidget> {
         drawingWidth: 20,
         showOutline: true,
         showCharacter: false,
-        charDataLoader: function(char, onComplete) {
+        charDataLoader: function(char, onComplete, onError) {
           if (charData) {
             onComplete(charData);
           } else {
             fetch('https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0/' + encodeURIComponent(char) + '.json')
-              .then(function(r) { return r.json(); })
-              .then(function(d) { onComplete(d); })
-              .catch(function(e) { console.error(e); });
+              .then(function(response) {
+                if (!response.ok) throw new Error('Hanzi data unavailable');
+                return response.json();
+              })
+              .then(onComplete)
+              .catch(onError);
           }
         }
       });
 
+      await writer.getCharacterData();
+      if (!target.querySelector('path[d]')) throw new Error('No stroke paths');
+      notifyFlutter('ready');
       if (isQuiz) {
         startQuiz();
+      } else if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        writer.showCharacter();
       } else {
         writer.animateCharacter();
       }
@@ -233,14 +262,6 @@ class _HanziStrokeWidgetState extends State<HanziStrokeWidget> {
     function replayStrokes() {
       if (writer) {
         writer.showOutline();
-        writer.animateCharacter();
-      }
-    }
-
-    function setSpeed(newSpeed) {
-      speed = newSpeed;
-      if (writer) {
-        writer.update({ strokeAnimationSpeed: newSpeed });
         writer.animateCharacter();
       }
     }
@@ -259,22 +280,42 @@ class _HanziStrokeWidgetState extends State<HanziStrokeWidget> {
             }
           },
           onComplete: function(summary) {
-            if (window.FlutterBridge) {
-              window.FlutterBridge.postMessage('complete');
-            }
+            notifyFlutter('complete');
           }
         });
       }
     }
 
     window.onload = function() {
-      initWriter();
+      initWriter().catch(function() { notifyFlutter('error'); });
     };
   </script>
 </body>
 </html>
 ''';
   }
+
+  @override
+  void dispose() {
+    _loadTimeout?.cancel();
+    super.dispose();
+  }
+
+  Widget _platformBoard(WebViewController controller) {
+    final params = PlatformWebViewWidgetCreationParams(
+      controller: controller.platform,
+      // Android captures this set when it creates the view, before the user switches modes.
+      gestureRecognizers: {Factory<OneSequenceGestureRecognizer>(EagerGestureRecognizer.new)},
+    );
+    return WebViewWidget.fromPlatformCreationParams(
+      params: controller.platform is AndroidWebViewController
+          ? AndroidWebViewWidgetCreationParams.fromPlatformWebViewWidgetCreationParams(
+              params, displayWithHybridComposition: true)
+          : params,
+    );
+  }
+
+  void _retryBoard() => setState(_loadCharacterInWebView);
 
   void _replayStrokes() {
     setState(() {
@@ -287,7 +328,7 @@ class _HanziStrokeWidgetState extends State<HanziStrokeWidget> {
     setState(() {
       _animSpeed = (_animSpeed == 0.5) ? 1.0 : 0.5;
     });
-    _webViewController?.runJavaScript('setSpeed($_animSpeed);');
+    _retryBoard();
   }
 
   void _setMode(bool isTracing) {
@@ -309,39 +350,18 @@ class _HanziStrokeWidgetState extends State<HanziStrokeWidget> {
 
   @override
   Widget build(BuildContext context) {
-    final loc = LocalizationService();
-    final isEn = loc.isEnglish;
+    final isEn = LocalizationService().isEnglish;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        // Mode Selector Tabs (Urutan Goresan / Tulis Mandiri)
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            _buildTabPill(
-              icon: Icons.play_circle_fill_rounded,
-              label: isEn ? 'Watch Strokes' : 'Urutan Goresan',
-              isActive: !_isTracingMode,
-              onTap: () => _setMode(false),
-            ),
-            const SizedBox(width: 8),
-            _buildTabPill(
-              icon: Icons.edit_rounded,
-              label: isEn ? 'Practice Writing' : 'Tulis Mandiri',
-              isActive: _isTracingMode,
-              onTap: () => _setMode(true),
-            ),
-          ],
-        ),
-        const SizedBox(height: 10),
-
         // Multi-Character Selector (e.g. for "你好" -> "你", "好")
         if (_characters.length > 1)
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+            child: Wrap(
+              alignment: WrapAlignment.center,
+              runSpacing: 4,
               children: List.generate(_characters.length, (idx) {
                 final c = _characters[idx];
                 final isSelected = idx == _selectedCharIndex;
@@ -382,47 +402,94 @@ class _HanziStrokeWidgetState extends State<HanziStrokeWidget> {
             ),
           ),
 
-        // Tianzige (米字格) Container with HanziWriter inside WebView
         Center(
-          child: Container(
-            width: 220,
-            height: 220,
-            decoration: BoxDecoration(
-              color: const Color(0xFFFFFDF9),
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0xFFE57373), width: 3),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.red.withOpacity(0.08),
-                  blurRadius: 12,
-                  offset: const Offset(0, 4),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 200),
+            child: AspectRatio(
+              aspectRatio: 1,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFFFDF9),
+                  border: Border.all(color: AppColors.paperLine),
                 ),
-              ],
-            ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(13),
-              child: _webViewController != null
-                  ? WebViewWidget(controller: _webViewController!)
-                  : const Center(
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    ),
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    if (_webViewController != null) _platformBoard(_webViewController!),
+                    if (!_isWebViewReady)
+                      ColoredBox(
+                        color: const Color(0xFFFFFDF9),
+                        child: Center(
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(_currentChar, locale: const Locale('zh', 'CN'),
+                                  style: const TextStyle(fontSize: 48)),
+                              if (_loadFailed)
+                                TextButton(
+                                  onPressed: _retryBoard,
+                                  child: Text(isEn ? 'Retry stroke order' : 'Muat ulang goresan'),
+                                )
+                              else
+                                const SizedBox(width: 18, height: 18,
+                                  child: CircularProgressIndicator(strokeWidth: 2)),
+                            ],
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
             ),
           ),
         ),
 
         const SizedBox(height: 12),
 
+        Text(
+          '${widget.vocab.pinyin} · ${widget.vocab.meaning}',
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+            color: AppColors.getToneColor(widget.vocab.tone),
+          ),
+        ),
+        const SizedBox(height: 8),
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 8,
+          runSpacing: 4,
+          children: [
+            _buildTabPill(
+              icon: Icons.play_circle_fill_rounded,
+              label: isEn ? 'Watch' : 'Lihat',
+              isActive: !_isTracingMode,
+              onTap: () => _setMode(false),
+            ),
+            _buildTabPill(
+              icon: Icons.edit_rounded,
+              label: isEn ? 'Trace' : 'Tulis',
+              isActive: _isTracingMode,
+              onTap: () => _setMode(true),
+            ),
+          ],
+        ),
+        const SizedBox(height: 10),
+
         // Controls bar under Tianzige
         if (!_isTracingMode)
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 8,
+            runSpacing: 4,
             children: [
               // Replay Button
               ElevatedButton.icon(
                 onPressed: _replayStrokes,
                 icon: const Icon(Icons.replay_rounded, size: 20),
                 label: Text(
-                  loc.t('replay_strokes'),
+                  isEn ? 'Replay' : 'Putar ulang',
                   style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
                 ),
                 style: ElevatedButton.styleFrom(
@@ -433,13 +500,12 @@ class _HanziStrokeWidgetState extends State<HanziStrokeWidget> {
                   elevation: 2,
                 ),
               ),
-              const SizedBox(width: 8),
 
               // Speed toggle (0.5x / 1.0x)
               ActionChip(
                 backgroundColor: const Color(0xFFF5F5F5),
                 label: Text(
-                  _animSpeed == 0.5 ? '⚡ 0.5x (Lambat)' : '⚡ 1.0x (Cepat)',
+                  _animSpeed == 0.5 ? '0.5×' : '1×',
                   style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
                 ),
                 onPressed: _toggleSpeed,
@@ -447,12 +513,14 @@ class _HanziStrokeWidgetState extends State<HanziStrokeWidget> {
             ],
           )
         else
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 8,
+            runSpacing: 4,
             children: [
               // Reset / Try again Quiz
               OutlinedButton.icon(
-                onPressed: _loadCharacterInWebView,
+                onPressed: _retryBoard,
                 icon: const Icon(Icons.refresh_rounded, size: 18),
                 label: Text(
                   isEn ? 'Retry Quiz' : 'Ulangi Latihan',
@@ -465,7 +533,6 @@ class _HanziStrokeWidgetState extends State<HanziStrokeWidget> {
                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                 ),
               ),
-              const SizedBox(width: 10),
 
               // Celebration badge if completed
               if (_quizCompleted)
@@ -505,7 +572,7 @@ class _HanziStrokeWidgetState extends State<HanziStrokeWidget> {
                   : 'Tulis aksara dengan jari tanganmu di atas kotak merah!'),
           style: const TextStyle(
             fontSize: 11,
-            color: Color(0xFF78909C),
+            color: AppColors.mutedInk,
             fontWeight: FontWeight.w600,
           ),
           textAlign: TextAlign.center,

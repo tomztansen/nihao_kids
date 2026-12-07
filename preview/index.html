@@ -725,48 +725,36 @@
       border-top: 1px solid #333;
     }
   </style>
+  <link rel="stylesheet" href="paper.css">
 </head>
 <body>
 
   <div class="phone-container">
     <!-- Top Status Bar -->
-    <div class="top-bar">
-      <div class="badge badge-bamboo">
-        <span>🎋</span>
-        <span id="bamboo-count">10</span>
+    <header class="top-bar">
+      <div class="balances">
+        <span class="balance"><span id="bamboo-count">0</span> <span id="bamboo-label">Bambu</span></span>
+        <span class="balance"><span id="stars-count">0</span> <span id="stars-label">Bintang</span></span>
       </div>
-
-      <!-- Quick Language Switcher Button -->
-      <button id="web-lang-toggle" onclick="toggleWebLanguage()" style="background:#FFF9C4; border:2px solid #FBC02D; border-radius:16px; padding:4px 10px; font-size:12px; font-weight:800; color:#37474F; cursor:pointer;">
-        🇮🇩 ID
-      </button>
-
-      <!-- Install APK / QR Code Button -->
-      <a href="../download.html" target="_blank" style="background:#E8F5E9; border:2px solid #4CAF50; border-radius:16px; padding:4px 10px; font-size:12px; font-weight:800; color:#2E7D32; text-decoration:none; display:flex; align-items:center; gap:4px;">
-        <span>📲</span>
-        <span>Pasang di HP</span>
-      </a>
-
-      <!-- CLICK TO WATCH REWARDED AD -->
-      <button class="ad-reward-btn" onclick="startAdMobVideoAd()">
-        <span>🎬</span>
-        <span id="ad-btn-label">Tonton Iklan (+5🎋)</span>
-      </button>
-
-      <div class="badge badge-stars">
-        <span>⭐</span>
-        <span id="stars-count">15</span>
+      <div class="top-tools">
+        <button id="web-lang-toggle" type="button" onclick="toggleWebLanguage()">ID</button>
+        <a href="../download.html" id="install-label">Unduh APK</a>
+        <button class="ad-reward-btn" type="button" onclick="startAdMobVideoAd()">
+          <span id="ad-btn-label">Tonton untuk bambu</span>
+        </button>
       </div>
-    </div>
+    </header>
 
     <!-- SCREEN 1: GRADE SELECTION (HOME) -->
     <div id="screen-grades" class="screen active">
-      <div class="panda-wrapper" onclick="playVocabAudio('p39', '你好！我是宝宝！')">
-        <div class="speech-bubble">
-          Ni Hao! Aku Bao Bao si Panda! 🐼<br>
-          <span style="font-size:11px; color:#2E7D32;">(Sentuh aku atau tombol kuning untuk suara!)</span>
+      <div class="panda-wrapper">
+        <div class="welcome">
+          <p class="welcome-hanzi" lang="zh-Hans">你好</p>
+          <p class="speech-bubble">Kenalan dengan Bao Bao</p>
+          <button class="sound-btn-main" type="button" id="welcome-listen"
+            onclick="playVocabAudio('p39', '你好')">Dengarkan</button>
         </div>
-        <svg class="panda-avatar" viewBox="0 0 100 100">
+        <svg class="panda-avatar" viewBox="0 0 100 100" aria-hidden="true">
           <circle cx="20" cy="22" r="14" fill="#263238"/>
           <circle cx="80" cy="22" r="14" fill="#263238"/>
           <circle cx="50" cy="55" r="42" fill="#FFFFFF" stroke="#263238" stroke-width="4"/>
@@ -785,69 +773,62 @@
         </svg>
       </div>
 
-      <!-- SOUND & WARDROBE BUTTONS ROW -->
-      <div style="display:flex; gap:8px; margin: 2px auto 10px; width: 100%;">
-        <button class="sound-btn-main" style="flex:1; margin:0; font-size:13px; padding:10px 8px;" onclick="playVocabAudio('p39', '你好！你好！')">
-          <span>🔊 "Ni Hao!"</span>
-        </button>
-        <button class="sound-btn-main" style="flex:1; margin:0; font-size:13px; padding:10px 8px; background:linear-gradient(180deg, #81D4FA, #29B6F6); border-color:#0288D1; box-shadow:0 4px 0 #0277BD; color:white;" onclick="openPandaWardrobe()">
-          <span id="btn-wardrobe-label">👗 Kostum Panda</span>
-        </button>
-      </div>
-
-      <div class="app-heading" style="display:flex; align-items:center; justify-content:center; gap:12px; margin: 6px 0 14px;">
-        <img src="images/app_icon.jpg" alt="NiHao Kids" style="width:48px; height:48px; border-radius:12px; box-shadow:0 3px 8px rgba(0,0,0,0.15); border: 2px solid #FFF;">
+      <div class="app-heading">
+        <img src="images/app_icon.jpg" alt="">
         <div>
-          <h1 class="app-title" style="margin:0; text-align:left; font-size:22px;">NiHao Kids</h1>
-          <p class="app-subtitle" style="margin:0; text-align:left; font-size:12px;">Pilih Kelas Sekolahmu:</p>
+          <h1 class="app-title">NiHao Kids</h1>
+          <p class="app-subtitle">Pilih jenjang</p>
         </div>
       </div>
 
       <!-- Grade 1: PAUD & Nursery (Bintang Cilik) -->
-      <div class="grade-card grade-tk" onclick="selectGrade('paud', 'Bintang Cilik (PAUD)')">
-        <div class="grade-icon icon-tk">🐣</div>
-        <div class="grade-info" style="flex:1;">
-          <h3>Bintang Cilik (PAUD) <span class="age-pill">3 - 4 Thn</span></h3>
-          <p>Piktogram Visual, Bunyi Nada & Angka Jari</p>
-        </div>
-        <span style="font-size:18px; color:#B0BEC5;">➔</span>
-      </div>
+      <button type="button" class="grade-card grade-tk" onclick="selectGrade('paud', 'Bintang Cilik (PAUD)')">
+        <span class="grade-icon icon-tk" aria-hidden="true">🐣</span>
+        <span class="grade-info" style="flex:1;">
+          <span class="grade-title">Bintang Cilik (PAUD) <span class="age-pill">3 - 4 Thn</span></span>
+          <span class="grade-desc">Piktogram Visual, Bunyi Nada & Angka Jari</span>
+        </span>
+        <span class="grade-arrow" aria-hidden="true">›</span>
+      </button>
 
       <!-- Grade 2: TK-A & TK-B (Tunas Ceria) -->
-      <div class="grade-card grade-sd1" onclick="selectGrade('tk', 'Tunas Ceria (TK A/B)')">
-        <div class="grade-icon icon-sd1">🎈</div>
-        <div class="grade-info" style="flex:1;">
-          <h3>Tunas Ceria (TK A/B) <span class="age-pill">5 - 6 Thn</span></h3>
-          <p>Pinyin, Buah, Sayur, Hewan & Perintah Kelas</p>
-        </div>
-        <span style="font-size:18px; color:#B0BEC5;">➔</span>
-      </div>
+      <button type="button" class="grade-card grade-sd1" onclick="selectGrade('tk', 'Tunas Ceria (TK A/B)')">
+        <span class="grade-icon icon-sd1" aria-hidden="true">🎈</span>
+        <span class="grade-info" style="flex:1;">
+          <span class="grade-title">Tunas Ceria (TK A/B) <span class="age-pill">5 - 6 Thn</span></span>
+          <span class="grade-desc">Pinyin, Buah, Sayur, Hewan & Perintah Kelas</span>
+        </span>
+        <span class="grade-arrow" aria-hidden="true">›</span>
+      </button>
 
       <!-- Grade 3: SD Kelas 1 - 3 (Penjelajah) -->
-      <div class="grade-card grade-sd1" style="border-color:#29B6F6;" onclick="selectGrade('sdLower', 'Penjelajah (SD 1 - 3)')">
-        <div class="grade-icon" style="background:#E1F5FE;">🐼</div>
-        <div class="grade-info" style="flex:1;">
-          <h3>Penjelajah (SD 1 - 3) <span class="age-pill" style="background:#E1F5FE; color:#0288D1;">7 - 9 Thn</span></h3>
-          <p>Kurikulum SD: Jam, Hari, Benda Kelas & YCT 1</p>
-        </div>
-        <span style="font-size:18px; color:#B0BEC5;">➔</span>
-      </div>
+      <button type="button" class="grade-card grade-sd1" onclick="selectGrade('sdLower', 'Penjelajah (SD 1 - 3)')">
+        <span class="grade-icon icon-sd4" aria-hidden="true">🐼</span>
+        <span class="grade-info" style="flex:1;">
+          <span class="grade-title">Penjelajah (SD 1 - 3) <span class="age-pill">7 - 9 Thn</span></span>
+          <span class="grade-desc">Kurikulum SD: Jam, Hari, Benda Kelas & YCT 1</span>
+        </span>
+        <span class="grade-arrow" aria-hidden="true">›</span>
+      </button>
 
       <!-- Grade 4: SD Kelas 4 - 6 (Pendekar YCT) -->
-      <div class="grade-card grade-sd4" onclick="selectGrade('sdUpper', 'Pendekar YCT (SD 4 - 6)')">
-        <div class="grade-icon icon-sd4">🐉</div>
-        <div class="grade-info" style="flex:1;">
-          <h3>Pendekar YCT (SD 4 - 6) <span class="age-pill">10 - 12 Thn</span></h3>
-          <p>Percakapan Harian, Hobi, Arah, Belanja & YCT 2</p>
-        </div>
-        <span style="font-size:18px; color:#B0BEC5;">➔</span>
-      </div>
+      <button type="button" class="grade-card grade-sd4" onclick="selectGrade('sdUpper', 'Pendekar YCT (SD 4 - 6)')">
+        <span class="grade-icon icon-sd4" aria-hidden="true">🐉</span>
+        <span class="grade-info" style="flex:1;">
+          <span class="grade-title">Pendekar YCT (SD 4 - 6) <span class="age-pill">10 - 12 Thn</span></span>
+          <span class="grade-desc">Percakapan Harian, Hobi, Arah, Belanja & YCT 2</span>
+        </span>
+        <span class="grade-arrow" aria-hidden="true">›</span>
+      </button>
+      <button class="quiet-action" type="button" onclick="openPandaWardrobe()">
+        <span id="btn-wardrobe-label">Kostum Panda</span>
+      </button>
     </div>
 
     <!-- SCREEN 2: ADVENTURE MAP -->
     <div id="screen-map" class="screen">
       <div class="map-header">
-        <button class="back-btn" onclick="showScreen('screen-grades')">⬅️</button>
+        <button class="back-btn" onclick="showScreen('screen-grades')">←</button>
         <span class="map-title" id="map-grade-title">Peta Petualangan</span>
         <div style="width:36px;"></div>
       </div>
@@ -860,34 +841,34 @@
     <!-- SCREEN 3: FLASHCARD -->
     <div id="screen-flashcard" class="screen">
       <div class="map-header">
-        <button class="back-btn" onclick="showScreen('screen-map')">⬅️</button>
+        <button class="back-btn" onclick="showScreen('screen-map')">←</button>
         <span class="map-title" id="fc-counter">1 / 4</span>
-        <button class="node-audio-btn" onclick="speakCurrent()">🔊</button>
+        <span aria-hidden="true"></span>
       </div>
 
       <!-- Segmented Tab Switcher (Vocab vs Stroke Order) -->
-      <div style="display:flex; justify-content:center; gap:8px; margin: 4px 0 10px;">
-        <button id="fc-tab-vocab" onclick="switchFcTab('vocab')" style="flex:1; padding:8px 12px; border:none; border-radius:12px; font-weight:800; font-size:12px; cursor:pointer; background:var(--primary-yellow); color:#263238; box-shadow:0 3px 0 #F57F17;">
-          🎴 <span id="fc-tab-vocab-text">Kartu Kata</span>
+      <div class="flash-tabs">
+        <button id="fc-tab-vocab" onclick="switchFcTab('vocab')" aria-pressed="true" aria-controls="fc-vocab-view">
+          <span id="fc-tab-vocab-text">Kartu Kata</span>
         </button>
-        <button id="fc-tab-stroke" onclick="switchFcTab('stroke')" style="flex:1; padding:8px 12px; border:none; border-radius:12px; font-weight:800; font-size:12px; cursor:pointer; background:#ECEFF1; color:#546E7A; box-shadow:0 3px 0 #CFD8DC;">
-          ✍️ <span id="fc-tab-stroke-text">Urutan Goresan</span>
+        <button id="fc-tab-stroke" onclick="switchFcTab('stroke')" aria-pressed="false" aria-controls="fc-stroke-view">
+          <span id="fc-tab-stroke-text">Urutan Goresan</span>
         </button>
       </div>
 
       <!-- Tab 1: Vocab Flashcard View -->
       <div id="fc-vocab-view">
         <div class="flashcard">
-          <div class="flash-emoji" id="fc-emoji">🤝</div>
-          <div class="flash-hanzi" id="fc-hanzi" onclick="speakCurrent()" title="Klik untuk mendengar suara">你好</div>
-          <div class="pinyin-badge" id="fc-pinyin" onclick="speakCurrent()" style="color: var(--tone-3); border-color: var(--tone-3); background: #E8F5E9;">
+          <div class="flash-emoji" id="fc-emoji" aria-hidden="true">🤝</div>
+          <div class="flash-hanzi" id="fc-hanzi" lang="zh-Hans">你好</div>
+          <div class="pinyin-badge" id="fc-pinyin" data-tone="3">
             nǐ hǎo
           </div>
 
           <!-- BIG ULTRA PROMINENT SOUND BUTTON -->
           <button class="sound-btn-flashcard" onclick="speakCurrent()">
-            <span style="font-size: 24px;">🔊</span>
-            <span id="fc-sound-btn-text">DENGARKAN SUARA</span>
+            <span aria-hidden="true">🔊</span>
+            <span id="fc-sound-btn-text">Dengarkan pengucapan</span>
           </button>
 
           <div class="meaning-text" id="fc-meaning">Halo</div>
@@ -895,43 +876,43 @@
       </div>
 
       <!-- Tab 2: Stroke Order Tianzige View -->
-      <div id="fc-stroke-view" style="display:none;">
+      <div id="fc-stroke-view" hidden>
         <div class="flashcard" style="padding:16px 12px; display:flex; flex-direction:column; align-items:center;">
           <!-- Character selector pills if multi-char -->
-          <div id="stroke-char-selector" style="display:flex; justify-content:center; gap:8px; margin-bottom:10px;"></div>
+          <div id="stroke-char-selector"></div>
 
           <!-- Tianzige Calligraphy Grid Container with HanziWriter -->
-          <div class="tianzige-box" style="position:relative; width:220px; height:220px; border:3px solid #E53935; border-radius:16px; background:#FFFDF7; margin:0 auto; overflow:hidden; box-shadow:0 4px 12px rgba(229,57,53,0.15);">
+          <div class="tianzige-box">
             <!-- Traditional Red Dashed Rice Grid (米字格) -->
-            <svg style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none;" viewBox="0 0 220 220">
+            <svg aria-hidden="true" viewBox="0 0 220 220">
               <line x1="110" y1="0" x2="110" y2="220" stroke="#FFCDD2" stroke-width="1.5" stroke-dasharray="5,5"/>
               <line x1="0" y1="110" x2="220" y2="110" stroke="#FFCDD2" stroke-width="1.5" stroke-dasharray="5,5"/>
               <line x1="0" y1="0" x2="220" y2="220" stroke="#FFEBEE" stroke-width="1.2" stroke-dasharray="4,4"/>
               <line x1="0" y1="220" x2="220" y2="0" stroke="#FFEBEE" stroke-width="1.2" stroke-dasharray="4,4"/>
             </svg>
-            <div id="hanzi-writer-container" style="position:relative; z-index:2; width:220px; height:220px;"></div>
+            <div id="hanzi-writer-container" lang="zh-Hans"></div>
           </div>
 
           <!-- Stroke Control Buttons Row -->
-          <div style="display:flex; justify-content:center; gap:8px; margin-top:14px; width:100%;">
-            <button onclick="replayHanziStrokes()" style="flex:1; padding:8px 10px; background:#4CAF50; color:white; border:none; border-radius:12px; font-weight:800; font-size:12px; cursor:pointer; box-shadow:0 3px 0 #2E7D32;">
-              🔄 <span id="stroke-btn-replay">Ulangi</span>
+          <div class="stroke-actions">
+            <button onclick="replayHanziStrokes()">
+              <span id="stroke-btn-replay">Ulangi</span>
             </button>
-            <button id="stroke-speed-btn" onclick="toggleStrokeSpeed()" style="padding:8px 10px; background:#E0F2F1; color:#00796B; border:1px solid #80CBC4; border-radius:12px; font-weight:800; font-size:12px; cursor:pointer;">
-              ⚡ 0.5x
+            <button id="stroke-speed-btn" onclick="toggleStrokeSpeed()">
+              0.5×
             </button>
-            <button onclick="practiceHanziQuiz()" style="flex:1; padding:8px 10px; background:#FF9800; color:white; border:none; border-radius:12px; font-weight:800; font-size:12px; cursor:pointer; box-shadow:0 3px 0 #E65100;">
-              ✍️ <span id="stroke-btn-quiz">Latihan Tulis</span>
+            <button onclick="practiceHanziQuiz()">
+              <span id="stroke-btn-quiz">Latihan Tulis</span>
             </button>
           </div>
-          <div id="stroke-hint-text" style="font-size:11px; color:#78909C; margin-top:8px; font-weight:600;">
+          <div id="stroke-hint-text">
             Ikuti goresan animasi untuk belajar menulis Hanzi!
           </div>
         </div>
       </div>
 
-      <div style="display:flex; gap:10px;">
-        <button class="action-btn" style="background:#FFA726; box-shadow:0 4px 0 #F57C00;" onclick="prevCard()"><span id="btn-fc-prev">◀ Sebelumnya</span></button>
+      <div class="flash-nav">
+        <button class="action-btn" id="prev-fc-btn" onclick="prevCard()"><span id="btn-fc-prev">◀ Sebelumnya</span></button>
         <button class="action-btn" id="next-fc-btn" onclick="nextCard()"><span id="btn-fc-next">Berikutnya ▶</span></button>
       </div>
     </div>
@@ -939,19 +920,19 @@
     <!-- SCREEN 4: QUIZ -->
     <div id="screen-quiz" class="screen">
       <div class="map-header">
-        <button class="back-btn" onclick="showScreen('screen-map')">⬅️</button>
-        <span class="map-title">Kuis NiHao Kids 🎯</span>
+        <button class="back-btn" onclick="showScreen('screen-map')">←</button>
+        <span class="map-title quiz-title">Kuis NiHao Kids</span>
         <div style="width:36px;"></div>
       </div>
 
       <div class="quiz-box">
-        <div style="font-size:13px; color:#78909C; margin-bottom:4px;">Apa arti kata ini?</div>
-        <div id="quiz-hanzi" style="font-family:'Noto Sans SC'; font-size:52px; font-weight:900; margin:6px 0; color:var(--panda-black); cursor:pointer;" onclick="speakCurrentQuiz()">
+        <div id="quiz-prompt-text">Apa arti kata ini?</div>
+        <div id="quiz-hanzi" lang="zh-Hans" style="font-family:'Noto Sans SC'; font-size:52px; font-weight:900; margin:6px 0; color:var(--panda-black); ">
           你好
         </div>
         <button class="sound-btn-flashcard" style="margin: 4px auto; font-size:14px; padding:10px 16px;" onclick="speakCurrentQuiz()">
-          <span style="font-size: 18px;">🔊</span>
-          <span>Putar Suara Mandarin</span>
+          <span aria-hidden="true">🔊</span>
+          <span id="quiz-audio-text">Dengarkan pengucapan</span>
         </button>
       </div>
 
@@ -963,8 +944,8 @@
     <!-- SCREEN 5: PANDA WARDROBE / BAMBOO SHOP -->
     <div id="screen-wardrobe" class="screen">
       <div class="map-header">
-        <button class="back-btn" onclick="showScreen('screen-grades')">⬅️</button>
-        <span class="map-title">Lemari Kostum Panda 🐼</span>
+        <button class="back-btn" onclick="showScreen('screen-grades')">←</button>
+        <span class="map-title" id="wardrobe-title">Kostum Panda</span>
         <div style="width:36px;"></div>
       </div>
 
@@ -987,14 +968,11 @@
           </svg>
         </div>
         <div style="font-weight:bold; font-size:14px; margin-top:8px; color:var(--panda-black);">
-          Bao Bao siap bergaya! <span id="panda-premium-badge" style="display:none; background:#FF8F00; color:white; font-size:10px; padding:2px 6px; border-radius:8px; vertical-align:middle;">PREMIUM 👑</span>
+          <span id="outfit-label">Kostum Bao Bao</span> <span id="panda-premium-badge" style="display:none; background:#FF8F00; color:white; font-size:10px; padding:2px 6px; border-radius:8px; vertical-align:middle;">PREMIUM 👑</span>
         </div>
       </div>
 
-      <!-- PARENT CORNER BUTTON -->
-      <button class="sound-btn-main" style="margin: 0 0 12px; width: 100%; font-size: 12px; padding: 10px; background: linear-gradient(180deg, #FFF8E1, #FFECB3); border-color: #FFB300; box-shadow: 0 3px 0 #FFA000; color: #4E342E;" onclick="openParentalGate()">
-        <span>👨‍👩‍👧 Pojok Orang Tua (Bebas Iklan & Top Up) ➔</span>
-      </button>
+      <button class="quiet-action" id="open-parent-gate" onclick="openParentalGate()">Pojok orang tua</button>
 
       <!-- Wardrobe Items List -->
       <div id="wardrobe-items-list" style="display:flex; flex-direction:column; gap:10px;">
@@ -1005,11 +983,10 @@
     <!-- BOTTOM PERMANENT ADMOB TEST BANNER (Rating G - COPPA Compliant) -->
     <div class="admob-banner-container" id="main-admob-banner">
       <div class="admob-banner-text">
-        <span class="admob-badge">Test Ad</span>
-        <span>Google AdMob Banner (Rating G)</span>
+        <span id="sim-banner-text">Simulasi iklan</span>
       </div>
-      <button onclick="startAdMobVideoAd()" style="background:#FFF9C4; border:1px solid #FBC02D; border-radius:10px; padding:2px 8px; font-size:10px; font-weight:bold; cursor:pointer;">
-        🎬 Tes Video
+      <button class="quiet-action" onclick="startAdMobVideoAd()">
+        <span id="sim-video-text">Coba video</span>
       </button>
     </div>
 
@@ -1058,106 +1035,42 @@
     </div>
 
     <!-- PARENTAL GATE MODAL (COPPA & Play Families Policy) -->
-    <div id="parental-gate-modal" class="admob-overlay" style="background: rgba(0,0,0,0.7); display: none; z-index: 1000;">
+    <div id="parental-gate-modal" role="dialog" aria-modal="true" aria-labelledby="parent-gate-title"
+      class="admob-overlay" style="background: rgba(0,0,0,0.7); display: none; z-index: 1000;">
       <div style="background: white; border-radius: 24px; padding: 22px; width: 90%; max-width: 320px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); text-align: center;">
         <div style="font-size: 32px; margin-bottom: 6px;">👨‍👩‍👧</div>
-        <h3 style="margin: 0 0 6px; font-size: 17px; color: #263238;">Kunci Orang Tua</h3>
-        <p style="font-size: 11px; color: #78909C; margin: 0 0 14px;">
-          Khusus untuk orang dewasa. Selesaikan soal matematika berikut untuk membuka menu pembelian:
+        <h3 style="margin: 0 0 6px; font-size: 17px; color: #263238;" id="parent-gate-title">Pojok orang tua</h3>
+        <p id="parent-gate-intro">
+          Jawab soal untuk membuka Pojok Orang Tua.
         </p>
         <div id="gate-math-display" style="background: #FFF8E1; border: 2px solid #FFE082; border-radius: 14px; padding: 10px; font-size: 24px; font-weight: 900; color: #37474F; margin-bottom: 12px; letter-spacing: 2px;">
           24 + 17 = ?
         </div>
-        <input type="number" id="gate-math-input" placeholder="Tulis jawaban" style="width: 80%; padding: 10px; border-radius: 12px; border: 2px solid #CFD8DC; font-size: 20px; font-weight: bold; text-align: center; margin-bottom: 12px; outline: none;" onkeydown="if(event.key==='Enter') verifyParentalGate()">
-        <div id="gate-error-msg" style="color: #E53935; font-size: 11px; font-weight: bold; min-height: 16px; margin-bottom: 8px;"></div>
+        <input type="number" id="gate-math-input" placeholder="Tulis jawaban" style="width: 80%; padding: 10px; border-radius: 12px; border: 2px solid #CFD8DC; font-size: 20px; font-weight: bold; text-align: center; margin-bottom: 12px;" onkeydown="if(event.key==='Enter') { event.preventDefault(); verifyParentalGate(); }">
+        <div id="gate-error-msg" role="status" style="color: #E53935; font-size: 11px; font-weight: bold; min-height: 16px; margin-bottom: 8px;"></div>
         <div style="display: flex; gap: 8px;">
-          <button onclick="closeParentalGate()" style="flex: 1; padding: 10px; border: none; background: #ECEFF1; border-radius: 12px; font-weight: bold; color: #546E7A; cursor: pointer;">Batal</button>
-          <button onclick="verifyParentalGate()" style="flex: 1; padding: 10px; border: none; background: var(--secondary-green); border-radius: 12px; font-weight: bold; color: white; cursor: pointer;">Lanjutkan ➔</button>
+          <button onclick="closeParentalGate()" style="flex: 1; padding: 10px; border: none; background: #ECEFF1; border-radius: 12px; font-weight: bold; color: #546E7A; cursor: pointer;" id="gate-cancel">Batal</button>
+          <button onclick="verifyParentalGate()" style="flex: 1; padding: 10px; border: none; background: var(--secondary-green); border-radius: 12px; font-weight: bold; color: white; cursor: pointer;" id="gate-continue">Lanjutkan</button>
         </div>
       </div>
     </div>
 
-    <!-- PARENT STORE MODAL (GOOGLE PLAY IAP SIMULATOR) -->
-    <div id="parent-store-modal" class="admob-overlay" style="background: rgba(0,0,0,0.7); display: none; z-index: 1000; overflow-y: auto;">
-      <div style="background: white; border-radius: 28px; padding: 20px; width: 92%; max-width: 360px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); max-height: 90vh; overflow-y: auto;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-          <div style="display: flex; align-items: center; gap: 8px;">
-            <span style="font-size: 24px;">👨‍👩‍👧</span>
-            <span style="font-weight: 800; font-size: 16px; color: #263238;">Pojok Orang Tua</span>
-          </div>
-          <button onclick="closeParentStore()" style="background: none; border: none; font-size: 20px; cursor: pointer; color: #90A4AE;">✕</button>
-        </div>
-
-        <!-- Under Development Banner -->
-        <div style="background: #FFF8E1; border: 1.5px solid #FFB300; border-radius: 14px; padding: 10px 12px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
-          <span style="font-size: 18px;">🛠️</span>
-          <span style="font-size: 11px; font-weight: 700; color: #5D4037;">Fitur pembayaran saat ini masih dalam tahap pengembangan (Segera Hadir).</span>
-        </div>
-
-        <!-- Bao Bao Premium Hero Card -->
-        <div style="background: linear-gradient(135deg, #FFF8E1, #FFECB3); border: 2px solid #FFB300; border-radius: 20px; padding: 14px; margin-bottom: 14px;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-            <div style="font-weight: 900; font-size: 15px; color: #4E342E;">👑 Bao Bao Premium</div>
-            <span style="background: #FF8F00; color: white; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 6px;">Sekali Bayar</span>
-          </div>
-          <div style="font-size: 11px; color: #5D4037; line-height: 1.4; margin-bottom: 10px;">
-            • 🚫 Bebas semua iklan selamanya<br>
-            • 🎋 Bonus langsung +100 Bambu<br>
-            • 👑 Mahkota Kaisar Emas Eksklusif<br>
-            • ⚡ +20% Bonus XP Belajar & Lencana Emas
-          </div>
-          <div id="premium-status-btn-container">
-            <button onclick="simulateBuyPremium()" style="width: 100%; padding: 10px; border: none; background: #E65100; border-radius: 12px; color: white; font-weight: 900; font-size: 13px; cursor: pointer; box-shadow: 0 3px 0 #BF360C;">
-              Rp49.000 (Dalam Pengembangan)
-            </button>
-          </div>
-        </div>
-
-        <!-- Top Up Bambu Header -->
-        <div style="font-size: 13px; font-weight: 800; color: #263238; margin-bottom: 8px;">🎋 Paket Top Up Bambu Panda</div>
-        
-        <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px;">
-          <div style="display: flex; justify-content: space-between; align-items: center; background: #F5F5F5; padding: 8px 12px; border-radius: 12px;">
-            <div>
-              <div style="font-size: 12px; font-weight: 700;">Mini: 100 Bambu</div>
-              <div style="font-size: 9px; color: #78909C;">Rp100/bambu</div>
-            </div>
-            <button onclick="simulateBuyBamboo(100, 'Rp10.000')" style="background: #81C784; border: none; color: white; font-size: 11px; font-weight: 800; padding: 6px 12px; border-radius: 8px; cursor: pointer;">Rp10.000</button>
-          </div>
-
-          <div style="display: flex; justify-content: space-between; align-items: center; background: #F5F5F5; padding: 8px 12px; border-radius: 12px;">
-            <div>
-              <div style="font-size: 12px; font-weight: 700;">Small: 250 Bambu</div>
-              <div style="font-size: 9px; color: #78909C;">Rp80/bambu</div>
-            </div>
-            <button onclick="simulateBuyBamboo(250, 'Rp20.000')" style="background: #4CAF50; border: none; color: white; font-size: 11px; font-weight: 800; padding: 6px 12px; border-radius: 8px; cursor: pointer;">Rp20.000</button>
-          </div>
-
-          <div style="display: flex; justify-content: space-between; align-items: center; background: #E8F5E9; border: 1px solid #A5D6A7; padding: 8px 12px; border-radius: 12px;">
-            <div>
-              <div style="font-size: 12px; font-weight: 700; color: #1B5E20;">Large: 600 Bambu (Populer)</div>
-              <div style="font-size: 9px; color: #388E3C;">Rp75/bambu</div>
-            </div>
-            <button onclick="simulateBuyBamboo(600, 'Rp45.000')" style="background: #2E7D32; border: none; color: white; font-size: 11px; font-weight: 800; padding: 6px 12px; border-radius: 8px; cursor: pointer;">Rp45.000</button>
-          </div>
-
-          <div style="display: flex; justify-content: space-between; align-items: center; background: #F5F5F5; padding: 8px 12px; border-radius: 12px;">
-            <div>
-              <div style="font-size: 12px; font-weight: 700;">Mega: 1.500 Bambu</div>
-              <div style="font-size: 9px; color: #78909C;">Rp66/bambu (Hemat)</div>
-            </div>
-            <button onclick="simulateBuyBamboo(1500, 'Rp99.000')" style="background: #1B5E20; border: none; color: white; font-size: 11px; font-weight: 800; padding: 6px 12px; border-radius: 8px; cursor: pointer;">Rp99.000</button>
-          </div>
-        </div>
-
-        <div style="text-align: center; margin-bottom: 8px;">
-          <button onclick="simulateRestore()" style="background: none; border: none; color: #546E7A; font-size: 11px; font-weight: 700; cursor: pointer; text-decoration: underline;">
-            🔄 Pulihkan Pembelian (Restore Purchases)
-          </button>
-        </div>
-        <div style="font-size: 9px; color: #90A4AE; text-align: center; line-height: 1.3;">
-          🔒 Pembayaran resmi via Google Play Billing. Materi belajar 100% gratis tanpa pembelian ini.
-        </div>
+    <div id="parent-store-modal" role="dialog" aria-modal="true" aria-labelledby="store-title"
+      class="admob-overlay store-overlay" style="display:none;">
+      <div class="store-dialog">
+        <header class="store-header">
+          <h2 id="store-title">Pojok orang tua</h2>
+          <button class="back-btn" id="store-close" onclick="closeParentStore()" aria-label="Tutup">×</button>
+        </header>
+        <p class="store-availability" id="store-availability"></p>
+        <section class="store-pack">
+          <h3>Bao Bao Premium</h3>
+          <ul id="premium-benefits"></ul>
+          <div id="premium-status-btn-container"></div>
+        </section>
+        <h3 id="bamboo-packs-title">Paket bambu</h3>
+        <div id="bamboo-packs"></div>
+        <button class="quiet-action" id="restore-purchases" onclick="simulateRestore()" hidden></button>
       </div>
     </div>
 
@@ -1340,19 +1253,19 @@
 
     const i18n = {
       id: {
-        appSubtitle: "Pilih Kelas Sekolahmu:",
-        installHp: "Pasang di HP",
-        watchAd: "Tonton Iklan (+5🎋)",
-        pandaSpeech: "Ni Hao! Aku Bao Bao si Panda! 🐼<br><span style='font-size:11px; color:#2E7D32;'>(Sentuh aku atau tombol kuning untuk suara!)</span>",
-        voiceBtn: "🔊 \"Ni Hao!\"",
-        wardrobeBtn: "👗 Kostum Panda",
+        appSubtitle: "Pilih jenjang",
+        installHp: "Unduh APK",
+        watchAd: "Tonton untuk bambu",
+
+
+        wardrobeBtn: "Kostum Panda",
         mapTitle: "Peta Petualangan",
         tabVocab: "Kartu Kata",
         tabStroke: "Urutan Goresan",
-        soundBtn: "DENGARKAN SUARA",
+        soundBtn: "Dengarkan pengucapan",
         prevBtn: "◀ Sebelumnya",
         nextBtn: "Berikutnya ▶",
-        quizTitle: "Kuis NiHao Kids 🎯",
+        quizTitle: "Kuis NiHao Kids",
         quizQuestion: "Apa arti kata ini?",
         strokeHint: "Ikuti goresan animasi untuk belajar menulis Hanzi!",
         strokeReplay: "Ulangi",
@@ -1360,24 +1273,24 @@
         grades: {
           paud: { title: "Bintang Cilik (PAUD) <span class='age-pill'>3 - 4 Thn</span>", desc: "Piktogram Visual, Bunyi Nada & Angka Jari" },
           tk: { title: "Tunas Ceria (TK A/B) <span class='age-pill'>5 - 6 Thn</span>", desc: "Pinyin, Buah, Sayur, Hewan & Perintah Kelas" },
-          sdLower: { title: "Penjelajah (SD 1 - 3) <span class='age-pill' style='background:#E1F5FE; color:#0288D1;'>7 - 9 Thn</span>", desc: "Kurikulum SD: Jam, Hari, Benda Kelas & YCT 1" },
+          sdLower: { title: "Penjelajah (SD 1 - 3) <span class='age-pill'>7 - 9 Thn</span>", desc: "Kurikulum SD: Jam, Hari, Benda Kelas & YCT 1" },
           sdUpper: { title: "Pendekar YCT (SD 4 - 6) <span class='age-pill'>10 - 12 Thn</span>", desc: "Percakapan Harian, Hobi, Arah, Belanja & YCT 2" }
         }
       },
       en: {
-        appSubtitle: "Select Your Grade Level:",
-        installHp: "Install on Phone",
-        watchAd: "Watch Ad (+5🎋)",
-        pandaSpeech: "Ni Hao! I am Bao Bao the Panda! 🐼<br><span style='font-size:11px; color:#2E7D32;'>(Tap me or yellow button for voice!)</span>",
-        voiceBtn: "🔊 \"Ni Hao!\"",
-        wardrobeBtn: "👗 Panda Costumes",
+        appSubtitle: "Choose your grade",
+        installHp: "Download APK",
+        watchAd: "Watch for bamboo",
+
+
+        wardrobeBtn: "Panda costumes",
         mapTitle: "Adventure Map",
         tabVocab: "Word Cards",
         tabStroke: "Stroke Order",
-        soundBtn: "LISTEN AUDIO",
+        soundBtn: "Listen to pronunciation",
         prevBtn: "◀ Previous",
         nextBtn: "Next ▶",
-        quizTitle: "NiHao Kids Quiz 🎯",
+        quizTitle: "NiHao Kids Quiz",
         quizQuestion: "What does this word mean?",
         strokeHint: "Follow the stroke animations to practice writing Hanzi!",
         strokeReplay: "Replay",
@@ -1385,7 +1298,7 @@
         grades: {
           paud: { title: "Little Stars (Pre-K) <span class='age-pill'>3 - 4 Yrs</span>", desc: "Visual Pictograms, Tone Sounds & Finger Counting" },
           tk: { title: "Happy Sprouts (Kindergarten) <span class='age-pill'>5 - 6 Yrs</span>", desc: "Pinyin, Fruits, Veggies, Animals & Classroom" },
-          sdLower: { title: "Explorers (Grades 1 - 3) <span class='age-pill' style='background:#E1F5FE; color:#0288D1;'>7 - 9 Yrs</span>", desc: "Elementary Curriculum: Time, Calendar, Objects & YCT 1" },
+          sdLower: { title: "Explorers (Grades 1 - 3) <span class='age-pill'>7 - 9 Yrs</span>", desc: "Elementary Curriculum: Time, Calendar, Objects & YCT 1" },
           sdUpper: { title: "YCT Champions (Grades 4 - 6) <span class='age-pill'>10 - 12 Yrs</span>", desc: "Daily Dialogues, Hobbies, Directions, Shopping & YCT 2" }
         }
       }
@@ -1393,8 +1306,41 @@
 
     function updateWebLanguageUI() {
       const t = i18n[webLang] || i18n.id;
+      document.documentElement.lang = webLang;
+      const en = webLang === 'en';
+      const labels = {
+        'install-label': t.installHp,
+        'welcome-listen': en ? 'Listen' : 'Dengarkan',
+        'bamboo-label': en ? 'Bamboo' : 'Bambu',
+        'stars-label': en ? 'Stars' : 'Bintang',
+        'quiz-prompt-text': t.quizQuestion,
+        'quiz-audio-text': t.soundBtn,
+        'sim-banner-text': en ? 'Ad preview' : 'Simulasi iklan',
+        'sim-video-text': en ? 'Preview video' : 'Coba video',
+        'wardrobe-title': en ? 'Panda costumes' : 'Kostum Panda',
+        'outfit-label': en ? 'Bao Bao’s outfit' : 'Kostum Bao Bao',
+        'open-parent-gate': en ? 'For parents' : 'Pojok orang tua',
+        'parent-gate-title': en ? 'For parents' : 'Pojok orang tua',
+        'gate-cancel': en ? 'Cancel' : 'Batal',
+        'gate-continue': en ? 'Continue' : 'Lanjutkan',
+      };
+      for (const [id, value] of Object.entries(labels)) {
+        document.getElementById(id).textContent = value;
+      }
+      document.querySelectorAll('.back-btn').forEach(button => {
+        button.setAttribute('aria-label', en ? 'Back' : 'Kembali');
+      });
+      document.querySelector('.quiz-title').textContent = t.quizTitle;
+      updateStrokeSpeedLabel();
+      const gateIntro = document.getElementById('parent-gate-intro');
+      gateIntro.textContent = en ? 'Solve the sum to open the parent area.'
+        : 'Jawab soal untuk membuka Pojok Orang Tua.';
+      const gateAnswer = document.getElementById('gate-math-input');
+      gateAnswer.setAttribute('aria-label', en ? 'Your answer' : 'Jawaban');
+      gateAnswer.placeholder = en ? 'Your answer' : 'Tulis jawaban';
       const toggleBtn = document.getElementById('web-lang-toggle');
-      if (toggleBtn) toggleBtn.innerHTML = webLang === 'en' ? '🇬🇧 EN' : '🇮🇩 ID';
+      if (toggleBtn) toggleBtn.textContent = webLang.toUpperCase();
+      toggleBtn.setAttribute('aria-label', en ? 'Switch to Indonesian' : 'Ganti ke bahasa Inggris');
 
       const subEl = document.querySelector('.app-subtitle');
       if (subEl) subEl.textContent = t.appSubtitle;
@@ -1403,7 +1349,7 @@
       if (adLabel) adLabel.textContent = t.watchAd;
 
       const speechEl = document.querySelector('.speech-bubble');
-      if (speechEl) speechEl.innerHTML = t.pandaSpeech;
+      if (speechEl) speechEl.textContent = en ? 'Meet Bao Bao' : 'Kenalan dengan Bao Bao';
 
       const wardrobeBtn = document.getElementById('btn-wardrobe-label');
       if (wardrobeBtn) wardrobeBtn.textContent = t.wardrobeBtn;
@@ -1444,10 +1390,24 @@
         if (k && t.grades[k]) {
           const info = card.querySelector('.grade-info');
           if (info) {
-            info.innerHTML = `<h3>${t.grades[k].title}</h3><p>${t.grades[k].desc}</p>`;
+            info.innerHTML = `<span class="grade-title">${t.grades[k].title}</span><span class="grade-desc">${t.grades[k].desc}</span>`;
           }
         }
       });
+      if (activeLessons.length) {
+        updateMapTitle();
+        renderMapNodes();
+        if (document.getElementById('screen-flashcard').classList.contains('active')) {
+          updateFlashcardUI();
+        }
+        if (document.getElementById('screen-quiz').classList.contains('active')) {
+          updateQuizLabels();
+        }
+      }
+      if (document.getElementById('screen-wardrobe').classList.contains('active')) {
+        renderWardrobe();
+      }
+
     }
 
     function toggleWebLanguage() {
@@ -1461,10 +1421,6 @@
       persistRewards();
       updateWebLanguageUI();
     });
-    setTimeout(() => {
-      persistRewards();
-      updateWebLanguageUI();
-    }, 100);
 
     let currentGradeKey = 'paud';
     let activeLessons = [];
@@ -1490,7 +1446,8 @@
                                     "pinyin": "yī",
                                     "meaning": "Satu",
                                     "tone": 1,
-                                    "emoji": "1️⃣"
+                                    "emoji": "1️⃣",
+                                    "meaningEn": "One"
                               },
                               {
                                     "id": "p2",
@@ -1498,7 +1455,8 @@
                                     "pinyin": "èr",
                                     "meaning": "Dua",
                                     "tone": 4,
-                                    "emoji": "2️⃣"
+                                    "emoji": "2️⃣",
+                                    "meaningEn": "Two"
                               },
                               {
                                     "id": "p3",
@@ -1506,7 +1464,8 @@
                                     "pinyin": "sān",
                                     "meaning": "Tiga",
                                     "tone": 1,
-                                    "emoji": "3️⃣"
+                                    "emoji": "3️⃣",
+                                    "meaningEn": "Three"
                               },
                               {
                                     "id": "p4",
@@ -1514,7 +1473,8 @@
                                     "pinyin": "sì",
                                     "meaning": "Empat",
                                     "tone": 4,
-                                    "emoji": "4️⃣"
+                                    "emoji": "4️⃣",
+                                    "meaningEn": "Four"
                               },
                               {
                                     "id": "p5",
@@ -1522,9 +1482,11 @@
                                     "pinyin": "wǔ",
                                     "meaning": "Lima",
                                     "tone": 3,
-                                    "emoji": "5️⃣"
+                                    "emoji": "5️⃣",
+                                    "meaningEn": "Five"
                               }
-                        ]
+                        ],
+                        "titleEn": "Finger Numbers (1 - 5)"
                   },
                   {
                         "id": "xx_pets",
@@ -1540,7 +1502,8 @@
                                     "pinyin": "māo",
                                     "meaning": "Kucing",
                                     "tone": 1,
-                                    "emoji": "🐱"
+                                    "emoji": "🐱",
+                                    "meaningEn": "Cat"
                               },
                               {
                                     "id": "p7",
@@ -1548,7 +1511,8 @@
                                     "pinyin": "gǒu",
                                     "meaning": "Anjing",
                                     "tone": 3,
-                                    "emoji": "🐶"
+                                    "emoji": "🐶",
+                                    "meaningEn": "Dog"
                               },
                               {
                                     "id": "p8",
@@ -1556,7 +1520,8 @@
                                     "pinyin": "niǎo",
                                     "meaning": "Burung",
                                     "tone": 3,
-                                    "emoji": "🐦"
+                                    "emoji": "🐦",
+                                    "meaningEn": "Bird"
                               },
                               {
                                     "id": "p9",
@@ -1564,7 +1529,8 @@
                                     "pinyin": "yú",
                                     "meaning": "Ikan",
                                     "tone": 2,
-                                    "emoji": "🐟"
+                                    "emoji": "🐟",
+                                    "meaningEn": "Fish"
                               },
                               {
                                     "id": "p10",
@@ -1572,7 +1538,8 @@
                                     "pinyin": "tù",
                                     "meaning": "Kelinci",
                                     "tone": 4,
-                                    "emoji": "🐰"
+                                    "emoji": "🐰",
+                                    "meaningEn": "Rabbit"
                               },
                               {
                                     "id": "p11",
@@ -1580,9 +1547,11 @@
                                     "pinyin": "yā",
                                     "meaning": "Bebek",
                                     "tone": 1,
-                                    "emoji": "🦆"
+                                    "emoji": "🦆",
+                                    "meaningEn": "Duck"
                               }
-                        ]
+                        ],
+                        "titleEn": "Cute Pets"
                   },
                   {
                         "id": "xx_nature",
@@ -1598,7 +1567,8 @@
                                     "pinyin": "rì",
                                     "meaning": "Matahari",
                                     "tone": 4,
-                                    "emoji": "☀️"
+                                    "emoji": "☀️",
+                                    "meaningEn": "Sun"
                               },
                               {
                                     "id": "p13",
@@ -1606,7 +1576,8 @@
                                     "pinyin": "yuè",
                                     "meaning": "Bulan",
                                     "tone": 4,
-                                    "emoji": "🌙"
+                                    "emoji": "🌙",
+                                    "meaningEn": "Moon"
                               },
                               {
                                     "id": "p14",
@@ -1614,7 +1585,8 @@
                                     "pinyin": "shān",
                                     "meaning": "Gunung",
                                     "tone": 1,
-                                    "emoji": "⛰️"
+                                    "emoji": "⛰️",
+                                    "meaningEn": "Mountain"
                               },
                               {
                                     "id": "p15",
@@ -1622,7 +1594,8 @@
                                     "pinyin": "shuǐ",
                                     "meaning": "Air",
                                     "tone": 3,
-                                    "emoji": "💧"
+                                    "emoji": "💧",
+                                    "meaningEn": "Water"
                               },
                               {
                                     "id": "p16",
@@ -1630,7 +1603,8 @@
                                     "pinyin": "mù",
                                     "meaning": "Pohon / Kayu",
                                     "tone": 4,
-                                    "emoji": "🪵"
+                                    "emoji": "🪵",
+                                    "meaningEn": "Tree / Wood"
                               },
                               {
                                     "id": "p17",
@@ -1638,9 +1612,11 @@
                                     "pinyin": "huǒ",
                                     "meaning": "Api",
                                     "tone": 3,
-                                    "emoji": "🔥"
+                                    "emoji": "🔥",
+                                    "meaningEn": "Fire"
                               }
-                        ]
+                        ],
+                        "titleEn": "Nature Pictograms"
                   },
                   {
                         "id": "xx_colors1",
@@ -1656,7 +1632,8 @@
                                     "pinyin": "hóng",
                                     "meaning": "Merah",
                                     "tone": 2,
-                                    "emoji": "🔴"
+                                    "emoji": "🔴",
+                                    "meaningEn": "Red"
                               },
                               {
                                     "id": "p19",
@@ -1664,7 +1641,8 @@
                                     "pinyin": "huáng",
                                     "meaning": "Kuning",
                                     "tone": 2,
-                                    "emoji": "🟡"
+                                    "emoji": "🟡",
+                                    "meaningEn": "Yellow"
                               },
                               {
                                     "id": "p20",
@@ -1672,7 +1650,8 @@
                                     "pinyin": "lán",
                                     "meaning": "Biru",
                                     "tone": 2,
-                                    "emoji": "🔵"
+                                    "emoji": "🔵",
+                                    "meaningEn": "Blue"
                               },
                               {
                                     "id": "p21",
@@ -1680,7 +1659,8 @@
                                     "pinyin": "bái",
                                     "meaning": "Putih",
                                     "tone": 2,
-                                    "emoji": "⚪"
+                                    "emoji": "⚪",
+                                    "meaningEn": "White"
                               },
                               {
                                     "id": "p22",
@@ -1688,9 +1668,11 @@
                                     "pinyin": "hēi",
                                     "meaning": "Hitam",
                                     "tone": 1,
-                                    "emoji": "⚫"
+                                    "emoji": "⚫",
+                                    "meaningEn": "Black"
                               }
-                        ]
+                        ],
+                        "titleEn": "Basic Colors"
                   },
                   {
                         "id": "xx_body",
@@ -1706,7 +1688,8 @@
                                     "pinyin": "yǎnjīng",
                                     "meaning": "Mata",
                                     "tone": 3,
-                                    "emoji": "👁️"
+                                    "emoji": "👁️",
+                                    "meaningEn": "Eyes"
                               },
                               {
                                     "id": "p24",
@@ -1714,7 +1697,8 @@
                                     "pinyin": "bízi",
                                     "meaning": "Hidung",
                                     "tone": 2,
-                                    "emoji": "👃"
+                                    "emoji": "👃",
+                                    "meaningEn": "Nose"
                               },
                               {
                                     "id": "p25",
@@ -1722,7 +1706,8 @@
                                     "pinyin": "zuǐba",
                                     "meaning": "Mulut",
                                     "tone": 3,
-                                    "emoji": "👄"
+                                    "emoji": "👄",
+                                    "meaningEn": "Mouth"
                               },
                               {
                                     "id": "p26",
@@ -1730,7 +1715,8 @@
                                     "pinyin": "ěrduo",
                                     "meaning": "Telinga",
                                     "tone": 3,
-                                    "emoji": "👂"
+                                    "emoji": "👂",
+                                    "meaningEn": "Ears"
                               },
                               {
                                     "id": "p27",
@@ -1738,7 +1724,8 @@
                                     "pinyin": "shǒu",
                                     "meaning": "Tangan",
                                     "tone": 3,
-                                    "emoji": "✋"
+                                    "emoji": "✋",
+                                    "meaningEn": "Hand"
                               },
                               {
                                     "id": "p28",
@@ -1746,9 +1733,11 @@
                                     "pinyin": "jiǎo",
                                     "meaning": "Kaki",
                                     "tone": 3,
-                                    "emoji": "🦶"
+                                    "emoji": "🦶",
+                                    "meaningEn": "Foot / Leg"
                               }
-                        ]
+                        ],
+                        "titleEn": "Face & Body Parts"
                   },
                   {
                         "id": "xx_toys",
@@ -1764,7 +1753,8 @@
                                     "pinyin": "qiú",
                                     "meaning": "Bola",
                                     "tone": 2,
-                                    "emoji": "⚽"
+                                    "emoji": "⚽",
+                                    "meaningEn": "Ball"
                               },
                               {
                                     "id": "p30",
@@ -1772,7 +1762,8 @@
                                     "pinyin": "wánjù",
                                     "meaning": "Mainan",
                                     "tone": 2,
-                                    "emoji": "🧸"
+                                    "emoji": "🧸",
+                                    "meaningEn": "Toy"
                               },
                               {
                                     "id": "p31",
@@ -1780,7 +1771,8 @@
                                     "pinyin": "chē",
                                     "meaning": "Mobil-mobilan",
                                     "tone": 1,
-                                    "emoji": "🚗"
+                                    "emoji": "🚗",
+                                    "meaningEn": "Toy Car"
                               },
                               {
                                     "id": "p32",
@@ -1788,7 +1780,8 @@
                                     "pinyin": "wáwa",
                                     "meaning": "Boneka",
                                     "tone": 2,
-                                    "emoji": "🪆"
+                                    "emoji": "🪆",
+                                    "meaningEn": "Doll"
                               },
                               {
                                     "id": "p33",
@@ -1796,9 +1789,11 @@
                                     "pinyin": "fēngzheng",
                                     "meaning": "Layang-layang",
                                     "tone": 1,
-                                    "emoji": "🪁"
+                                    "emoji": "🪁",
+                                    "meaningEn": "Kite"
                               }
-                        ]
+                        ],
+                        "titleEn": "Favorite Toys"
                   },
                   {
                         "id": "xx_actions1",
@@ -1814,7 +1809,8 @@
                                     "pinyin": "xiào",
                                     "meaning": "Tertawa / Senyum",
                                     "tone": 4,
-                                    "emoji": "😄"
+                                    "emoji": "😄",
+                                    "meaningEn": "Laugh / Smile"
                               },
                               {
                                     "id": "p35",
@@ -1822,7 +1818,8 @@
                                     "pinyin": "kū",
                                     "meaning": "Menangis",
                                     "tone": 1,
-                                    "emoji": "😢"
+                                    "emoji": "😢",
+                                    "meaningEn": "Cry"
                               },
                               {
                                     "id": "p36",
@@ -1830,7 +1827,8 @@
                                     "pinyin": "chī",
                                     "meaning": "Makan",
                                     "tone": 1,
-                                    "emoji": "🥣"
+                                    "emoji": "🥣",
+                                    "meaningEn": "Eat"
                               },
                               {
                                     "id": "p37",
@@ -1838,7 +1836,8 @@
                                     "pinyin": "hē",
                                     "meaning": "Minum",
                                     "tone": 1,
-                                    "emoji": "🥛"
+                                    "emoji": "🥛",
+                                    "meaningEn": "Drink"
                               },
                               {
                                     "id": "p38",
@@ -1846,9 +1845,11 @@
                                     "pinyin": "shuì",
                                     "meaning": "Tidur",
                                     "tone": 4,
-                                    "emoji": "😴"
+                                    "emoji": "😴",
+                                    "meaningEn": "Sleep"
                               }
-                        ]
+                        ],
+                        "titleEn": "Baby Panda Actions"
                   },
                   {
                         "id": "xx_greetings1",
@@ -1864,7 +1865,8 @@
                                     "pinyin": "nǐ hǎo",
                                     "meaning": "Halo",
                                     "tone": 3,
-                                    "emoji": "🤝"
+                                    "emoji": "🤝",
+                                    "meaningEn": "Hello"
                               },
                               {
                                     "id": "p40",
@@ -1872,7 +1874,8 @@
                                     "pinyin": "zàijiàn",
                                     "meaning": "Sampai Jumpa",
                                     "tone": 4,
-                                    "emoji": "👋"
+                                    "emoji": "👋",
+                                    "meaningEn": "Goodbye"
                               },
                               {
                                     "id": "p41",
@@ -1880,7 +1883,8 @@
                                     "pinyin": "zǎo",
                                     "meaning": "Selamat Pagi",
                                     "tone": 3,
-                                    "emoji": "🌅"
+                                    "emoji": "🌅",
+                                    "meaningEn": "Good Morning"
                               },
                               {
                                     "id": "p42",
@@ -1888,9 +1892,11 @@
                                     "pinyin": "hǎo",
                                     "meaning": "Bagus / Baik",
                                     "tone": 3,
-                                    "emoji": "👍"
+                                    "emoji": "👍",
+                                    "meaningEn": "Good / Well"
                               }
-                        ]
+                        ],
+                        "titleEn": "First Greetings"
                   }
             ]
       },
@@ -1911,7 +1917,8 @@
                                     "pinyin": "liù",
                                     "meaning": "Enam",
                                     "tone": 4,
-                                    "emoji": "6️⃣"
+                                    "emoji": "6️⃣",
+                                    "meaningEn": "Six"
                               },
                               {
                                     "id": "t2",
@@ -1919,7 +1926,8 @@
                                     "pinyin": "qī",
                                     "meaning": "Tujuh",
                                     "tone": 1,
-                                    "emoji": "7️⃣"
+                                    "emoji": "7️⃣",
+                                    "meaningEn": "Seven"
                               },
                               {
                                     "id": "t3",
@@ -1927,7 +1935,8 @@
                                     "pinyin": "bā",
                                     "meaning": "Delapan",
                                     "tone": 1,
-                                    "emoji": "8️⃣"
+                                    "emoji": "8️⃣",
+                                    "meaningEn": "Eight"
                               },
                               {
                                     "id": "t4",
@@ -1935,7 +1944,8 @@
                                     "pinyin": "jiǔ",
                                     "meaning": "Sembilan",
                                     "tone": 3,
-                                    "emoji": "9️⃣"
+                                    "emoji": "9️⃣",
+                                    "meaningEn": "Nine"
                               },
                               {
                                     "id": "t5",
@@ -1943,9 +1953,11 @@
                                     "pinyin": "shí",
                                     "meaning": "Sepuluh",
                                     "tone": 2,
-                                    "emoji": "🔟"
+                                    "emoji": "🔟",
+                                    "meaningEn": "Ten"
                               }
-                        ]
+                        ],
+                        "titleEn": "Advanced Numbers (6 - 10)"
                   },
                   {
                         "id": "xx_fruits",
@@ -1961,7 +1973,8 @@
                                     "pinyin": "píngguǒ",
                                     "meaning": "Apel",
                                     "tone": 2,
-                                    "emoji": "🍎"
+                                    "emoji": "🍎",
+                                    "meaningEn": "Apple"
                               },
                               {
                                     "id": "t7",
@@ -1969,7 +1982,8 @@
                                     "pinyin": "xiāngjiāo",
                                     "meaning": "Pisang",
                                     "tone": 1,
-                                    "emoji": "🍌"
+                                    "emoji": "🍌",
+                                    "meaningEn": "Banana"
                               },
                               {
                                     "id": "t8",
@@ -1977,7 +1991,8 @@
                                     "pinyin": "xīguā",
                                     "meaning": "Semangka",
                                     "tone": 1,
-                                    "emoji": "🍉"
+                                    "emoji": "🍉",
+                                    "meaningEn": "Watermelon"
                               },
                               {
                                     "id": "t9",
@@ -1985,7 +2000,8 @@
                                     "pinyin": "cǎoméi",
                                     "meaning": "Stroberi",
                                     "tone": 3,
-                                    "emoji": "🍓"
+                                    "emoji": "🍓",
+                                    "meaningEn": "Strawberry"
                               },
                               {
                                     "id": "t10",
@@ -1993,7 +2009,8 @@
                                     "pinyin": "pútao",
                                     "meaning": "Anggur",
                                     "tone": 2,
-                                    "emoji": "🍇"
+                                    "emoji": "🍇",
+                                    "meaningEn": "Grape"
                               },
                               {
                                     "id": "t11",
@@ -2001,9 +2018,11 @@
                                     "pinyin": "júzi",
                                     "meaning": "Jeruk",
                                     "tone": 2,
-                                    "emoji": "🍊"
+                                    "emoji": "🍊",
+                                    "meaningEn": "Orange"
                               }
-                        ]
+                        ],
+                        "titleEn": "Sweet Fruits"
                   },
                   {
                         "id": "xx_veg",
@@ -2019,7 +2038,8 @@
                                     "pinyin": "cài",
                                     "meaning": "Sayur",
                                     "tone": 4,
-                                    "emoji": "🥗"
+                                    "emoji": "🥗",
+                                    "meaningEn": "Vegetable"
                               },
                               {
                                     "id": "t13",
@@ -2027,7 +2047,8 @@
                                     "pinyin": "húluóbo",
                                     "meaning": "Wortel",
                                     "tone": 2,
-                                    "emoji": "🥕"
+                                    "emoji": "🥕",
+                                    "meaningEn": "Carrot"
                               },
                               {
                                     "id": "t14",
@@ -2035,7 +2056,8 @@
                                     "pinyin": "xīhóngshì",
                                     "meaning": "Tomat",
                                     "tone": 1,
-                                    "emoji": "🍅"
+                                    "emoji": "🍅",
+                                    "meaningEn": "Tomato"
                               },
                               {
                                     "id": "t15",
@@ -2043,7 +2065,8 @@
                                     "pinyin": "tǔdòu",
                                     "meaning": "Kentang",
                                     "tone": 3,
-                                    "emoji": "🥔"
+                                    "emoji": "🥔",
+                                    "meaningEn": "Potato"
                               },
                               {
                                     "id": "t16",
@@ -2051,9 +2074,11 @@
                                     "pinyin": "qīngcài",
                                     "meaning": "Sawi Hijau",
                                     "tone": 1,
-                                    "emoji": "🥬"
+                                    "emoji": "🥬",
+                                    "meaningEn": "Green Veggies"
                               }
-                        ]
+                        ],
+                        "titleEn": "Healthy Vegetables"
                   },
                   {
                         "id": "xx_family",
@@ -2069,7 +2094,8 @@
                                     "pinyin": "bàba",
                                     "meaning": "Ayah",
                                     "tone": 4,
-                                    "emoji": "👨"
+                                    "emoji": "👨",
+                                    "meaningEn": "Father / Dad"
                               },
                               {
                                     "id": "t18",
@@ -2077,7 +2103,8 @@
                                     "pinyin": "māma",
                                     "meaning": "Ibu",
                                     "tone": 1,
-                                    "emoji": "👩"
+                                    "emoji": "👩",
+                                    "meaningEn": "Mother / Mom"
                               },
                               {
                                     "id": "t19",
@@ -2085,7 +2112,8 @@
                                     "pinyin": "gēge",
                                     "meaning": "Kakak Laki-laki",
                                     "tone": 1,
-                                    "emoji": "👦"
+                                    "emoji": "👦",
+                                    "meaningEn": "Older Brother"
                               },
                               {
                                     "id": "t20",
@@ -2093,7 +2121,8 @@
                                     "pinyin": "jiějie",
                                     "meaning": "Kakak Perempuan",
                                     "tone": 3,
-                                    "emoji": "👧"
+                                    "emoji": "👧",
+                                    "meaningEn": "Older Sister"
                               },
                               {
                                     "id": "t21",
@@ -2101,7 +2130,8 @@
                                     "pinyin": "dìdi",
                                     "meaning": "Adik Laki-laki",
                                     "tone": 4,
-                                    "emoji": "👶"
+                                    "emoji": "👶",
+                                    "meaningEn": "Younger Brother"
                               },
                               {
                                     "id": "t22",
@@ -2109,9 +2139,11 @@
                                     "pinyin": "mèimei",
                                     "meaning": "Adik Perempuan",
                                     "tone": 4,
-                                    "emoji": "👧"
+                                    "emoji": "👧",
+                                    "meaningEn": "Younger Sister"
                               }
-                        ]
+                        ],
+                        "titleEn": "My Family"
                   },
                   {
                         "id": "xx_food",
@@ -2127,7 +2159,8 @@
                                     "pinyin": "mǐfàn",
                                     "meaning": "Nasi",
                                     "tone": 3,
-                                    "emoji": "🍚"
+                                    "emoji": "🍚",
+                                    "meaningEn": "Rice"
                               },
                               {
                                     "id": "t24",
@@ -2135,7 +2168,8 @@
                                     "pinyin": "miàntiáo",
                                     "meaning": "Mie",
                                     "tone": 4,
-                                    "emoji": "🍜"
+                                    "emoji": "🍜",
+                                    "meaningEn": "Noodles"
                               },
                               {
                                     "id": "t25",
@@ -2143,7 +2177,8 @@
                                     "pinyin": "miànbāo",
                                     "meaning": "Roti",
                                     "tone": 4,
-                                    "emoji": "🍞"
+                                    "emoji": "🍞",
+                                    "meaningEn": "Bread"
                               },
                               {
                                     "id": "t26",
@@ -2151,7 +2186,8 @@
                                     "pinyin": "niúnǎi",
                                     "meaning": "Susu Sapi",
                                     "tone": 2,
-                                    "emoji": "🥛"
+                                    "emoji": "🥛",
+                                    "meaningEn": "Milk"
                               },
                               {
                                     "id": "t27",
@@ -2159,7 +2195,8 @@
                                     "pinyin": "shuǐ",
                                     "meaning": "Air Minum",
                                     "tone": 3,
-                                    "emoji": "💧"
+                                    "emoji": "💧",
+                                    "meaningEn": "Drinking Water"
                               },
                               {
                                     "id": "t28",
@@ -2167,9 +2204,11 @@
                                     "pinyin": "jīdàn",
                                     "meaning": "Telur Ayam",
                                     "tone": 1,
-                                    "emoji": "🥚"
+                                    "emoji": "🥚",
+                                    "meaningEn": "Egg"
                               }
-                        ]
+                        ],
+                        "titleEn": "Food & Drinks"
                   },
                   {
                         "id": "xx_zoo",
@@ -2185,7 +2224,8 @@
                                     "pinyin": "dàxiàng",
                                     "meaning": "Gajah",
                                     "tone": 4,
-                                    "emoji": "🐘"
+                                    "emoji": "🐘",
+                                    "meaningEn": "Elephant"
                               },
                               {
                                     "id": "t30",
@@ -2193,7 +2233,8 @@
                                     "pinyin": "hóuzi",
                                     "meaning": "Monyet",
                                     "tone": 2,
-                                    "emoji": "🐒"
+                                    "emoji": "🐒",
+                                    "meaningEn": "Monkey"
                               },
                               {
                                     "id": "t31",
@@ -2201,7 +2242,8 @@
                                     "pinyin": "shīzi",
                                     "meaning": "Singa",
                                     "tone": 1,
-                                    "emoji": "🦁"
+                                    "emoji": "🦁",
+                                    "meaningEn": "Lion"
                               },
                               {
                                     "id": "t32",
@@ -2209,7 +2251,8 @@
                                     "pinyin": "lǎohǔ",
                                     "meaning": "Harimau",
                                     "tone": 3,
-                                    "emoji": "🐯"
+                                    "emoji": "🐯",
+                                    "meaningEn": "Tiger"
                               },
                               {
                                     "id": "t33",
@@ -2217,7 +2260,8 @@
                                     "pinyin": "xióngmāo",
                                     "meaning": "Panda",
                                     "tone": 2,
-                                    "emoji": "🐼"
+                                    "emoji": "🐼",
+                                    "meaningEn": "Panda"
                               },
                               {
                                     "id": "t34",
@@ -2225,9 +2269,11 @@
                                     "pinyin": "chángjǐnglù",
                                     "meaning": "Jerapah",
                                     "tone": 2,
-                                    "emoji": "🦒"
+                                    "emoji": "🦒",
+                                    "meaningEn": "Giraffe"
                               }
-                        ]
+                        ],
+                        "titleEn": "Zoo Animals"
                   },
                   {
                         "id": "xx_shapes",
@@ -2243,7 +2289,8 @@
                                     "pinyin": "lǜ",
                                     "meaning": "Hijau",
                                     "tone": 4,
-                                    "emoji": "🟢"
+                                    "emoji": "🟢",
+                                    "meaningEn": "Green"
                               },
                               {
                                     "id": "t36",
@@ -2251,7 +2298,8 @@
                                     "pinyin": "fěnsè",
                                     "meaning": "Merah Muda",
                                     "tone": 3,
-                                    "emoji": "🌸"
+                                    "emoji": "🌸",
+                                    "meaningEn": "Pink"
                               },
                               {
                                     "id": "t37",
@@ -2259,7 +2307,8 @@
                                     "pinyin": "zǐsè",
                                     "meaning": "Ungu",
                                     "tone": 3,
-                                    "emoji": "🟣"
+                                    "emoji": "🟣",
+                                    "meaningEn": "Purple"
                               },
                               {
                                     "id": "t38",
@@ -2267,7 +2316,8 @@
                                     "pinyin": "yuán",
                                     "meaning": "Lingkaran",
                                     "tone": 2,
-                                    "emoji": "⚪"
+                                    "emoji": "⚪",
+                                    "meaningEn": "Circle"
                               },
                               {
                                     "id": "t39",
@@ -2275,7 +2325,8 @@
                                     "pinyin": "fāng",
                                     "meaning": "Kotak / Persegi",
                                     "tone": 1,
-                                    "emoji": "⬛"
+                                    "emoji": "⬛",
+                                    "meaningEn": "Square"
                               },
                               {
                                     "id": "t40",
@@ -2283,9 +2334,11 @@
                                     "pinyin": "xīngxing",
                                     "meaning": "Bintang",
                                     "tone": 1,
-                                    "emoji": "⭐"
+                                    "emoji": "⭐",
+                                    "meaningEn": "Star"
                               }
-                        ]
+                        ],
+                        "titleEn": "Colors & Shapes"
                   },
                   {
                         "id": "xx_opposites1",
@@ -2301,7 +2354,8 @@
                                     "pinyin": "dà",
                                     "meaning": "Besar",
                                     "tone": 4,
-                                    "emoji": "🐘"
+                                    "emoji": "🐘",
+                                    "meaningEn": "Big"
                               },
                               {
                                     "id": "t42",
@@ -2309,7 +2363,8 @@
                                     "pinyin": "xiǎo",
                                     "meaning": "Kecil",
                                     "tone": 3,
-                                    "emoji": "🐜"
+                                    "emoji": "🐜",
+                                    "meaningEn": "Small"
                               },
                               {
                                     "id": "t43",
@@ -2317,7 +2372,8 @@
                                     "pinyin": "duō",
                                     "meaning": "Banyak",
                                     "tone": 1,
-                                    "emoji": "🍎🍎"
+                                    "emoji": "🍎🍎",
+                                    "meaningEn": "Many / Much"
                               },
                               {
                                     "id": "t44",
@@ -2325,7 +2381,8 @@
                                     "pinyin": "shǎo",
                                     "meaning": "Sedikit",
                                     "tone": 3,
-                                    "emoji": "🍏"
+                                    "emoji": "🍏",
+                                    "meaningEn": "Few / Little"
                               },
                               {
                                     "id": "t45",
@@ -2333,7 +2390,8 @@
                                     "pinyin": "cháng",
                                     "meaning": "Panjang",
                                     "tone": 2,
-                                    "emoji": "📏"
+                                    "emoji": "📏",
+                                    "meaningEn": "Long"
                               },
                               {
                                     "id": "t46",
@@ -2341,9 +2399,11 @@
                                     "pinyin": "duǎn",
                                     "meaning": "Pendek",
                                     "tone": 3,
-                                    "emoji": "📐"
+                                    "emoji": "📐",
+                                    "meaningEn": "Short"
                               }
-                        ]
+                        ],
+                        "titleEn": "Fun Opposites"
                   },
                   {
                         "id": "xx_health",
@@ -2359,7 +2419,8 @@
                                     "pinyin": "xǐshǒu",
                                     "meaning": "Cuci Tangan",
                                     "tone": 3,
-                                    "emoji": "🧼"
+                                    "emoji": "🧼",
+                                    "meaningEn": "Wash Hands"
                               },
                               {
                                     "id": "t48",
@@ -2367,7 +2428,8 @@
                                     "pinyin": "shuāyá",
                                     "meaning": "Sikat Gigi",
                                     "tone": 1,
-                                    "emoji": "🪥"
+                                    "emoji": "🪥",
+                                    "meaningEn": "Brush Teeth"
                               },
                               {
                                     "id": "t49",
@@ -2375,7 +2437,8 @@
                                     "pinyin": "zǒu",
                                     "meaning": "Berjalan",
                                     "tone": 3,
-                                    "emoji": "🚶"
+                                    "emoji": "🚶",
+                                    "meaningEn": "Walk"
                               },
                               {
                                     "id": "t50",
@@ -2383,7 +2446,8 @@
                                     "pinyin": "pǎo",
                                     "meaning": "Berlari",
                                     "tone": 3,
-                                    "emoji": "🏃"
+                                    "emoji": "🏃",
+                                    "meaningEn": "Run"
                               },
                               {
                                     "id": "t51",
@@ -2391,7 +2455,8 @@
                                     "pinyin": "tiào",
                                     "meaning": "Melompat",
                                     "tone": 4,
-                                    "emoji": "🦘"
+                                    "emoji": "🦘",
+                                    "meaningEn": "Jump"
                               },
                               {
                                     "id": "t52",
@@ -2399,9 +2464,11 @@
                                     "pinyin": "wán",
                                     "meaning": "Bermain",
                                     "tone": 2,
-                                    "emoji": "🎮"
+                                    "emoji": "🎮",
+                                    "meaningEn": "Play"
                               }
-                        ]
+                        ],
+                        "titleEn": "Healthy Kids Habits"
                   },
                   {
                         "id": "xx_class",
@@ -2417,7 +2484,8 @@
                                     "pinyin": "qǐlì",
                                     "meaning": "Berdiri",
                                     "tone": 3,
-                                    "emoji": "🧍"
+                                    "emoji": "🧍",
+                                    "meaningEn": "Stand Up"
                               },
                               {
                                     "id": "t54",
@@ -2425,7 +2493,8 @@
                                     "pinyin": "qǐngzuò",
                                     "meaning": "Silakan Duduk",
                                     "tone": 3,
-                                    "emoji": "🪑"
+                                    "emoji": "🪑",
+                                    "meaningEn": "Please Sit Down"
                               },
                               {
                                     "id": "t55",
@@ -2433,7 +2502,8 @@
                                     "pinyin": "tīng",
                                     "meaning": "Mendengarkan",
                                     "tone": 1,
-                                    "emoji": "👂"
+                                    "emoji": "👂",
+                                    "meaningEn": "Listen"
                               },
                               {
                                     "id": "t56",
@@ -2441,7 +2511,8 @@
                                     "pinyin": "kàn",
                                     "meaning": "Melihat",
                                     "tone": 4,
-                                    "emoji": "👀"
+                                    "emoji": "👀",
+                                    "meaningEn": "Look / Watch"
                               },
                               {
                                     "id": "t57",
@@ -2449,9 +2520,11 @@
                                     "pinyin": "shuō",
                                     "meaning": "Berbicara",
                                     "tone": 1,
-                                    "emoji": "🗣️"
+                                    "emoji": "🗣️",
+                                    "meaningEn": "Speak / Say"
                               }
-                        ]
+                        ],
+                        "titleEn": "Classroom Manners"
                   }
             ]
       },
@@ -2475,7 +2548,8 @@
                                     "emoji": "🙋‍♂️",
                                     "sentence": "我是小学生。",
                                     "sentencePy": "Wǒ shì xiǎoxuéshēng.",
-                                    "sentenceId": "Saya adalah murid SD."
+                                    "sentenceId": "Saya adalah murid SD.",
+                                    "meaningEn": "I / Me"
                               },
                               {
                                     "id": "m2",
@@ -2486,7 +2560,8 @@
                                     "emoji": "👉",
                                     "sentence": "你好吗？",
                                     "sentencePy": "Nǐ hǎo ma?",
-                                    "sentenceId": "Apa kabarmu?"
+                                    "sentenceId": "Apa kabarmu?",
+                                    "meaningEn": "You"
                               },
                               {
                                     "id": "m3",
@@ -2497,7 +2572,8 @@
                                     "emoji": "👦",
                                     "sentence": "他是我的同学。",
                                     "sentencePy": "Tā shì wǒ de tóngxué.",
-                                    "sentenceId": "Dia adalah teman sekelasku."
+                                    "sentenceId": "Dia adalah teman sekelasku.",
+                                    "meaningEn": "He / Him"
                               },
                               {
                                     "id": "m4",
@@ -2508,7 +2584,8 @@
                                     "emoji": "👧",
                                     "sentence": "她是我的朋友。",
                                     "sentencePy": "Tā shì wǒ de péngyou.",
-                                    "sentenceId": "Dia adalah temanku."
+                                    "sentenceId": "Dia adalah temanku.",
+                                    "meaningEn": "She / Her"
                               },
                               {
                                     "id": "m5",
@@ -2519,7 +2596,8 @@
                                     "emoji": "📛",
                                     "sentence": "我叫大生。",
                                     "sentencePy": "Wǒ jiào Dàshēng.",
-                                    "sentenceId": "Nama saya Da Sheng."
+                                    "sentenceId": "Nama saya Da Sheng.",
+                                    "meaningEn": "Called / Named"
                               },
                               {
                                     "id": "m6",
@@ -2530,9 +2608,11 @@
                                     "emoji": "❓",
                                     "sentence": "你叫什么名字？",
                                     "sentencePy": "Nǐ jiào shénme míngzi?",
-                                    "sentenceId": "Siapa namamu?"
+                                    "sentenceId": "Siapa namamu?",
+                                    "meaningEn": "What"
                               }
-                        ]
+                        ],
+                        "titleEn": "Level 1: Introduction & Politeness"
                   },
                   {
                         "id": "mh1_age",
@@ -2548,7 +2628,8 @@
                                     "pinyin": "shíyī",
                                     "meaning": "Sebelas",
                                     "tone": 2,
-                                    "emoji": "1️⃣1️⃣"
+                                    "emoji": "1️⃣1️⃣",
+                                    "meaningEn": "Eleven"
                               },
                               {
                                     "id": "m8",
@@ -2556,7 +2637,8 @@
                                     "pinyin": "èrshí",
                                     "meaning": "Dua Puluh",
                                     "tone": 4,
-                                    "emoji": "2️⃣0️⃣"
+                                    "emoji": "2️⃣0️⃣",
+                                    "meaningEn": "Twenty"
                               },
                               {
                                     "id": "m9",
@@ -2567,7 +2649,8 @@
                                     "emoji": "🎂",
                                     "sentence": "我今年七岁。",
                                     "sentencePy": "Wǒ jīnnián qī suì.",
-                                    "sentenceId": "Saya tahun ini berumur 7 tahun."
+                                    "sentenceId": "Saya tahun ini berumur 7 tahun.",
+                                    "meaningEn": "Years Old"
                               },
                               {
                                     "id": "m10",
@@ -2578,7 +2661,8 @@
                                     "emoji": "🔢",
                                     "sentence": "你几岁？",
                                     "sentencePy": "Nǐ jǐ suì?",
-                                    "sentenceId": "Berapa umurmu?"
+                                    "sentenceId": "Berapa umurmu?",
+                                    "meaningEn": "How many / What"
                               },
                               {
                                     "id": "m11",
@@ -2586,7 +2670,8 @@
                                     "pinyin": "jīnnián",
                                     "meaning": "Tahun Ini",
                                     "tone": 1,
-                                    "emoji": "📅"
+                                    "emoji": "📅",
+                                    "meaningEn": "This Year"
                               },
                               {
                                     "id": "m12",
@@ -2594,9 +2679,11 @@
                                     "pinyin": "bǎi",
                                     "meaning": "Ratus / Ratusan",
                                     "tone": 3,
-                                    "emoji": "💯"
+                                    "emoji": "💯",
+                                    "meaningEn": "Hundred"
                               }
-                        ]
+                        ],
+                        "titleEn": "Level 2: Counting & Age"
                   },
                   {
                         "id": "mh1_stationery",
@@ -2615,7 +2702,8 @@
                                     "emoji": "🎒",
                                     "sentence": "这是我的书包。",
                                     "sentencePy": "Zhè shì wǒ de shūbāo.",
-                                    "sentenceId": "Ini adalah tas sekolahku."
+                                    "sentenceId": "Ini adalah tas sekolahku.",
+                                    "meaningEn": "Schoolbag"
                               },
                               {
                                     "id": "m14",
@@ -2623,7 +2711,8 @@
                                     "pinyin": "shū",
                                     "meaning": "Buku",
                                     "tone": 1,
-                                    "emoji": "📖"
+                                    "emoji": "📖",
+                                    "meaningEn": "Book"
                               },
                               {
                                     "id": "m15",
@@ -2631,7 +2720,8 @@
                                     "pinyin": "běnzi",
                                     "meaning": "Buku Tulis",
                                     "tone": 3,
-                                    "emoji": "📓"
+                                    "emoji": "📓",
+                                    "meaningEn": "Notebook"
                               },
                               {
                                     "id": "m16",
@@ -2639,7 +2729,8 @@
                                     "pinyin": "bǐ",
                                     "meaning": "Pena / Pensil",
                                     "tone": 3,
-                                    "emoji": "✏️"
+                                    "emoji": "✏️",
+                                    "meaningEn": "Pen / Pencil"
                               },
                               {
                                     "id": "m17",
@@ -2647,7 +2738,8 @@
                                     "pinyin": "chǐzi",
                                     "meaning": "Penggaris",
                                     "tone": 3,
-                                    "emoji": "📏"
+                                    "emoji": "📏",
+                                    "meaningEn": "Ruler"
                               },
                               {
                                     "id": "m18",
@@ -2655,9 +2747,11 @@
                                     "pinyin": "xiàngpí",
                                     "meaning": "Penghapus",
                                     "tone": 4,
-                                    "emoji": "🧹"
+                                    "emoji": "🧹",
+                                    "meaningEn": "Eraser"
                               }
-                        ]
+                        ],
+                        "titleEn": "Level 3: Stationery & Classroom"
                   },
                   {
                         "id": "mh1_family",
@@ -2673,7 +2767,8 @@
                                     "pinyin": "yéye",
                                     "meaning": "Kakek (dari Ayah)",
                                     "tone": 2,
-                                    "emoji": "👴"
+                                    "emoji": "👴",
+                                    "meaningEn": "Grandpa (Paternal)"
                               },
                               {
                                     "id": "m20",
@@ -2681,7 +2776,8 @@
                                     "pinyin": "nǎinai",
                                     "meaning": "Nenek (dari Ayah)",
                                     "tone": 3,
-                                    "emoji": "👵"
+                                    "emoji": "👵",
+                                    "meaningEn": "Grandma (Paternal)"
                               },
                               {
                                     "id": "m21",
@@ -2689,7 +2785,8 @@
                                     "pinyin": "wàigōng",
                                     "meaning": "Kakek (dari Ibu)",
                                     "tone": 4,
-                                    "emoji": "👴"
+                                    "emoji": "👴",
+                                    "meaningEn": "Grandpa (Maternal)"
                               },
                               {
                                     "id": "m22",
@@ -2697,7 +2794,8 @@
                                     "pinyin": "wàipó",
                                     "meaning": "Nenek (dari Ibu)",
                                     "tone": 4,
-                                    "emoji": "👵"
+                                    "emoji": "👵",
+                                    "meaningEn": "Grandma (Maternal)"
                               },
                               {
                                     "id": "m23",
@@ -2708,7 +2806,8 @@
                                     "emoji": "🏠",
                                     "sentence": "我家有五口人。",
                                     "sentencePy": "Wǒ jiā yǒu wǔ kǒu rén.",
-                                    "sentenceId": "Keluargaku ada lima orang."
+                                    "sentenceId": "Keluargaku ada lima orang.",
+                                    "meaningEn": "Home / Family"
                               },
                               {
                                     "id": "m24",
@@ -2716,9 +2815,11 @@
                                     "pinyin": "yǒu",
                                     "meaning": "Punya / Ada",
                                     "tone": 3,
-                                    "emoji": "🤲"
+                                    "emoji": "🤲",
+                                    "meaningEn": "Have / Has"
                               }
-                        ]
+                        ],
+                        "titleEn": "Level 4: Extended Family"
                   },
                   {
                         "id": "mh2_week",
@@ -2734,7 +2835,8 @@
                                     "pinyin": "xīngqīyī",
                                     "meaning": "Senin",
                                     "tone": 1,
-                                    "emoji": "1️⃣"
+                                    "emoji": "1️⃣",
+                                    "meaningEn": "Monday"
                               },
                               {
                                     "id": "m26",
@@ -2742,7 +2844,8 @@
                                     "pinyin": "xīngqī'èr",
                                     "meaning": "Selasa",
                                     "tone": 1,
-                                    "emoji": "2️⃣"
+                                    "emoji": "2️⃣",
+                                    "meaningEn": "Tuesday"
                               },
                               {
                                     "id": "m27",
@@ -2750,7 +2853,8 @@
                                     "pinyin": "xīngqīsān",
                                     "meaning": "Rabu",
                                     "tone": 1,
-                                    "emoji": "3️⃣"
+                                    "emoji": "3️⃣",
+                                    "meaningEn": "Wednesday"
                               },
                               {
                                     "id": "m28",
@@ -2758,7 +2862,8 @@
                                     "pinyin": "xīngqīsì",
                                     "meaning": "Kamis",
                                     "tone": 1,
-                                    "emoji": "4️⃣"
+                                    "emoji": "4️⃣",
+                                    "meaningEn": "Thursday"
                               },
                               {
                                     "id": "m29",
@@ -2766,7 +2871,8 @@
                                     "pinyin": "xīngqīwǔ",
                                     "meaning": "Jumat",
                                     "tone": 1,
-                                    "emoji": "5️⃣"
+                                    "emoji": "5️⃣",
+                                    "meaningEn": "Friday"
                               },
                               {
                                     "id": "m30",
@@ -2774,7 +2880,8 @@
                                     "pinyin": "xīngqīliù",
                                     "meaning": "Sabtu",
                                     "tone": 1,
-                                    "emoji": "6️⃣"
+                                    "emoji": "6️⃣",
+                                    "meaningEn": "Saturday"
                               },
                               {
                                     "id": "m31",
@@ -2785,9 +2892,11 @@
                                     "emoji": "☀️",
                                     "sentence": "今天星期日。",
                                     "sentencePy": "Jīntiān xīngqīrì.",
-                                    "sentenceId": "Hari ini hari Minggu."
+                                    "sentenceId": "Hari ini hari Minggu.",
+                                    "meaningEn": "Sunday"
                               }
-                        ]
+                        ],
+                        "titleEn": "Level 5: Days of the Week"
                   },
                   {
                         "id": "mh2_clothes",
@@ -2806,7 +2915,8 @@
                                     "emoji": "👕",
                                     "sentence": "我穿新衣服。",
                                     "sentencePy": "Wǒ chuān xīn yīfu.",
-                                    "sentenceId": "Saya memakai baju baru."
+                                    "sentenceId": "Saya memakai baju baru.",
+                                    "meaningEn": "Clothes"
                               },
                               {
                                     "id": "m33",
@@ -2814,7 +2924,8 @@
                                     "pinyin": "kùzi",
                                     "meaning": "Celana",
                                     "tone": 4,
-                                    "emoji": "👖"
+                                    "emoji": "👖",
+                                    "meaningEn": "Pants / Trousers"
                               },
                               {
                                     "id": "m34",
@@ -2822,7 +2933,8 @@
                                     "pinyin": "qúnzi",
                                     "meaning": "Rok",
                                     "tone": 2,
-                                    "emoji": "👗"
+                                    "emoji": "👗",
+                                    "meaningEn": "Skirt / Dress"
                               },
                               {
                                     "id": "m35",
@@ -2830,7 +2942,8 @@
                                     "pinyin": "xiézi",
                                     "meaning": "Sepatu",
                                     "tone": 2,
-                                    "emoji": "👟"
+                                    "emoji": "👟",
+                                    "meaningEn": "Shoes"
                               },
                               {
                                     "id": "m36",
@@ -2838,7 +2951,8 @@
                                     "pinyin": "wàzi",
                                     "meaning": "Kaos Kaki",
                                     "tone": 4,
-                                    "emoji": "🧦"
+                                    "emoji": "🧦",
+                                    "meaningEn": "Socks"
                               },
                               {
                                     "id": "m37",
@@ -2846,9 +2960,11 @@
                                     "pinyin": "chuān",
                                     "meaning": "Memakai (Baju/Sepatu)",
                                     "tone": 1,
-                                    "emoji": "🦺"
+                                    "emoji": "🦺",
+                                    "meaningEn": "Wear / Put on"
                               }
-                        ]
+                        ],
+                        "titleEn": "Level 6: Daily Clothes"
                   },
                   {
                         "id": "mh2_food",
@@ -2864,7 +2980,8 @@
                                     "pinyin": "yú",
                                     "meaning": "Ikan",
                                     "tone": 2,
-                                    "emoji": "🐟"
+                                    "emoji": "🐟",
+                                    "meaningEn": "Fish"
                               },
                               {
                                     "id": "m39",
@@ -2872,7 +2989,8 @@
                                     "pinyin": "ròu",
                                     "meaning": "Daging",
                                     "tone": 4,
-                                    "emoji": "🥩"
+                                    "emoji": "🥩",
+                                    "meaningEn": "Meat"
                               },
                               {
                                     "id": "m40",
@@ -2883,7 +3001,8 @@
                                     "emoji": "🍗",
                                     "sentence": "我喜欢吃鸡肉。",
                                     "sentencePy": "Wǒ xǐhuan chī jīròu.",
-                                    "sentenceId": "Saya suka makan daging ayam."
+                                    "sentenceId": "Saya suka makan daging ayam.",
+                                    "meaningEn": "Chicken Meat"
                               },
                               {
                                     "id": "m41",
@@ -2891,7 +3010,8 @@
                                     "pinyin": "tāng",
                                     "meaning": "Sup / Kuah",
                                     "tone": 1,
-                                    "emoji": "🍲"
+                                    "emoji": "🍲",
+                                    "meaningEn": "Soup"
                               },
                               {
                                     "id": "m42",
@@ -2899,7 +3019,8 @@
                                     "pinyin": "hǎochī",
                                     "meaning": "Enak / Lezat",
                                     "tone": 3,
-                                    "emoji": "😋"
+                                    "emoji": "😋",
+                                    "meaningEn": "Delicious"
                               },
                               {
                                     "id": "m43",
@@ -2907,9 +3028,11 @@
                                     "pinyin": "xǐhuan",
                                     "meaning": "Suka / Senang",
                                     "tone": 3,
-                                    "emoji": "❤️"
+                                    "emoji": "❤️",
+                                    "meaningEn": "Like / Enjoy"
                               }
-                        ]
+                        ],
+                        "titleEn": "Level 7: Delicious Dishes"
                   },
                   {
                         "id": "mh2_drinks",
@@ -2928,7 +3051,8 @@
                                     "emoji": "🍵",
                                     "sentence": "爸爸喝热茶。",
                                     "sentencePy": "Bàba hē rè chá.",
-                                    "sentenceId": "Ayah minum teh panas."
+                                    "sentenceId": "Ayah minum teh panas.",
+                                    "meaningEn": "Tea"
                               },
                               {
                                     "id": "m45",
@@ -2936,7 +3060,8 @@
                                     "pinyin": "guǒzhī",
                                     "meaning": "Jus Buah",
                                     "tone": 3,
-                                    "emoji": "🧃"
+                                    "emoji": "🧃",
+                                    "meaningEn": "Fruit Juice"
                               },
                               {
                                     "id": "m46",
@@ -2944,7 +3069,8 @@
                                     "pinyin": "kāfēi",
                                     "meaning": "Kopi",
                                     "tone": 1,
-                                    "emoji": "☕"
+                                    "emoji": "☕",
+                                    "meaningEn": "Coffee"
                               },
                               {
                                     "id": "m47",
@@ -2952,7 +3078,8 @@
                                     "pinyin": "kělè",
                                     "meaning": "Kola",
                                     "tone": 3,
-                                    "emoji": "🥤"
+                                    "emoji": "🥤",
+                                    "meaningEn": "Cola"
                               },
                               {
                                     "id": "m48",
@@ -2960,9 +3087,11 @@
                                     "pinyin": "kě",
                                     "meaning": "Haus",
                                     "tone": 3,
-                                    "emoji": "🥵"
+                                    "emoji": "🥵",
+                                    "meaningEn": "Thirsty"
                               }
-                        ]
+                        ],
+                        "titleEn": "Level 8: Fresh Drinks"
                   },
                   {
                         "id": "mh3_time",
@@ -2981,7 +3110,8 @@
                                     "emoji": "🕐",
                                     "sentence": "现在七点。",
                                     "sentencePy": "Xiànzài qī diǎn.",
-                                    "sentenceId": "Sekarang pukul tujuh."
+                                    "sentenceId": "Sekarang pukul tujuh.",
+                                    "meaningEn": "O\\"
                               },
                               {
                                     "id": "m50",
@@ -2989,7 +3119,8 @@
                                     "pinyin": "fēn",
                                     "meaning": "Menit",
                                     "tone": 1,
-                                    "emoji": "⏱️"
+                                    "emoji": "⏱️",
+                                    "meaningEn": "Minute"
                               },
                               {
                                     "id": "m51",
@@ -2997,7 +3128,8 @@
                                     "pinyin": "bàn",
                                     "meaning": "Setengah (30 Menit)",
                                     "tone": 4,
-                                    "emoji": "🕧"
+                                    "emoji": "🕧",
+                                    "meaningEn": "Half Past"
                               },
                               {
                                     "id": "m52",
@@ -3005,7 +3137,8 @@
                                     "pinyin": "xiànzài",
                                     "meaning": "Sekarang",
                                     "tone": 4,
-                                    "emoji": "⌚"
+                                    "emoji": "⌚",
+                                    "meaningEn": "Now"
                               },
                               {
                                     "id": "m53",
@@ -3013,7 +3146,8 @@
                                     "pinyin": "zǎoshang",
                                     "meaning": "Pagi Hari",
                                     "tone": 3,
-                                    "emoji": "🌅"
+                                    "emoji": "🌅",
+                                    "meaningEn": "Morning"
                               },
                               {
                                     "id": "m54",
@@ -3021,9 +3155,11 @@
                                     "pinyin": "wǎnshang",
                                     "meaning": "Malam Hari",
                                     "tone": 3,
-                                    "emoji": "🌃"
+                                    "emoji": "🌃",
+                                    "meaningEn": "Evening / Night"
                               }
-                        ]
+                        ],
+                        "titleEn": "Level 9: Clock & Time"
                   },
                   {
                         "id": "mh3_routine",
@@ -3042,7 +3178,8 @@
                                     "emoji": "⏰",
                                     "sentence": "我早上六点起床。",
                                     "sentencePy": "Wǒ zǎoshang liù diǎn qǐchuáng.",
-                                    "sentenceId": "Saya bangun tidur pukul 6 pagi."
+                                    "sentenceId": "Saya bangun tidur pukul 6 pagi.",
+                                    "meaningEn": "Wake Up"
                               },
                               {
                                     "id": "m56",
@@ -3050,7 +3187,8 @@
                                     "pinyin": "chī zǎofàn",
                                     "meaning": "Sarapan Pagi",
                                     "tone": 1,
-                                    "emoji": "🥪"
+                                    "emoji": "🥪",
+                                    "meaningEn": "Eat Breakfast"
                               },
                               {
                                     "id": "m57",
@@ -3058,7 +3196,8 @@
                                     "pinyin": "qù xuéxiào",
                                     "meaning": "Pergi ke Sekolah",
                                     "tone": 4,
-                                    "emoji": "🏫"
+                                    "emoji": "🏫",
+                                    "meaningEn": "Go to School"
                               },
                               {
                                     "id": "m58",
@@ -3066,7 +3205,8 @@
                                     "pinyin": "fàngxué",
                                     "meaning": "Pulang Sekolah",
                                     "tone": 4,
-                                    "emoji": "🚶"
+                                    "emoji": "🚶",
+                                    "meaningEn": "Finish School"
                               },
                               {
                                     "id": "m59",
@@ -3074,7 +3214,8 @@
                                     "pinyin": "zuò zuòyè",
                                     "meaning": "Mengerjakan PR",
                                     "tone": 4,
-                                    "emoji": "✍️"
+                                    "emoji": "✍️",
+                                    "meaningEn": "Do Homework"
                               },
                               {
                                     "id": "m60",
@@ -3082,9 +3223,11 @@
                                     "pinyin": "shuìjiào",
                                     "meaning": "Tidur Malam",
                                     "tone": 4,
-                                    "emoji": "🛌"
+                                    "emoji": "🛌",
+                                    "meaningEn": "Go to Sleep"
                               }
-                        ]
+                        ],
+                        "titleEn": "Level 10: Daily Routine"
                   },
                   {
                         "id": "mh3_weather",
@@ -3103,7 +3246,8 @@
                                     "emoji": "☀️",
                                     "sentence": "今天天气很好，是晴天。",
                                     "sentencePy": "Jīntiān tiānqì hěn hǎo, shì qíngtiān.",
-                                    "sentenceId": "Hari ini cuaca sangat bagus, hari cerah."
+                                    "sentenceId": "Hari ini cuaca sangat bagus, hari cerah.",
+                                    "meaningEn": "Sunny Day"
                               },
                               {
                                     "id": "m62",
@@ -3111,7 +3255,8 @@
                                     "pinyin": "xiàyǔ",
                                     "meaning": "Turun Hujan",
                                     "tone": 4,
-                                    "emoji": "🌧️"
+                                    "emoji": "🌧️",
+                                    "meaningEn": "Raining"
                               },
                               {
                                     "id": "m63",
@@ -3119,7 +3264,8 @@
                                     "pinyin": "yīntiān",
                                     "meaning": "Mendung",
                                     "tone": 1,
-                                    "emoji": "☁️"
+                                    "emoji": "☁️",
+                                    "meaningEn": "Cloudy"
                               },
                               {
                                     "id": "m64",
@@ -3127,7 +3273,8 @@
                                     "pinyin": "guāfēng",
                                     "meaning": "Berangin",
                                     "tone": 1,
-                                    "emoji": "💨"
+                                    "emoji": "💨",
+                                    "meaningEn": "Windy"
                               },
                               {
                                     "id": "m65",
@@ -3135,7 +3282,8 @@
                                     "pinyin": "rè",
                                     "meaning": "Panas",
                                     "tone": 4,
-                                    "emoji": "🔥"
+                                    "emoji": "🔥",
+                                    "meaningEn": "Hot"
                               },
                               {
                                     "id": "m66",
@@ -3143,9 +3291,11 @@
                                     "pinyin": "lěng",
                                     "meaning": "Dingin",
                                     "tone": 3,
-                                    "emoji": "🥶"
+                                    "emoji": "🥶",
+                                    "meaningEn": "Cold"
                               }
-                        ]
+                        ],
+                        "titleEn": "Level 11: Weather & Temperature"
                   },
                   {
                         "id": "mh3_school",
@@ -3161,7 +3311,8 @@
                                     "pinyin": "xuéxiào",
                                     "meaning": "Sekolah",
                                     "tone": 2,
-                                    "emoji": "🏫"
+                                    "emoji": "🏫",
+                                    "meaningEn": "School"
                               },
                               {
                                     "id": "m68",
@@ -3169,7 +3320,8 @@
                                     "pinyin": "jiàoshì",
                                     "meaning": "Ruang Kelas",
                                     "tone": 4,
-                                    "emoji": "🚪"
+                                    "emoji": "🚪",
+                                    "meaningEn": "Classroom"
                               },
                               {
                                     "id": "m69",
@@ -3180,7 +3332,8 @@
                                     "emoji": "🏃‍♂️",
                                     "sentence": "我们在操场做操。",
                                     "sentencePy": "Wǒmen zài cāochǎng zuò cāo.",
-                                    "sentenceId": "Kami senam di lapangan olahraga."
+                                    "sentenceId": "Kami senam di lapangan olahraga.",
+                                    "meaningEn": "Sports Field"
                               },
                               {
                                     "id": "m70",
@@ -3188,7 +3341,8 @@
                                     "pinyin": "túshūguǎn",
                                     "meaning": "Perpustakaan",
                                     "tone": 2,
-                                    "emoji": "📚"
+                                    "emoji": "📚",
+                                    "meaningEn": "Library"
                               },
                               {
                                     "id": "m71",
@@ -3196,7 +3350,8 @@
                                     "pinyin": "wèishēngjiān",
                                     "meaning": "Toilet / Kamar Mandi",
                                     "tone": 4,
-                                    "emoji": "🚻"
+                                    "emoji": "🚻",
+                                    "meaningEn": "Restroom"
                               },
                               {
                                     "id": "m72",
@@ -3204,9 +3359,11 @@
                                     "pinyin": "shítáng",
                                     "meaning": "Kantin Sekolah",
                                     "tone": 2,
-                                    "emoji": "🍽️"
+                                    "emoji": "🍽️",
+                                    "meaningEn": "School Canteen"
                               }
-                        ]
+                        ],
+                        "titleEn": "Level 12: School Campus"
                   },
                   {
                         "id": "mh3_adjectives",
@@ -3222,7 +3379,8 @@
                                     "pinyin": "kuài",
                                     "meaning": "Cepat",
                                     "tone": 4,
-                                    "emoji": "⚡"
+                                    "emoji": "⚡",
+                                    "meaningEn": "Fast / Quick"
                               },
                               {
                                     "id": "m74",
@@ -3230,7 +3388,8 @@
                                     "pinyin": "màn",
                                     "meaning": "Lambat / Pelan",
                                     "tone": 4,
-                                    "emoji": "🐢"
+                                    "emoji": "🐢",
+                                    "meaningEn": "Slow"
                               },
                               {
                                     "id": "m75",
@@ -3241,7 +3400,8 @@
                                     "emoji": "🦒",
                                     "sentence": "长颈鹿很高。",
                                     "sentencePy": "Chángjǐnglù hěn gāo.",
-                                    "sentenceId": "Jerapah sangat tinggi."
+                                    "sentenceId": "Jerapah sangat tinggi.",
+                                    "meaningEn": "Tall / High"
                               },
                               {
                                     "id": "m76",
@@ -3249,7 +3409,8 @@
                                     "pinyin": "ǎi",
                                     "meaning": "Pendek (Postur)",
                                     "tone": 3,
-                                    "emoji": "🐧"
+                                    "emoji": "🐧",
+                                    "meaningEn": "Short (Height)"
                               },
                               {
                                     "id": "m77",
@@ -3257,7 +3418,8 @@
                                     "pinyin": "xīn",
                                     "meaning": "Baru",
                                     "tone": 1,
-                                    "emoji": "✨"
+                                    "emoji": "✨",
+                                    "meaningEn": "New"
                               },
                               {
                                     "id": "m78",
@@ -3265,9 +3427,11 @@
                                     "pinyin": "jiù",
                                     "meaning": "Lama / Usang",
                                     "tone": 4,
-                                    "emoji": "📦"
+                                    "emoji": "📦",
+                                    "meaningEn": "Old / Used"
                               }
-                        ]
+                        ],
+                        "titleEn": "Level 13: Opposite Adjectives"
                   }
             ]
       },
@@ -3291,7 +3455,8 @@
                                     "emoji": "⬆️",
                                     "sentence": "小猫在桌子上面。",
                                     "sentencePy": "Xiǎomāo zài zhuōzi shàngmiàn.",
-                                    "sentenceId": "Kucing kecil ada di atas meja."
+                                    "sentenceId": "Kucing kecil ada di atas meja.",
+                                    "meaningEn": "Above / Top"
                               },
                               {
                                     "id": "u2",
@@ -3302,7 +3467,8 @@
                                     "emoji": "⬇️",
                                     "sentence": "小狗在椅子下面。",
                                     "sentencePy": "Xiǎogǒu zài yǐzi xiàmiàn.",
-                                    "sentenceId": "Anjing kecil ada di bawah kursi."
+                                    "sentenceId": "Anjing kecil ada di bawah kursi.",
+                                    "meaningEn": "Below / Under"
                               },
                               {
                                     "id": "u3",
@@ -3310,7 +3476,8 @@
                                     "pinyin": "zuǒbian",
                                     "meaning": "Sebelah Kiri",
                                     "tone": 3,
-                                    "emoji": "⬅️"
+                                    "emoji": "⬅️",
+                                    "meaningEn": "Left Side"
                               },
                               {
                                     "id": "u4",
@@ -3318,7 +3485,8 @@
                                     "pinyin": "yòubian",
                                     "meaning": "Sebelah Kanan",
                                     "tone": 4,
-                                    "emoji": "➡️"
+                                    "emoji": "➡️",
+                                    "meaningEn": "Right Side"
                               },
                               {
                                     "id": "u5",
@@ -3326,7 +3494,8 @@
                                     "pinyin": "qiánmiàn",
                                     "meaning": "Sebelah Depan",
                                     "tone": 2,
-                                    "emoji": "🔼"
+                                    "emoji": "🔼",
+                                    "meaningEn": "Front"
                               },
                               {
                                     "id": "u6",
@@ -3334,9 +3503,11 @@
                                     "pinyin": "hòumiàn",
                                     "meaning": "Sebelah Belakang",
                                     "tone": 4,
-                                    "emoji": "🔽"
+                                    "emoji": "🔽",
+                                    "meaningEn": "Behind / Back"
                               }
-                        ]
+                        ],
+                        "titleEn": "Level 1: Directions & Position"
                   },
                   {
                         "id": "mh4_hobbies",
@@ -3355,7 +3526,8 @@
                                     "emoji": "🎨",
                                     "sentence": "我的爱好是画画。",
                                     "sentencePy": "Wǒ de àihào shì huàhuà.",
-                                    "sentenceId": "Hobiku adalah menggambar."
+                                    "sentenceId": "Hobiku adalah menggambar.",
+                                    "meaningEn": "Drawing / Painting"
                               },
                               {
                                     "id": "u8",
@@ -3363,7 +3535,8 @@
                                     "pinyin": "chànggē",
                                     "meaning": "Bernyanyi",
                                     "tone": 4,
-                                    "emoji": "🎤"
+                                    "emoji": "🎤",
+                                    "meaningEn": "Singing"
                               },
                               {
                                     "id": "u9",
@@ -3371,7 +3544,8 @@
                                     "pinyin": "tiàowǔ",
                                     "meaning": "Menari",
                                     "tone": 4,
-                                    "emoji": "💃"
+                                    "emoji": "💃",
+                                    "meaningEn": "Dancing"
                               },
                               {
                                     "id": "u10",
@@ -3379,7 +3553,8 @@
                                     "pinyin": "kànshū",
                                     "meaning": "Membaca Buku",
                                     "tone": 4,
-                                    "emoji": "📚"
+                                    "emoji": "📚",
+                                    "meaningEn": "Reading Books"
                               },
                               {
                                     "id": "u11",
@@ -3387,7 +3562,8 @@
                                     "pinyin": "wán yóuxì",
                                     "meaning": "Bermain Game",
                                     "tone": 2,
-                                    "emoji": "🎮"
+                                    "emoji": "🎮",
+                                    "meaningEn": "Playing Games"
                               },
                               {
                                     "id": "u12",
@@ -3395,9 +3571,11 @@
                                     "pinyin": "tīng yīnyuè",
                                     "meaning": "Mendengarkan Musik",
                                     "tone": 1,
-                                    "emoji": "🎧"
+                                    "emoji": "🎧",
+                                    "meaningEn": "Listening to Music"
                               }
-                        ]
+                        ],
+                        "titleEn": "Level 2: Hobbies & Talents"
                   },
                   {
                         "id": "mh4_sports",
@@ -3413,7 +3591,8 @@
                                     "pinyin": "yùndòng",
                                     "meaning": "Olahraga",
                                     "tone": 4,
-                                    "emoji": "🏃‍♂️"
+                                    "emoji": "🏃‍♂️",
+                                    "meaningEn": "Sports / Exercise"
                               },
                               {
                                     "id": "u14",
@@ -3424,7 +3603,8 @@
                                     "emoji": "⚽",
                                     "sentence": "下午我们一起踢足球吧！",
                                     "sentencePy": "Xiàwǔ wǒmen yīqǐ tī zúqiú ba!",
-                                    "sentenceId": "Sore ini mari kita main sepak bola bersama!"
+                                    "sentenceId": "Sore ini mari kita main sepak bola bersama!",
+                                    "meaningEn": "Play Soccer"
                               },
                               {
                                     "id": "u15",
@@ -3432,7 +3612,8 @@
                                     "pinyin": "dǎ lánqiú",
                                     "meaning": "Main Bola Basket",
                                     "tone": 3,
-                                    "emoji": "🏀"
+                                    "emoji": "🏀",
+                                    "meaningEn": "Play Basketball"
                               },
                               {
                                     "id": "u16",
@@ -3440,7 +3621,8 @@
                                     "pinyin": "yóuyǒng",
                                     "meaning": "Berenang",
                                     "tone": 2,
-                                    "emoji": "🏊‍♂️"
+                                    "emoji": "🏊‍♂️",
+                                    "meaningEn": "Swimming"
                               },
                               {
                                     "id": "u17",
@@ -3448,7 +3630,8 @@
                                     "pinyin": "pǎobù",
                                     "meaning": "Berlari",
                                     "tone": 3,
-                                    "emoji": "👟"
+                                    "emoji": "👟",
+                                    "meaningEn": "Running"
                               },
                               {
                                     "id": "u18",
@@ -3456,9 +3639,11 @@
                                     "pinyin": "qíchē",
                                     "meaning": "Bersepeda",
                                     "tone": 2,
-                                    "emoji": "🚲"
+                                    "emoji": "🚲",
+                                    "meaningEn": "Cycling / Riding Bike"
                               }
-                        ]
+                        ],
+                        "titleEn": "Level 3: Fun Sports"
                   },
                   {
                         "id": "mh4_vehicles",
@@ -3474,7 +3659,8 @@
                                     "pinyin": "qìchē",
                                     "meaning": "Mobil",
                                     "tone": 4,
-                                    "emoji": "🚗"
+                                    "emoji": "🚗",
+                                    "meaningEn": "Car"
                               },
                               {
                                     "id": "u20",
@@ -3485,7 +3671,8 @@
                                     "emoji": "✈️",
                                     "sentence": "我们坐飞机去北京。",
                                     "sentencePy": "Wǒmen zuò fēijī qù Běijīng.",
-                                    "sentenceId": "Kami naik pesawat terbang pergi ke Beijing."
+                                    "sentenceId": "Kami naik pesawat terbang pergi ke Beijing.",
+                                    "meaningEn": "Airplane"
                               },
                               {
                                     "id": "u21",
@@ -3493,7 +3680,8 @@
                                     "pinyin": "huǒchē",
                                     "meaning": "Kereta Api",
                                     "tone": 3,
-                                    "emoji": "🚆"
+                                    "emoji": "🚆",
+                                    "meaningEn": "Train"
                               },
                               {
                                     "id": "u22",
@@ -3501,7 +3689,8 @@
                                     "pinyin": "chuán",
                                     "meaning": "Kapal Laut",
                                     "tone": 2,
-                                    "emoji": "🚢"
+                                    "emoji": "🚢",
+                                    "meaningEn": "Boat / Ship"
                               },
                               {
                                     "id": "u23",
@@ -3509,7 +3698,8 @@
                                     "pinyin": "zìxíngchē",
                                     "meaning": "Sepeda",
                                     "tone": 4,
-                                    "emoji": "🚲"
+                                    "emoji": "🚲",
+                                    "meaningEn": "Bicycle"
                               },
                               {
                                     "id": "u24",
@@ -3517,9 +3707,11 @@
                                     "pinyin": "gōnggòng qìchē",
                                     "meaning": "Bus Umum",
                                     "tone": 1,
-                                    "emoji": "🚌"
+                                    "emoji": "🚌",
+                                    "meaningEn": "Public Bus"
                               }
-                        ]
+                        ],
+                        "titleEn": "Level 4: Transportation & Vehicles"
                   },
                   {
                         "id": "mh4_birthday",
@@ -3535,7 +3727,8 @@
                                     "pinyin": "yuè",
                                     "meaning": "Bulan (Kalender)",
                                     "tone": 4,
-                                    "emoji": "📆"
+                                    "emoji": "📆",
+                                    "meaningEn": "Month"
                               },
                               {
                                     "id": "u26",
@@ -3543,7 +3736,8 @@
                                     "pinyin": "rì",
                                     "meaning": "Tanggal / Hari",
                                     "tone": 4,
-                                    "emoji": "📅"
+                                    "emoji": "📅",
+                                    "meaningEn": "Day / Date"
                               },
                               {
                                     "id": "u27",
@@ -3554,7 +3748,8 @@
                                     "emoji": "🎂",
                                     "sentence": "祝你生日快乐！",
                                     "sentencePy": "Zhù nǐ shēngrì kuàilè!",
-                                    "sentenceId": "Selamat ulang tahun untukmu!"
+                                    "sentenceId": "Selamat ulang tahun untukmu!",
+                                    "meaningEn": "Birthday"
                               },
                               {
                                     "id": "u28",
@@ -3562,7 +3757,8 @@
                                     "pinyin": "kuàilè",
                                     "meaning": "Bahagia / Gembira",
                                     "tone": 4,
-                                    "emoji": "🎉"
+                                    "emoji": "🎉",
+                                    "meaningEn": "Happy / Joyful"
                               },
                               {
                                     "id": "u29",
@@ -3570,7 +3766,8 @@
                                     "pinyin": "sòng",
                                     "meaning": "Memberi / Mengantar",
                                     "tone": 4,
-                                    "emoji": "🎁"
+                                    "emoji": "🎁",
+                                    "meaningEn": "Give / Send"
                               },
                               {
                                     "id": "u30",
@@ -3578,9 +3775,11 @@
                                     "pinyin": "lǐwù",
                                     "meaning": "Kado / Hadiah",
                                     "tone": 3,
-                                    "emoji": "🎀"
+                                    "emoji": "🎀",
+                                    "meaningEn": "Gift / Present"
                               }
-                        ]
+                        ],
+                        "titleEn": "Level 5: Months & Birthdays"
                   },
                   {
                         "id": "mh5_shopping",
@@ -3596,7 +3795,8 @@
                                     "pinyin": "mǎi",
                                     "meaning": "Membeli",
                                     "tone": 3,
-                                    "emoji": "🛒"
+                                    "emoji": "🛒",
+                                    "meaningEn": "Buy"
                               },
                               {
                                     "id": "u32",
@@ -3604,7 +3804,8 @@
                                     "pinyin": "mài",
                                     "meaning": "Menjual",
                                     "tone": 4,
-                                    "emoji": "🏷️"
+                                    "emoji": "🏷️",
+                                    "meaningEn": "Sell"
                               },
                               {
                                     "id": "u33",
@@ -3615,7 +3816,8 @@
                                     "emoji": "💰",
                                     "sentence": "这个苹果多少钱？",
                                     "sentencePy": "Zhè ge píngguǒ duōshao qián?",
-                                    "sentenceId": "Berapa harga apel ini?"
+                                    "sentenceId": "Berapa harga apel ini?",
+                                    "meaningEn": "How Much Is It?"
                               },
                               {
                                     "id": "u34",
@@ -3623,7 +3825,8 @@
                                     "pinyin": "kuài",
                                     "meaning": "Satuan Uang (Yuan)",
                                     "tone": 4,
-                                    "emoji": "💵"
+                                    "emoji": "💵",
+                                    "meaningEn": "Dollar / Yuan (Unit)"
                               },
                               {
                                     "id": "u35",
@@ -3631,7 +3834,8 @@
                                     "pinyin": "guì",
                                     "meaning": "Mahal",
                                     "tone": 4,
-                                    "emoji": "💎"
+                                    "emoji": "💎",
+                                    "meaningEn": "Expensive"
                               },
                               {
                                     "id": "u36",
@@ -3639,9 +3843,11 @@
                                     "pinyin": "piányi",
                                     "meaning": "Murah",
                                     "tone": 2,
-                                    "emoji": "🪙"
+                                    "emoji": "🪙",
+                                    "meaningEn": "Cheap / Inexpensive"
                               }
-                        ]
+                        ],
+                        "titleEn": "Level 6: Shopping at the Store"
                   },
                   {
                         "id": "mh5_house",
@@ -3657,7 +3863,8 @@
                                     "pinyin": "kètīng",
                                     "meaning": "Ruang Tamu",
                                     "tone": 4,
-                                    "emoji": "🛋️"
+                                    "emoji": "🛋️",
+                                    "meaningEn": "Living Room"
                               },
                               {
                                     "id": "u38",
@@ -3668,7 +3875,8 @@
                                     "emoji": "🛏️",
                                     "sentence": "我的卧室很干净。",
                                     "sentencePy": "Wǒ de wòshì hěn gānjìng.",
-                                    "sentenceId": "Kamar tidurku sangat bersih."
+                                    "sentenceId": "Kamar tidurku sangat bersih.",
+                                    "meaningEn": "Bedroom"
                               },
                               {
                                     "id": "u39",
@@ -3676,7 +3884,8 @@
                                     "pinyin": "chúfáng",
                                     "meaning": "Dapur",
                                     "tone": 2,
-                                    "emoji": "🍳"
+                                    "emoji": "🍳",
+                                    "meaningEn": "Kitchen"
                               },
                               {
                                     "id": "u40",
@@ -3684,7 +3893,8 @@
                                     "pinyin": "mén",
                                     "meaning": "Pintu",
                                     "tone": 2,
-                                    "emoji": "🚪"
+                                    "emoji": "🚪",
+                                    "meaningEn": "Door"
                               },
                               {
                                     "id": "u41",
@@ -3692,7 +3902,8 @@
                                     "pinyin": "chuānghu",
                                     "meaning": "Jendela",
                                     "tone": 1,
-                                    "emoji": "🪟"
+                                    "emoji": "🪟",
+                                    "meaningEn": "Window"
                               },
                               {
                                     "id": "u42",
@@ -3700,9 +3911,11 @@
                                     "pinyin": "zhuōzi",
                                     "meaning": "Meja",
                                     "tone": 1,
-                                    "emoji": "🪵"
+                                    "emoji": "🪵",
+                                    "meaningEn": "Table / Desk"
                               }
-                        ]
+                        ],
+                        "titleEn": "Level 7: Rooms in the House"
                   },
                   {
                         "id": "mh5_career",
@@ -3721,7 +3934,8 @@
                                     "emoji": "👨‍⚕️",
                                     "sentence": "我长大想当医生。",
                                     "sentencePy": "Wǒ zhǎngdà xiǎng dāng yīshēng.",
-                                    "sentenceId": "Saya kalau besar ingin menjadi dokter."
+                                    "sentenceId": "Saya kalau besar ingin menjadi dokter.",
+                                    "meaningEn": "Doctor"
                               },
                               {
                                     "id": "u44",
@@ -3729,7 +3943,8 @@
                                     "pinyin": "hùshi",
                                     "meaning": "Perawat",
                                     "tone": 4,
-                                    "emoji": "👩‍⚕️"
+                                    "emoji": "👩‍⚕️",
+                                    "meaningEn": "Nurse"
                               },
                               {
                                     "id": "u45",
@@ -3737,7 +3952,8 @@
                                     "pinyin": "jǐngchá",
                                     "meaning": "Polisi",
                                     "tone": 3,
-                                    "emoji": "👮‍♂️"
+                                    "emoji": "👮‍♂️",
+                                    "meaningEn": "Police Officer"
                               },
                               {
                                     "id": "u46",
@@ -3745,7 +3961,8 @@
                                     "pinyin": "lǎoshī",
                                     "meaning": "Guru",
                                     "tone": 3,
-                                    "emoji": "👩‍🏫"
+                                    "emoji": "👩‍🏫",
+                                    "meaningEn": "Teacher"
                               },
                               {
                                     "id": "u47",
@@ -3753,7 +3970,8 @@
                                     "pinyin": "sījī",
                                     "meaning": "Supir",
                                     "tone": 1,
-                                    "emoji": "🚗"
+                                    "emoji": "🚗",
+                                    "meaningEn": "Driver"
                               },
                               {
                                     "id": "u48",
@@ -3761,9 +3979,11 @@
                                     "pinyin": "xiǎng dāng",
                                     "meaning": "Ingin Menjadi",
                                     "tone": 3,
-                                    "emoji": "⭐"
+                                    "emoji": "⭐",
+                                    "meaningEn": "Want to Be"
                               }
-                        ]
+                        ],
+                        "titleEn": "Level 8: Professions & Dreams"
                   },
                   {
                         "id": "mh5_seasons",
@@ -3782,7 +4002,8 @@
                                     "emoji": "🌸",
                                     "sentence": "春天花开了。",
                                     "sentencePy": "Chūntiān huā kāi le.",
-                                    "sentenceId": "Bunga bermekaran di musim semi."
+                                    "sentenceId": "Bunga bermekaran di musim semi.",
+                                    "meaningEn": "Spring"
                               },
                               {
                                     "id": "u50",
@@ -3790,7 +4011,8 @@
                                     "pinyin": "xiàtiān",
                                     "meaning": "Musim Panas",
                                     "tone": 4,
-                                    "emoji": "🏖️"
+                                    "emoji": "🏖️",
+                                    "meaningEn": "Summer"
                               },
                               {
                                     "id": "u51",
@@ -3798,7 +4020,8 @@
                                     "pinyin": "qiūtiān",
                                     "meaning": "Musim Gugur",
                                     "tone": 1,
-                                    "emoji": "🍁"
+                                    "emoji": "🍁",
+                                    "meaningEn": "Autumn / Fall"
                               },
                               {
                                     "id": "u52",
@@ -3806,7 +4029,8 @@
                                     "pinyin": "dōngtiān",
                                     "meaning": "Musim Dingin",
                                     "tone": 1,
-                                    "emoji": "⛄"
+                                    "emoji": "⛄",
+                                    "meaningEn": "Winter"
                               },
                               {
                                     "id": "u53",
@@ -3814,9 +4038,11 @@
                                     "pinyin": "xiàxuě",
                                     "meaning": "Turun Salju",
                                     "tone": 4,
-                                    "emoji": "❄️"
+                                    "emoji": "❄️",
+                                    "meaningEn": "Snowing"
                               }
-                        ]
+                        ],
+                        "titleEn": "Level 9: The Four Seasons"
                   },
                   {
                         "id": "mh6_restaurant",
@@ -3832,7 +4058,8 @@
                                     "pinyin": "fànguǎn",
                                     "meaning": "Restoran / Rumah Makan",
                                     "tone": 4,
-                                    "emoji": "🍜"
+                                    "emoji": "🍜",
+                                    "meaningEn": "Restaurant"
                               },
                               {
                                     "id": "u55",
@@ -3843,7 +4070,8 @@
                                     "emoji": "📋",
                                     "sentence": "请给我菜单。",
                                     "sentencePy": "Qǐng gěi wǒ càidān.",
-                                    "sentenceId": "Tolong berikan saya buku menu."
+                                    "sentenceId": "Tolong berikan saya buku menu.",
+                                    "meaningEn": "Menu"
                               },
                               {
                                     "id": "u56",
@@ -3851,7 +4079,8 @@
                                     "pinyin": "diǎncài",
                                     "meaning": "Memesan Makanan",
                                     "tone": 3,
-                                    "emoji": "🛎️"
+                                    "emoji": "🛎️",
+                                    "meaningEn": "Order Dishes"
                               },
                               {
                                     "id": "u57",
@@ -3859,7 +4088,8 @@
                                     "pinyin": "bāozi",
                                     "meaning": "Bakpao",
                                     "tone": 1,
-                                    "emoji": "🥟"
+                                    "emoji": "🥟",
+                                    "meaningEn": "Steamed Bun (Baozi)"
                               },
                               {
                                     "id": "u58",
@@ -3867,7 +4097,8 @@
                                     "pinyin": "jiǎozi",
                                     "meaning": "Pangsit / Jiaozi",
                                     "tone": 3,
-                                    "emoji": "🥟"
+                                    "emoji": "🥟",
+                                    "meaningEn": "Dumplings (Jiaozi)"
                               },
                               {
                                     "id": "u59",
@@ -3875,9 +4106,11 @@
                                     "pinyin": "fúwùyuán",
                                     "meaning": "Pelayan Restoran",
                                     "tone": 2,
-                                    "emoji": "🤵"
+                                    "emoji": "🤵",
+                                    "meaningEn": "Waiter / Waitress"
                               }
-                        ]
+                        ],
+                        "titleEn": "Level 10: At the Restaurant"
                   },
                   {
                         "id": "mh6_health",
@@ -3896,7 +4129,8 @@
                                     "emoji": "🤒",
                                     "sentence": "他生病了，今天没去学校。",
                                     "sentencePy": "Tā shēngbìng le, jīntiān méi qù xuéxiào.",
-                                    "sentenceId": "Dia sakit, hari ini tidak ke sekolah."
+                                    "sentenceId": "Dia sakit, hari ini tidak ke sekolah.",
+                                    "meaningEn": "Fall Ill / Sick"
                               },
                               {
                                     "id": "u61",
@@ -3904,7 +4138,8 @@
                                     "pinyin": "fāshāo",
                                     "meaning": "Demam",
                                     "tone": 1,
-                                    "emoji": "🌡️"
+                                    "emoji": "🌡️",
+                                    "meaningEn": "Fever"
                               },
                               {
                                     "id": "u62",
@@ -3912,7 +4147,8 @@
                                     "pinyin": "tóuténg",
                                     "meaning": "Sakit Kepala",
                                     "tone": 2,
-                                    "emoji": "🤕"
+                                    "emoji": "🤕",
+                                    "meaningEn": "Headache"
                               },
                               {
                                     "id": "u63",
@@ -3920,7 +4156,8 @@
                                     "pinyin": "gǎnmào",
                                     "meaning": "Flu / Pilek",
                                     "tone": 3,
-                                    "emoji": "🤧"
+                                    "emoji": "🤧",
+                                    "meaningEn": "Catch a Cold / Flu"
                               },
                               {
                                     "id": "u64",
@@ -3928,7 +4165,8 @@
                                     "pinyin": "chīyào",
                                     "meaning": "Minum Obat",
                                     "tone": 1,
-                                    "emoji": "💊"
+                                    "emoji": "💊",
+                                    "meaningEn": "Take Medicine"
                               },
                               {
                                     "id": "u65",
@@ -3936,9 +4174,11 @@
                                     "pinyin": "xiūxi",
                                     "meaning": "Beristirahat",
                                     "tone": 1,
-                                    "emoji": "🛌"
+                                    "emoji": "🛌",
+                                    "meaningEn": "Rest / Take a Break"
                               }
-                        ]
+                        ],
+                        "titleEn": "Level 11: Illness & Doctor"
                   },
                   {
                         "id": "mh6_questions",
@@ -3957,7 +4197,8 @@
                                     "emoji": "📍",
                                     "sentence": "你去哪儿？",
                                     "sentencePy": "Nǐ qù nǎr?",
-                                    "sentenceId": "Kamu pergi ke mana?"
+                                    "sentenceId": "Kamu pergi ke mana?",
+                                    "meaningEn": "Where"
                               },
                               {
                                     "id": "u67",
@@ -3968,7 +4209,8 @@
                                     "emoji": "👤",
                                     "sentence": "他是谁？",
                                     "sentencePy": "Tā shì shéi?",
-                                    "sentenceId": "Siapa dia?"
+                                    "sentenceId": "Siapa dia?",
+                                    "meaningEn": "Who"
                               },
                               {
                                     "id": "u68",
@@ -3976,7 +4218,8 @@
                                     "pinyin": "zěnme",
                                     "meaning": "Bagaimana",
                                     "tone": 3,
-                                    "emoji": "❓"
+                                    "emoji": "❓",
+                                    "meaningEn": "How"
                               },
                               {
                                     "id": "u69",
@@ -3984,7 +4227,8 @@
                                     "pinyin": "wèishénme",
                                     "meaning": "Mengapa / Kenapa",
                                     "tone": 4,
-                                    "emoji": "💭"
+                                    "emoji": "💭",
+                                    "meaningEn": "Why"
                               },
                               {
                                     "id": "u70",
@@ -3992,7 +4236,8 @@
                                     "pinyin": "yīnwèi",
                                     "meaning": "Karena",
                                     "tone": 1,
-                                    "emoji": "💡"
+                                    "emoji": "💡",
+                                    "meaningEn": "Because"
                               },
                               {
                                     "id": "u71",
@@ -4000,9 +4245,11 @@
                                     "pinyin": "kěyǐ",
                                     "meaning": "Boleh / Bisa",
                                     "tone": 3,
-                                    "emoji": "🆗"
+                                    "emoji": "🆗",
+                                    "meaningEn": "Can / May"
                               }
-                        ]
+                        ],
+                        "titleEn": "Level 12: Question Words"
                   },
                   {
                         "id": "mh6_travel",
@@ -4021,7 +4268,8 @@
                                     "emoji": "🏖️",
                                     "sentence": "暑假我和家人去旅游。",
                                     "sentencePy": "Shǔjià wǒ hé jiārén qù lǚyóu.",
-                                    "sentenceId": "Libur musim panas saya dan keluarga pergi berwisata."
+                                    "sentenceId": "Libur musim panas saya dan keluarga pergi berwisata.",
+                                    "meaningEn": "Travel / Tour"
                               },
                               {
                                     "id": "u73",
@@ -4029,7 +4277,8 @@
                                     "pinyin": "Běijīng",
                                     "meaning": "Kota Beijing",
                                     "tone": 3,
-                                    "emoji": "🏯"
+                                    "emoji": "🏯",
+                                    "meaningEn": "Beijing City"
                               },
                               {
                                     "id": "u74",
@@ -4037,7 +4286,8 @@
                                     "pinyin": "Zhōngguó",
                                     "meaning": "Negara Tiongkok",
                                     "tone": 1,
-                                    "emoji": "🇨🇳"
+                                    "emoji": "🇨🇳",
+                                    "meaningEn": "China"
                               },
                               {
                                     "id": "u75",
@@ -4045,7 +4295,8 @@
                                     "pinyin": "zhàoxiàngjī",
                                     "meaning": "Kamera Foto",
                                     "tone": 4,
-                                    "emoji": "📷"
+                                    "emoji": "📷",
+                                    "meaningEn": "Camera"
                               },
                               {
                                     "id": "u76",
@@ -4053,7 +4304,8 @@
                                     "pinyin": "pāizhào",
                                     "meaning": "Mengambil Foto",
                                     "tone": 1,
-                                    "emoji": "📸"
+                                    "emoji": "📸",
+                                    "meaningEn": "Take Photos"
                               },
                               {
                                     "id": "u77",
@@ -4061,9 +4313,11 @@
                                     "pinyin": "hǎowán",
                                     "meaning": "Seru / Menyenangkan",
                                     "tone": 3,
-                                    "emoji": "🎡"
+                                    "emoji": "🎡",
+                                    "meaningEn": "Fun / Interesting"
                               }
-                        ]
+                        ],
+                        "titleEn": "Level 13: Vacation & Travel"
                   },
                   {
                         "id": "mh6_challenge",
@@ -4082,7 +4336,8 @@
                                     "emoji": "🤝",
                                     "sentence": "认识你我也很高兴！",
                                     "sentencePy": "Rènshi nǐ wǒ yě hěn gāoxìng!",
-                                    "sentenceId": "Senang juga berkenalan denganmu!"
+                                    "sentenceId": "Senang juga berkenalan denganmu!",
+                                    "meaningEn": "Nice to meet you"
                               },
                               {
                                     "id": "u79",
@@ -4090,7 +4345,8 @@
                                     "pinyin": "méi wèntí",
                                     "meaning": "Tidak Masalah / Siap",
                                     "tone": 2,
-                                    "emoji": "👌"
+                                    "emoji": "👌",
+                                    "meaningEn": "No problem"
                               },
                               {
                                     "id": "u80",
@@ -4098,7 +4354,8 @@
                                     "pinyin": "jiāyóu",
                                     "meaning": "Semangat! / Berjuanglah!",
                                     "tone": 1,
-                                    "emoji": "💪"
+                                    "emoji": "💪",
+                                    "meaningEn": "Keep it up! / Go for it!"
                               },
                               {
                                     "id": "u81",
@@ -4106,7 +4363,8 @@
                                     "pinyin": "míngtiān jiàn",
                                     "meaning": "Sampai Jumpa Besok",
                                     "tone": 2,
-                                    "emoji": "👋"
+                                    "emoji": "👋",
+                                    "meaningEn": "See you tomorrow"
                               },
                               {
                                     "id": "u82",
@@ -4114,7 +4372,8 @@
                                     "pinyin": "huānyíng",
                                     "meaning": "Selamat Datang",
                                     "tone": 1,
-                                    "emoji": "🎊"
+                                    "emoji": "🎊",
+                                    "meaningEn": "Welcome"
                               },
                               {
                                     "id": "u83",
@@ -4122,9 +4381,11 @@
                                     "pinyin": "zhēn bàng",
                                     "meaning": "Hebat Sekali! / Keren!",
                                     "tone": 1,
-                                    "emoji": "🌟"
+                                    "emoji": "🌟",
+                                    "meaningEn": "Awesome! / Great job!"
                               }
-                        ]
+                        ],
+                        "titleEn": "Level 14: YCT Conversation Master"
                   }
             ]
       }
@@ -4135,6 +4396,9 @@
       const target = document.getElementById(screenId);
       if (target) {
         target.classList.add('active');
+        target.scrollTop = 0;
+        target.tabIndex = -1;
+        target.focus({preventScroll: true});
       }
       playPop();
     }
@@ -4152,9 +4416,17 @@
         }
       });
 
-      document.getElementById('map-grade-title').textContent = title || grp.title;
+      updateMapTitle();
       renderMapNodes();
       showScreen('screen-map');
+    }
+
+    function updateMapTitle() {
+      const grade = i18n[webLang].grades[currentGradeKey];
+      const label = document.createElement('span');
+      label.innerHTML = grade.title;
+      label.querySelector('.age-pill')?.remove();
+      document.getElementById('map-grade-title').textContent = label.textContent.trim();
     }
 
     function renderMapNodes() {
@@ -4177,27 +4449,37 @@
             <div class="path-node-left">
               <div class="node-badge node-locked-icon">🔒</div>
               <div>
-                <div class="node-title">${lesson.title}</div>
-                <div style="font-size:11px; color:#78909C; margin-top:2px;">Butuh Bintang ⭐</div>
+                <div class="node-title">${webLang === 'en' ? lesson.titleEn : lesson.title}</div>
+                <div class="node-meta">${webLang === 'en' ? 'Locked' : 'Terkunci'}</div>
               </div>
             </div>
             <span style="font-size:16px;">🔒</span>
           `;
         } else {
           node.onclick = () => startLesson(idx);
-          const sampleText = lesson.cards.slice(0, 3).map(c => c.hanzi).join(', ');
+
           node.innerHTML = `
             <div class="path-node-left">
               <div class="node-badge">${lesson.emoji}</div>
               <div>
-                <div class="node-title">${lesson.title}</div>
-                <div class="stars-row">${starsHtml} <span style="font-size:11px; color:#78909C;">(${lesson.cards.length} kata)</span></div>
+                <div class="node-title">${webLang === 'en' ? lesson.titleEn : lesson.title}</div>
+                <div class="stars-row">${starsHtml} <span class="node-meta">(${lesson.cards.length} ${webLang === 'en' ? 'words' : 'kata'})</span></div>
               </div>
             </div>
             <button class="node-audio-btn" title="Dengar suara" onclick="event.stopPropagation(); playLessonNodeAudio(${idx})">🔊</button>
           `;
         }
 
+        const main = document.createElement('button');
+        main.type = 'button';
+        main.className = 'lesson-link';
+        const label = node.querySelector('.path-node-left');
+        label.replaceWith(main);
+        main.appendChild(label);
+        main.onclick = node.onclick;
+        node.onclick = null;
+        const audio = node.querySelector('.node-audio-btn');
+        if (audio) audio.setAttribute('aria-label', webLang === 'en' ? 'Listen' : 'Dengarkan');
         container.appendChild(node);
       });
     }
@@ -4212,81 +4494,9 @@
     /* ============================================================
        BILINGUAL (ID / EN) & STROKE ORDER SYSTEM
        ============================================================ */
-    let currentWebLang = 'id';
-    const webTranslations = {
-      id: {
-        flag: '🇮🇩 ID',
-        adBtn: 'Tonton Iklan (+5🎋)',
-        wardrobeBtn: '👗 Kostum Panda',
-        tabVocab: 'Kartu Kata',
-        tabStroke: 'Urutan Goresan',
-        listenSound: 'DENGARKAN SUARA',
-        prev: '◀ Sebelumnya',
-        next: 'Berikutnya ▶',
-        quiz: 'Kuis 🎯',
-        replay: 'Ulangi',
-        practice: 'Latihan Tulis',
-        strokeHint: 'Ikuti goresan animasi untuk belajar menulis Hanzi!',
-        mapTitle: 'Peta Petualangan',
-        quizTitle: 'Kuis NiHao Kids 🎯',
-        chooseGrade: 'Pilih Kelas Sekolahmu:',
-        starsEarned: 'Hebat sekali! Jawabanmu benar! ⭐ +1 Bintang',
-      },
-      en: {
-        flag: '🇬🇧 EN',
-        adBtn: 'Watch Ad (+5🎋)',
-        wardrobeBtn: '👗 Panda Wardrobe',
-        tabVocab: 'Vocab Card',
-        tabStroke: 'Stroke Order',
-        listenSound: 'LISTEN AUDIO',
-        prev: '◀ Previous',
-        next: 'Next ▶',
-        quiz: 'Quiz 🎯',
-        replay: 'Replay',
-        practice: 'Practice Writing',
-        strokeHint: 'Follow the animated stroke order to learn writing Hanzi!',
-        mapTitle: 'Adventure Map',
-        quizTitle: 'NiHao Kids Quiz 🎯',
-        chooseGrade: 'Choose Your Grade Level:',
-        starsEarned: 'Awesome! Correct answer! ⭐ +1 Star',
-      }
-    };
-
-    function toggleWebLanguage() {
-      currentWebLang = (currentWebLang === 'id') ? 'en' : 'id';
-      const t = webTranslations[currentWebLang];
-      const btn = document.getElementById('web-lang-toggle');
-      if (btn) btn.textContent = t.flag;
-
-      const adLabel = document.getElementById('ad-btn-label');
-      if (adLabel) adLabel.textContent = t.adBtn;
-      const wLabel = document.getElementById('btn-wardrobe-label');
-      if (wLabel) wLabel.textContent = t.wardrobeBtn;
-      const tabV = document.getElementById('fc-tab-vocab-text');
-      if (tabV) tabV.textContent = t.tabVocab;
-      const tabS = document.getElementById('fc-tab-stroke-text');
-      if (tabS) tabS.textContent = t.tabStroke;
-      const sndText = document.getElementById('fc-sound-btn-text');
-      if (sndText) sndText.textContent = t.listenSound;
-      const prevText = document.getElementById('btn-fc-prev');
-      if (prevText) prevText.textContent = t.prev;
-      const rText = document.getElementById('stroke-btn-replay');
-      if (rText) rText.textContent = t.replay;
-      const qText = document.getElementById('stroke-btn-quiz');
-      if (qText) qText.textContent = t.practice;
-      const sHint = document.getElementById('stroke-hint-text');
-      if (sHint) sHint.textContent = t.strokeHint;
-
-      if (activeLessons && activeLessons[currentLessonIndex]) {
-        updateFlashcardUI();
-        if (currentFcTab === 'stroke') setupStrokeOrder();
-      }
-      playPop();
-    }
-
     function getCardMeaning(card) {
       if (!card) return '';
-      if (currentWebLang === 'en' && card.meaningEn) return card.meaningEn;
+      if (webLang === 'en' && card.meaningEn) return card.meaningEn;
       return card.meaning;
     }
 
@@ -4302,34 +4512,12 @@
       const viewVocab = document.getElementById('fc-vocab-view');
       const viewStroke = document.getElementById('fc-stroke-view');
 
-      if (tab === 'vocab') {
-        if (viewVocab) viewVocab.style.display = 'block';
-        if (viewStroke) viewStroke.style.display = 'none';
-        if (btnVocab) {
-          btnVocab.style.background = 'var(--primary-yellow)';
-          btnVocab.style.color = '#263238';
-          btnVocab.style.boxShadow = '0 3px 0 #F57F17';
-        }
-        if (btnStroke) {
-          btnStroke.style.background = '#ECEFF1';
-          btnStroke.style.color = '#546E7A';
-          btnStroke.style.boxShadow = '0 3px 0 #CFD8DC';
-        }
-      } else {
-        if (viewVocab) viewVocab.style.display = 'none';
-        if (viewStroke) viewStroke.style.display = 'block';
-        if (btnStroke) {
-          btnStroke.style.background = 'var(--primary-yellow)';
-          btnStroke.style.color = '#263238';
-          btnStroke.style.boxShadow = '0 3px 0 #F57F17';
-        }
-        if (btnVocab) {
-          btnVocab.style.background = '#ECEFF1';
-          btnVocab.style.color = '#546E7A';
-          btnVocab.style.boxShadow = '0 3px 0 #CFD8DC';
-        }
-        setupStrokeOrder();
-      }
+      const strokeSelected = tab === 'stroke';
+      viewVocab.hidden = strokeSelected;
+      viewStroke.hidden = !strokeSelected;
+      btnVocab.setAttribute('aria-pressed', String(!strokeSelected));
+      btnStroke.setAttribute('aria-pressed', String(strokeSelected));
+      if (strokeSelected) setupStrokeOrder();
       playPop();
     }
 
@@ -4394,7 +4582,11 @@
         showOutline: true,
         showCharacter: false,
       });
-      currentHanziWriter.animateCharacter();
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        currentHanziWriter.showCharacter();
+      } else {
+        currentHanziWriter.animateCharacter();
+      }
     }
 
     function replayHanziStrokes() {
@@ -4404,10 +4596,20 @@
       }
     }
 
+    function updateStrokeSpeedLabel() {
+      const speed = `${strokeSpeed.toFixed(1)}×`;
+      document.getElementById('stroke-speed-btn').setAttribute(
+        'aria-label', (webLang === 'en' ? 'Stroke speed ' : 'Kecepatan goresan ') + speed
+      );
+    }
+
     function toggleStrokeSpeed() {
       strokeSpeed = (strokeSpeed === 0.5) ? 1.0 : 0.5;
       const btn = document.getElementById('stroke-speed-btn');
-      if (btn) btn.textContent = `⚡ ${strokeSpeed.toFixed(1)}x`;
+      if (btn) {
+        btn.textContent = `${strokeSpeed.toFixed(1)}×`;
+        updateStrokeSpeedLabel();
+      }
       if (selectedStrokeChar) loadHanziWriter(selectedStrokeChar);
       playPop();
     }
@@ -4446,19 +4648,22 @@
       document.getElementById('fc-counter').textContent = (currentCardIndex + 1) + ' / ' + curCards.length;
       document.getElementById('fc-emoji').textContent = card.emoji;
       document.getElementById('fc-hanzi').textContent = card.hanzi;
-      document.getElementById('fc-pinyin').textContent = card.pinyin;
+      const pinyin = document.getElementById('fc-pinyin');
+      pinyin.textContent = card.pinyin;
+      pinyin.dataset.tone = card.tone;
+      document.getElementById('prev-fc-btn').disabled = currentCardIndex === 0;
       document.getElementById('fc-meaning').textContent = getCardMeaning(card);
 
       const nextBtn = document.getElementById('next-fc-btn');
-      const t = webTranslations[currentWebLang];
+      const t = i18n[webLang];
       if (currentCardIndex === curCards.length - 1) {
-        nextBtn.innerHTML = `<span>${t.quiz}</span>`;
-        nextBtn.style.background = 'var(--coral-orange)';
-        nextBtn.style.boxShadow = '0 4px 0 #D84315';
+        nextBtn.innerHTML = `<span>${webLang === 'en' ? 'Quiz' : 'Kuis'}</span>`;
+
+
       } else {
-        nextBtn.innerHTML = `<span id="btn-fc-next">${t.next}</span>`;
-        nextBtn.style.background = 'var(--secondary-green)';
-        nextBtn.style.boxShadow = '0 4px 0 #388E3C';
+        nextBtn.innerHTML = `<span id="btn-fc-next">${t.nextBtn}</span>`;
+
+
       }
 
       if (currentFcTab === 'stroke') {
@@ -4500,17 +4705,18 @@
 
       document.getElementById('quiz-hanzi').textContent = quizQuestion.hanzi;
 
-      const others = curCards.filter(c => c.hanzi !== quizQuestion.hanzi).map(c => getCardMeaning(c));
-      const correctMeaning = getCardMeaning(quizQuestion);
-      const options = [correctMeaning, ...others.slice(0, 2)].sort(() => Math.random() - 0.5);
+      const others = curCards.filter(c => c.hanzi !== quizQuestion.hanzi);
+      const options = [quizQuestion, ...others.slice(0, 2)].sort(() => Math.random() - 0.5);
 
       const container = document.getElementById('quiz-options-container');
       container.innerHTML = '';
       options.forEach(opt => {
-        const btn = document.createElement('div');
+        const btn = document.createElement('button');
+        btn.type = 'button';
         btn.className = 'quiz-opt';
-        btn.textContent = opt;
-        btn.onclick = () => handleAnswer(btn, opt);
+        btn.textContent = getCardMeaning(opt);
+        btn.vocab = opt;
+        btn.onclick = () => handleAnswer(btn, opt.id);
         container.appendChild(btn);
       });
 
@@ -4518,14 +4724,21 @@
       setTimeout(speakCurrentQuiz, 300);
     }
 
+    function updateQuizLabels() {
+      document.querySelectorAll('.quiz-opt').forEach(button => {
+        button.textContent = getCardMeaning(button.vocab);
+      });
+    }
+
     function speakCurrentQuiz() {
       if (quizQuestion) playVocabAudio(quizQuestion.id, quizQuestion.hanzi);
     }
 
     function handleAnswer(btn, chosen) {
-      const isCorrect = chosen === getCardMeaning(quizQuestion);
+      const isCorrect = chosen === quizQuestion.id;
       if (isCorrect) {
         btn.classList.add('correct');
+        document.querySelectorAll('.quiz-opt').forEach(option => { option.disabled = true; });
         playSuccessChime();
         stars += 1;
 
@@ -4547,8 +4760,8 @@
         renderMapNodes();
 
         setTimeout(() => {
-          const t = webTranslations[currentWebLang];
-          alert(`🎉 ${t.starsEarned}${nextUnlockedMsg}`);
+          const t = i18n[webLang];
+          alert(`🎉 ${webLang === 'en' ? 'Correct! +1 star' : 'Benar! +1 bintang'}${nextUnlockedMsg}`);
           showScreen('screen-map');
         }, 500);
       } else {
@@ -4627,7 +4840,7 @@
       persistRewards();
       closeAdMobVideo(false);
       playSuccessChime();
-      alert(`🎉 Hore! +5 Bambu & +3 Bintang berhasil diklaim!${unlockedNotice}`);
+      alert(`+5 bambu dan +3 bintang${unlockedNotice}`);
       renderWardrobe();
     }
 
@@ -4635,12 +4848,12 @@
        PANDA WARDROBE & PARENTAL GATE / IAP STORE CONTROLLER
        ============================================================ */
     const shopHats = [
-      { id: 'none', name: 'Tanpa Topi', icon: '', cost: 0, desc: 'Panda Bao Bao polos imut' },
-      { id: 'cowboy', name: 'Topi Koboi Cilik', icon: '🤠', cost: 100, desc: 'Biasa • Bao Bao jadi petualang tangguh!' },
-      { id: 'grad', name: 'Topi Sarjana Pintar', icon: '🎓', cost: 300, desc: 'Keren • Juara kelas bahasa Mandarin!' },
-      { id: 'glasses', name: 'Kacamata Bintang', icon: '🕶️', cost: 300, desc: 'Keren • Gaya keren saat membaca Hanzi!' },
-      { id: 'astronaut', name: 'Helm Astronot Cilik', icon: '🚀', cost: 700, desc: 'Langka • Menjelajah luar angkasa!' },
-      { id: 'crown', name: 'Mahkota Kaisar Emas', icon: '👑', cost: 1500, desc: 'Legendary • Eksklusif Bao Bao Premium!' }
+      { id: 'none', name: 'Tanpa topi', nameEn: 'No hat', icon: '', cost: 0 },
+      { id: 'cowboy', name: 'Topi koboi', nameEn: 'Cowboy hat', icon: '🤠', cost: 100 },
+      { id: 'grad', name: 'Topi wisuda', nameEn: 'Graduation cap', icon: '🎓', cost: 300 },
+      { id: 'glasses', name: 'Kacamata bintang', nameEn: 'Star glasses', icon: '🕶️', cost: 300 },
+      { id: 'astronaut', name: 'Helm astronot', nameEn: 'Astronaut helmet', icon: '🚀', cost: 700 },
+      { id: 'crown', name: 'Mahkota emas', nameEn: 'Gold crown', icon: '👑', cost: 1500 }
     ];
 
     let ownedHats = JSON.parse(localStorage.getItem('nh_owned_hats') || '["none"]');
@@ -4665,39 +4878,25 @@
         const isOwned = ownedHats.includes(hat.id) || isFreeForPrem;
         const isEquipped = equippedHat === hat.id;
 
+        const en = webLang === 'en';
         const card = document.createElement('div');
-        card.style.cssText = `
-          background: white;
-          border-radius: 18px;
-          padding: 12px;
-          border: 2px solid ${isEquipped ? 'var(--secondary-green)' : '#E0E0E0'};
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          box-shadow: 0 2px 6px rgba(0,0,0,0.04);
-        `;
+        card.className = 'wardrobe-item';
+        card.classList.toggle('equipped', isEquipped);
+        const status = isFreeForPrem ? 'Bao Bao Premium'
+          : isOwned ? (en ? 'Owned' : 'Dimiliki')
+          : hat.cost.toLocaleString(webLang) + (en ? ' bamboo' : ' bambu');
+        const action = isEquipped ? (en ? 'Wearing' : 'Dipakai')
+          : isOwned ? (en ? 'Wear' : 'Pakai')
+          : (en ? 'Buy' : 'Beli');
 
         card.innerHTML = `
-          <div style="font-size: 32px; width: 44px; text-align: center;">${hat.icon || '🐼'}</div>
-          <div style="flex: 1;">
-            <div style="font-size: 15px; font-weight: 700; color: var(--panda-black);">${hat.name}</div>
-            <div style="font-size: 11px; color: #78909C; margin-top: 2px;">${hat.desc}</div>
-            <div style="font-size: 12px; font-weight: 700; color: #2E7D32; margin-top: 3px;">
-              ${isFreeForPrem ? '👑 Gratis (Bao Bao Premium)' : isOwned ? 'Sudah Dimiliki' : '🎋 ' + hat.cost + ' Bambu'}
-            </div>
+          <span class="wardrobe-icon" aria-hidden="true">${hat.icon || '🐼'}</span>
+          <div>
+            <strong>${en ? hat.nameEn : hat.name}</strong>
+            <div class="node-meta">${status}</div>
           </div>
-          <button style="
-            background: ${isEquipped ? '#ECEFF1' : isOwned ? 'var(--sky-blue)' : 'var(--primary-yellow)'};
-            color: ${isEquipped ? '#78909C' : '#263238'};
-            border: none;
-            padding: 8px 14px;
-            border-radius: 14px;
-            font-size: 12px;
-            font-weight: 800;
-            cursor: pointer;
-          " onclick="buyOrEquipHat('${hat.id}')">
-            ${isEquipped ? 'Dipakai' : isOwned ? 'Pasang' : 'Beli 🎋'}
-          </button>
+          <button class="quiet-action" onclick="buyOrEquipHat('${hat.id}')"
+            ${isEquipped ? 'disabled' : ''}>${action}</button>
         `;
 
         container.appendChild(card);
@@ -4740,8 +4939,34 @@
        PARENTAL GATE CONTROLLER (COPPA & Play Families Policy)
        ============================================================ */
     let gateAnswer = 0;
+    let gateOpener;
+
+    for (const [id, close] of [
+      ['parental-gate-modal', closeParentalGate],
+      ['parent-store-modal', closeParentStore],
+    ]) {
+      document.getElementById(id).addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          close();
+        }
+        if (event.key !== 'Tab') return;
+        const controls = [...event.currentTarget.querySelectorAll('input, button')]
+          .filter(control => !control.disabled && !control.hidden);
+        const first = controls[0];
+        const last = controls.at(-1);
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      });
+    }
 
     function openParentalGate() {
+      gateOpener = document.activeElement;
       const num1 = 15 + Math.floor(Math.random() * 25);
       const num2 = 12 + Math.floor(Math.random() * 30);
       gateAnswer = num1 + num2;
@@ -4751,12 +4976,13 @@
       input.value = '';
       document.getElementById('gate-error-msg').textContent = '';
       document.getElementById('parental-gate-modal').style.display = 'flex';
-      setTimeout(() => input.focus(), 200);
+      input.focus();
       playPop();
     }
 
     function closeParentalGate() {
       document.getElementById('parental-gate-modal').style.display = 'none';
+      gateOpener?.focus();
       playPop();
     }
 
@@ -4768,9 +4994,11 @@
         playSuccessChime();
         openParentStore();
       } else {
-        document.getElementById('gate-error-msg').textContent = 'Jawaban salah. Akses pembelian dibatalkan.';
+        document.getElementById('gate-error-msg').textContent = webLang === 'en'
+          ? 'That answer is incorrect.' : 'Jawaban belum benar.';
         playTone(220, 0.3, 'sawtooth');
-        setTimeout(closeParentalGate, 1500);
+        input.value = '';
+        input.focus();
       }
     }
 
@@ -4778,27 +5006,43 @@
        PARENT STORE / GOOGLE PLAY IAP SIMULATOR
        ============================================================ */
     function openParentStore() {
-      const btnContainer = document.getElementById('premium-status-btn-container');
-      if (btnContainer) {
-        if (isPremium) {
-          btnContainer.innerHTML = `
-            <div style="background:#2E7D32; color:white; padding:10px; border-radius:12px; font-weight:800; font-size:13px; text-align:center;">
-              ✅ Paket Premium Telah Aktif Selamanya
-            </div>
-          `;
-        } else {
-          btnContainer.innerHTML = `
-            <button onclick="simulateBuyPremium()" style="width: 100%; padding: 10px; border: none; background: #D84315; border-radius: 12px; color: white; font-weight: 900; font-size: 13px; cursor: pointer; box-shadow: 0 3px 0 #BF360C;">
-              Beli Rp49.000 (Launch Special)
-            </button>
-          `;
-        }
-      }
+      const en = webLang === 'en';
+      document.getElementById('store-title').textContent = en ? 'For parents' : 'Pojok orang tua';
+      const availability = document.getElementById('store-availability');
+      availability.hidden = isPaymentReady;
+      availability.textContent = en ? 'Purchases are coming soon.' : 'Pembelian segera tersedia.';
+      document.getElementById('premium-benefits').innerHTML = (en
+        ? ['Ad-free learning', '100 bonus bamboo', 'Gold crown', '20% bonus learning XP and a gold badge']
+        : ['Belajar bebas iklan', 'Bonus 100 bambu', 'Mahkota emas', 'Bonus 20% XP belajar dan lencana emas']
+      ).map(benefit => `<li>${benefit}</li>`).join('');
+      document.getElementById('premium-status-btn-container').innerHTML = isPremium
+        ? (en ? 'Premium is active' : 'Premium aktif')
+        : isPaymentReady
+          ? '<button class="action-btn" onclick="simulateBuyPremium()">Rp49.000</button>'
+          : '<strong>Rp49.000</strong>';
+
+      document.getElementById('bamboo-packs-title').textContent = en ? 'Bamboo packs' : 'Paket bambu';
+      const packs = [[100, 'Rp10.000'], [250, 'Rp20.000'], [600, 'Rp45.000'], [1500, 'Rp99.000']];
+      document.getElementById('bamboo-packs').innerHTML = packs.map(([quantity, price]) => `
+        <div class="store-pack">
+          <span>${quantity.toLocaleString(webLang)} ${en ? 'bamboo' : 'bambu'}</span>
+          ${isPaymentReady
+            ? `<button class="action-btn" onclick="simulateBuyBamboo(${quantity}, '${price}')">${price}</button>`
+            : `<strong>${price}</strong>`}
+        </div>
+      `).join('');
+      const restore = document.getElementById('restore-purchases');
+      restore.textContent = en ? 'Restore purchases' : 'Pulihkan pembelian';
+      restore.hidden = !isPaymentReady;
+      const close = document.getElementById('store-close');
+      close.setAttribute('aria-label', en ? 'Close' : 'Tutup');
       document.getElementById('parent-store-modal').style.display = 'flex';
+      close.focus();
     }
 
     function closeParentStore() {
       document.getElementById('parent-store-modal').style.display = 'none';
+      gateOpener?.focus();
       playPop();
     }
 

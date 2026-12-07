@@ -5,8 +5,13 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+concurrency:
+  group: android-release-${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: write
+  pages: write
 
 jobs:
   build:
@@ -45,8 +50,8 @@ jobs:
       - name: Install Dependencies
         run: flutter pub get
 
-      - name: Test quiz progress and rewards
-        run: flutter test test/quiz_rewards_test.dart
+      - name: Run Flutter tests
+        run: flutter test
 
       - name: Build and verify signed APK and AAB
         env:
@@ -84,21 +89,20 @@ jobs:
           path: build/app/outputs/bundle/release/app-release.aab
           retention-days: 14
 
-      - name: Publish Direct Download to GitHub Releases
-        uses: softprops/action-gh-release@v2
+      - name: Publish the latest Android release
+        id: publish
         if: github.ref == 'refs/heads/main'
-        with:
-          tag_name: latest
-          name: "NiHao Kids Android APK (Latest)"
-          body: "Versi rilis terbaru NiHao Kids APK untuk dipasang langsung di HP Android."
-          draft: false
-          prerelease: false
-          files: |
-            build/app/outputs/flutter-apk/app-release.apk
-            build/app/outputs/bundle/release/app-release.aab
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          python3 tools/publish_android_release.py \
+            build/app/outputs/flutter-apk/app-release.apk build/app/outputs/bundle/release/app-release.aab
 
-      - name: Update version.json ONLY AFTER APK is successfully uploaded
-        if: github.ref == 'refs/heads/main'
-        run: python3 tools/publish_version_json.py
+      - name: Update the in-app version check and refresh GitHub Pages
+        if: steps.publish.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/publish_version_json.py
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

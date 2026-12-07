@@ -45,8 +45,8 @@ class _GradeSelectionScreenState extends State<GradeSelectionScreen> {
     AdMobService().showRewardedAd(
       onUserEarnedReward: () async {
         await RewardService().addRewardFromAd(bambooReward: 5, starReward: 3);
-        setState(() {}); // Refresh UI
         if (!mounted) return;
+        setState(() {});
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             backgroundColor: AppColors.secondaryGreen,
@@ -91,7 +91,7 @@ class _GradeSelectionScreenState extends State<GradeSelectionScreen> {
       context,
       MaterialPageRoute(builder: (context) => const PandaShopScreen()),
     );
-    setState(() {}); // Refresh saldo setelah berbelanja
+    if (mounted) setState(() {});
   }
 
   @override
@@ -101,303 +101,154 @@ class _GradeSelectionScreenState extends State<GradeSelectionScreen> {
     return ValueListenableBuilder<AppLanguage>(
       valueListenable: loc.languageNotifier,
       builder: (context, _, __) {
+        final english = loc.isEnglish;
         return Scaffold(
+          appBar: AppBar(
+            title: const Padding(
+              padding: EdgeInsetsDirectional.only(start: 16),
+              child: Text('NiHao Kids'),
+            ),
+            actions: const [
+              LanguageSwitchButton(compact: true),
+              SizedBox(width: 12),
+            ],
+          ),
           body: SafeArea(
-            child: Column(
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 20),
               children: [
-                // Top Bar: Bamboo, Watch Ad, Stars, Language Switcher
+                Wrap(
+                  spacing: 12,
+                  runSpacing: 4,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text('$_bambooCount ${english ? 'bamboo' : 'bambu'}'),
+                    Text('$_starsCount ${english ? 'stars' : 'bintang'}'),
+                  ],
+                ),
+                const SizedBox(height: 12),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFE4EEE5),
+                    borderRadius: BorderRadius.circular(16),
+                  ),
                   child: Row(
                     children: [
-                      // Bamboo Counter (Clickable to open shop)
-                      GestureDetector(
-                        onTap: _openPandaShop,
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(20),
-                            border: Border.all(color: AppColors.secondaryGreen, width: 2),
-                            boxShadow: [
-                              BoxShadow(color: Colors.black.withOpacity(0.04), blurRadius: 4, offset: const Offset(0, 2)),
-                            ],
-                          ),
-                          child: Row(
-                            children: [
-                              const Text('🎋', style: TextStyle(fontSize: 15)),
-                              const SizedBox(width: 4),
-                              Text(
-                                '$_bambooCount',
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 14,
-                                  color: AppColors.pandaBlack,
-                                ),
-                              ),
-                              const SizedBox(width: 3),
-                              const Icon(Icons.add_circle, color: AppColors.secondaryGreen, size: 15),
-                            ],
-                          ),
-                        ),
-                      ),
-                      const Spacer(),
-
-                      // Language Switcher 🇮🇩 ID | 🇬🇧 EN
-                      const LanguageSwitchButton(compact: true),
-                      const SizedBox(width: 8),
-
-                      // Rewarded Ad Button (COPPA Compliant)
-                      ElevatedButton.icon(
-                        onPressed: _watchAdForBamboo,
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.primaryYellow,
-                          foregroundColor: AppColors.pandaBlack,
-                          elevation: 2,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(18),
-                          ),
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                        ),
-                        icon: const Icon(Icons.play_circle_fill, color: Colors.deepOrange, size: 16),
-                        label: Text(
-                          loc.isEnglish ? 'Free 🎋' : 'Gratis 🎋',
-                          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 11),
-                        ),
-                      ),
-                      const SizedBox(width: 6),
-
-                      // Stars Counter
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(20),
-                          border: Border.all(color: Colors.amber, width: 2),
-                        ),
-                        child: Row(
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text('⭐', style: TextStyle(fontSize: 15)),
-                            const SizedBox(width: 4),
                             Text(
-                              '$_starsCount',
-                              style: const TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 14,
-                                color: AppColors.pandaBlack,
-                              ),
+                              '你好',
+                              locale: const Locale('zh', 'CN'),
+                              style: Theme.of(context).textTheme.headlineMedium,
+                            ),
+                            Text(english ? 'Meet Bao Bao' : 'Kenalan dengan Bao Bao'),
+                            const SizedBox(height: 8),
+                            FilledButton.icon(
+                              onPressed: _playPandaGreeting,
+                              icon: const Icon(Icons.volume_up_outlined, size: 20),
+                              label: Text(english ? 'Listen' : 'Dengarkan'),
                             ),
                           ],
                         ),
                       ),
+                      const SizedBox(width: 8),
+                      const ExcludeSemantics(child: PandaAvatar(size: 72)),
                     ],
                   ),
                 ),
-
-                // Header Mascot with clickable sound
-                GestureDetector(
-                  onTap: _playPandaGreeting,
-                  child: PandaAvatar(
-                    size: 85,
-                    speechText: loc.isEnglish
-                        ? 'Ni Hao! I am Bao Bao the Panda! 🐼\n(Tap me to hear my voice!)'
-                        : 'Ni Hao! Aku Bao Bao si Panda! 🐼\n(Sentuh aku untuk mendengar suara!)',
-                  ),
-                ),
-                const SizedBox(height: 6),
-
-                // Action Buttons Row: Sound & Panda Wardrobe
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: ElevatedButton.icon(
-                          onPressed: _playPandaGreeting,
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.primaryYellow,
-                            foregroundColor: AppColors.pandaBlack,
-                            elevation: 3,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(20),
-                              side: const BorderSide(color: Colors.amber, width: 2),
-                            ),
-                            padding: const EdgeInsets.symmetric(vertical: 10),
-                          ),
-                          icon: const Icon(Icons.volume_up_rounded, size: 20),
-                          label: Text(
-                            loc.isEnglish ? 'Voice "Ni Hao!" 🔊' : 'Suara "Ni Hao!" 🔊',
-                            style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: ElevatedButton.icon(
-                          onPressed: _openPandaShop,
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.skyBlue,
-                            foregroundColor: Colors.white,
-                            elevation: 3,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(20),
-                              side: const BorderSide(color: Color(0xFF0288D1), width: 2),
-                            ),
-                            padding: const EdgeInsets.symmetric(vertical: 10),
-                          ),
-                          icon: const Icon(Icons.checkroom_rounded, size: 20),
-                          label: Text(
-                            loc.t('panda_shop'),
-                            style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-
-                const SizedBox(height: 10),
-
-                // Title
-                const Text(
-                  'NiHao Kids',
-                  style: TextStyle(
-                    fontSize: 26,
-                    fontWeight: FontWeight.w900,
-                    color: AppColors.pandaBlack,
-                    letterSpacing: 0.5,
-                  ),
-                ),
+                const SizedBox(height: 20),
                 Text(
                   loc.t('select_grade'),
-                  style: const TextStyle(
-                    fontSize: 13,
-                    color: Colors.black54,
-                    fontWeight: FontWeight.w500,
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
-                const SizedBox(height: 10),
-
-            // Grade Level Cards
-            Expanded(
-              child: ListView.builder(
-                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
-                itemCount: CurriculumData.gradeLevels.length,
-                itemBuilder: (context, index) {
-                  final grade = CurriculumData.gradeLevels[index];
-                  return _buildGradeCard(grade);
-                },
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  },
-);
-  }
-
-  Widget _buildGradeCard(GradeLevel grade) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: grade.primaryColor.withOpacity(0.4), width: 2),
-        boxShadow: [
-          BoxShadow(
-            color: grade.primaryColor.withOpacity(0.12),
-            blurRadius: 8,
-            offset: const Offset(0, 3),
-          ),
-        ],
-      ),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(20),
-          onTap: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => LessonMapScreen(gradeLevel: grade),
-              ),
-            ).then((_) {
-              setState(() {});
-            });
-          },
-          child: Padding(
-            padding: const EdgeInsets.all(14),
-            child: Row(
-              children: [
-                Container(
-                  width: 52,
-                  height: 52,
-                  decoration: BoxDecoration(
-                    color: grade.secondaryColor,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Center(
-                    child: Text(
-                      grade.icon,
-                      style: const TextStyle(fontSize: 26),
-                    ),
+                const SizedBox(height: 12),
+                for (final grade in CurriculumData.gradeLevels)
+                  _buildGradeCard(grade),
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: TextButton.icon(
+                      onPressed: _watchAdForBamboo,
+                      icon: const Icon(Icons.ondemand_video_outlined, size: 18),
+                      label: Text(english ? 'Watch for bamboo' : 'Tonton untuk bambu'),
                   ),
                 ),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          Expanded(
-                            child: Text(
-                              grade.localizedTitle,
-                              style: const TextStyle(
-                                fontSize: 15,
-                                fontWeight: FontWeight.bold,
-                                color: AppColors.pandaBlack,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
-                            decoration: BoxDecoration(
-                              color: grade.primaryColor.withOpacity(0.15),
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: Text(
-                              grade.localizedAgeRange,
-                              style: TextStyle(
-                                fontSize: 10,
-                                fontWeight: FontWeight.bold,
-                                color: grade.primaryColor,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        grade.localizedSubtitle,
-                        style: const TextStyle(
-                          fontSize: 12,
-                          color: Colors.black54,
-                        ),
-                      ),
-                    ],
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: TextButton.icon(
+                    onPressed: _openPandaShop,
+                    icon: const Icon(Icons.checkroom_outlined, size: 20),
+                    label: Text(loc.t('panda_shop')),
                   ),
-                ),
-                const Icon(
-                  Icons.arrow_forward_ios_rounded,
-                  color: Colors.black26,
-                  size: 18,
                 ),
               ],
             ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildGradeCard(GradeLevel grade) {
+    return Card(
+      margin: const EdgeInsets.only(bottom: 8),
+      color: AppColors.cardSurface,
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: const BorderSide(color: AppColors.paperLine),
+      ),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: () async {
+          await Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => LessonMapScreen(gradeLevel: grade),
+            ),
+          );
+          if (mounted) setState(() {});
+        },
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Row(
+            children: [
+              Container(
+                width: 44,
+                height: 44,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: grade.secondaryColor,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: ExcludeSemantics(child: Text(grade.icon,
+                    style: const TextStyle(fontSize: 22))),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(grade.localizedTitle, style: const TextStyle(
+                      fontSize: 16, fontWeight: FontWeight.w600,
+                    )),
+                    const SizedBox(height: 4),
+                    Text(grade.localizedAgeRange, style: const TextStyle(
+                      fontSize: 13, color: AppColors.mutedInk,
+                    )),
+                    Text(grade.localizedSubtitle, style: const TextStyle(
+                      fontSize: 13, color: AppColors.mutedInk,
+                    )),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              const Icon(Icons.chevron_right, color: AppColors.mutedInk),
+            ],
           ),
         ),
       ),

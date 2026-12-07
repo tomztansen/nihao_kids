@@ -1,0 +1,55 @@
+:root {
+  color-scheme: light;
+  color: #252c27;
+  background: #f7f4ee;
+  font: 100%/1.55 system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; padding: clamp(16px, 5vw, 48px); }
+main { max-width: 42rem; margin-inline: auto; overflow-wrap: anywhere; }
+h1, h2 { color: #285743; line-height: 1.2; }
+h1 { font-size: clamp(1.65rem, 5vw, 2.15rem); margin: 0 0 6px; }
+h2 { font-size: 1.2rem; margin: 24px 0 12px; }
+p { margin: 0 0 12px; }
+a { color: #285743; text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid #306e58; outline-offset: 3px; }
+ol, ul { padding-inline-start: 1.5rem; }
+li + li { margin-block-start: 8px; }
+
+.app-name { display: flex; align-items: center; gap: 14px; }
+.app-name img { border-radius: 12px; }
+.app-name p { margin: 0; color: #4f5b52; }
+.download-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-block: 20px;
+  padding: 16px;
+  background: #fffcf6;
+  border: 1px solid #d9d3c6;
+  border-radius: 16px;
+}
+.primary-link, .secondary-link, footer a {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 44px;
+  font-weight: 600;
+}
+.primary-link {
+  padding: 8px 16px;
+  border-radius: 10px;
+  color: white;
+  background: #285743;
+  text-decoration: none;
+}
+.primary-link:hover { background: #1d4634; }
+figure { margin: 0; text-align: center; }
+figure img { display: block; max-width: 100%; height: auto; margin-inline: auto; }
+figcaption { font-size: .875rem; color: #4f5b52; }
+footer { margin-block-start: 24px; border-top: 1px solid #d9d3c6; }
+.privacy-page main { max-width: 48rem; }
+.privacy-page h2 { border-bottom: 1px solid #d9d3c6; padding-bottom: 8px; }
