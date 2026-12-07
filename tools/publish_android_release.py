@@ -9,8 +9,9 @@ import subprocess
 import sys
 
 
-def read_app_version():
-    pubspec = Path('pubspec.yaml').read_text(encoding='utf-8')
+def read_app_version(pubspec=None):
+    if pubspec is None:
+        pubspec = Path('pubspec.yaml').read_text(encoding='utf-8')
     match = re.search(r'^version:[ \t]*(\d+\.\d+\.\d+)\+(\d+)[ \t]*$', pubspec, re.MULTILINE)
     if not match:
         raise SystemExit('Expected version: MAJOR.MINOR.PATCH+BUILD in pubspec.yaml')
@@ -70,6 +71,10 @@ def publish(apk, aab):
 
     existing = release(tag)
     if existing and not existing['isDraft']:
+        tagged_pubspec = gh('api', '-H', 'Accept: application/vnd.github.raw+json',
+                            f'repos/{{owner}}/{{repo}}/contents/pubspec.yaml?ref={tag}')
+        if read_app_version(tagged_pubspec) != (version, build):
+            raise SystemExit(f'{tag} already has a different Android build. Increase the app version in pubspec.yaml.')
         check_assets(existing, files)
         if not latest or latest['tagName'] != tag:
             gh('release', 'edit', tag, '--latest')
