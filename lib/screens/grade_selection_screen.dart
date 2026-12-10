@@ -10,6 +10,7 @@ import '../theme/app_theme.dart';
 import '../widgets/force_update_dialog.dart';
 import '../widgets/language_switch_button.dart';
 import '../widgets/panda_avatar.dart';
+import 'dialogue_track_screen.dart';
 import 'lesson_map_screen.dart';
 import 'panda_shop_screen.dart';
 
@@ -169,6 +170,24 @@ class _GradeSelectionScreenState extends State<GradeSelectionScreen> {
                 const SizedBox(height: 12),
                 for (final grade in CurriculumData.gradeLevels)
                   _buildGradeCard(grade),
+                Card(
+                  margin: const EdgeInsets.only(bottom: 8),
+                  color: AppColors.cardSurface,
+                  elevation: 0,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    side: const BorderSide(color: AppColors.paperLine),
+                  ),
+                  child: ListTile(
+                    leading: const Icon(Icons.forum_outlined, color: AppColors.secondaryGreen),
+                    title: Text(english ? 'Grade 7' : 'SMP kelas 7'),
+                    subtitle: Text(english ? 'Everyday Mandarin · 6 units' : 'Percakapan Mandarin · 6 unit'),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                      builder: (_) => const DialogueTrackScreen(trackId: 'smp7'),
+                    )),
+                  ),
+                ),
                 Align(
                   alignment: AlignmentDirectional.centerStart,
                   child: TextButton.icon(

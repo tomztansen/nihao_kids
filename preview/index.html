@@ -6,7 +6,7 @@
   <title>NiHao Kids - Belajar Mandarin Seru untuk Anak</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Noto+Sans+SC:wght@700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
   <style>
     :root {
@@ -726,6 +726,8 @@
     }
   </style>
   <link rel="stylesheet" href="paper.css">
+  <link rel="stylesheet" href="dialogue.css">
+  <script defer src="dialogue.js"></script>
 </head>
 <body>
 
@@ -820,10 +822,19 @@
         </span>
         <span class="grade-arrow" aria-hidden="true">›</span>
       </button>
+      <button class="grade-card" id="open-smp7" type="button">
+        <span class="grade-info">
+          <span class="grade-title" id="smp7-label">SMP kelas 7</span>
+          <span class="grade-desc" id="smp7-subtitle">Percakapan Mandarin · 6 unit</span>
+        </span>
+        <span class="grade-arrow" aria-hidden="true">›</span>
+      </button>
       <button class="quiet-action" type="button" onclick="openPandaWardrobe()">
         <span id="btn-wardrobe-label">Kostum Panda</span>
       </button>
     </div>
+
+    <section class="screen dialogue-screen" id="screen-smp7" aria-label="SMP kelas 7"></section>
 
     <!-- SCREEN 2: ADVENTURE MAP -->
     <div id="screen-map" class="screen">
@@ -1407,7 +1418,7 @@
       if (document.getElementById('screen-wardrobe').classList.contains('active')) {
         renderWardrobe();
       }
-
+      document.dispatchEvent(new Event('nihao:language'));
     }
 
     function toggleWebLanguage() {

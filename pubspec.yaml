@@ -1,7 +1,7 @@
 name: nihao_kids
-description: Aplikasi Belajar Bahasa Mandarin Interaktif untuk Anak TK dan SD
+description: Aplikasi belajar Mandarin untuk PAUD hingga SMP kelas 7
 publish_to: 'none'
-version: 1.0.11+12
+version: 1.0.12+13
 
 environment:
   sdk: '>=3.0.0 <4.0.0'
@@ -33,5 +33,6 @@ flutter:
     - assets/audio/words/
     - assets/audio/sfx/
     - assets/images/
+    - assets/lessons/
     - assets/hanzi_data.json
     - assets/hanzi_writer.min.js

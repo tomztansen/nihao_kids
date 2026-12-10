@@ -1,0 +1,638 @@
+{
+  "title": [
+    "Mandarin SMP kelas 7",
+    "Mandarin for Grade 7"
+  ],
+  "units": [
+    {
+      "id": "janji",
+      "title": [
+        "Janji sepulang sekolah",
+        "Plans after school"
+      ],
+      "goal": [
+        "Menentukan waktu dan tempat bertemu",
+        "Agree on a meeting time and place"
+      ],
+      "drills": [
+        {
+          "scene": [
+            "Temanmu mengajak bertemu sepulang sekolah. Kamu bisa pukul empat.",
+            "A friend wants to meet after school. You are free at four."
+          ],
+          "hanzi": "我们几点见面？",
+          "pinyin": "Wǒmen jǐ diǎn jiànmiàn?",
+          "meanings": [
+            [
+              "Di mana kita bertemu?",
+              "Where shall we meet?"
+            ],
+            [
+              "Kita bertemu jam berapa?",
+              "What time shall we meet?"
+            ],
+            [
+              "Siapa yang akan datang?",
+              "Who is coming?"
+            ]
+          ],
+          "meaningIndex": 1,
+          "replies": [
+            [
+              "我坐公交车。",
+              "Wǒ zuò gōngjiāochē."
+            ],
+            [
+              "我在图书馆。",
+              "Wǒ zài túshūguǎn."
+            ],
+            [
+              "我们四点见吧。",
+              "Wǒmen sì diǎn jiàn ba."
+            ]
+          ],
+          "replyIndex": 2,
+          "replyMeaning": [
+            "Kita bertemu pukul empat, ya.",
+            "Let’s meet at four."
+          ],
+          "why": [
+            "几点 menanyakan jam. 四点 berarti pukul empat.",
+            "几点 asks what time. 四点 means four o’clock."
+          ]
+        },
+        {
+          "scene": [
+            "Waktunya sudah disepakati. Kamu mengusulkan gerbang sekolah.",
+            "The time is set. You suggest the school gate."
+          ],
+          "hanzi": "我们在哪儿见面？",
+          "pinyin": "Wǒmen zài nǎr jiànmiàn?",
+          "meanings": [
+            [
+              "Kita bertemu di mana?",
+              "Where shall we meet?"
+            ],
+            [
+              "Kita berangkat naik apa?",
+              "How shall we get there?"
+            ],
+            [
+              "Kita bertemu hari apa?",
+              "What day shall we meet?"
+            ]
+          ],
+          "meaningIndex": 0,
+          "replies": [
+            [
+              "在校门口见吧。",
+              "Zài xiàoménkǒu jiàn ba."
+            ],
+            [
+              "下午四点见吧。",
+              "Xiàwǔ sì diǎn jiàn ba."
+            ],
+            [
+              "我今天没空。",
+              "Wǒ jīntiān méi kòng."
+            ]
+          ],
+          "replyIndex": 0,
+          "replyMeaning": [
+            "Kita bertemu di gerbang sekolah, ya.",
+            "Let’s meet at the school gate."
+          ],
+          "why": [
+            "在哪儿 menanyakan tempat. 在校门口 berarti di gerbang sekolah.",
+            "在哪儿 asks where. 在校门口 means at the school gate."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jadwal",
+      "title": [
+        "Jadwal pelajaran",
+        "Class timetable"
+      ],
+      "goal": [
+        "Menjawab pertanyaan tentang pelajaran dan hari",
+        "Answer questions about classes and days"
+      ],
+      "drills": [
+        {
+          "scene": [
+            "Menurut jadwalmu, pelajaran pertama besok adalah matematika.",
+            "Math is your first class tomorrow."
+          ],
+          "hanzi": "明天第一节是什么课？",
+          "pinyin": "Míngtiān dì yī jié shì shénme kè?",
+          "meanings": [
+            [
+              "Besok mulai sekolah jam berapa?",
+              "What time does school start tomorrow?"
+            ],
+            [
+              "Besok ada berapa pelajaran?",
+              "How many classes are there tomorrow?"
+            ],
+            [
+              "Apa pelajaran pertama besok?",
+              "What is the first class tomorrow?"
+            ]
+          ],
+          "meaningIndex": 2,
+          "replies": [
+            [
+              "明天是星期一。",
+              "Míngtiān shì xīngqīyī."
+            ],
+            [
+              "第一节是数学课。",
+              "Dì yī jié shì shùxué kè."
+            ],
+            [
+              "我有三节课。",
+              "Wǒ yǒu sān jié kè."
+            ]
+          ],
+          "replyIndex": 1,
+          "replyMeaning": [
+            "Pelajaran pertama adalah matematika.",
+            "The first class is math."
+          ],
+          "why": [
+            "第一节 berarti jam pelajaran pertama. 什么课 menanyakan mata pelajarannya.",
+            "第一节 means the first class period. 什么课 asks which subject it is."
+          ]
+        },
+        {
+          "scene": [
+            "Kelas Mandarin di jadwalmu jatuh pada hari Kamis.",
+            "Your Mandarin class is on Thursday."
+          ],
+          "hanzi": "我们星期几上中文课？",
+          "pinyin": "Wǒmen xīngqījǐ shàng Zhōngwén kè?",
+          "meanings": [
+            [
+              "Di mana kelas Mandarin kita?",
+              "Where is our Mandarin class?"
+            ],
+            [
+              "Hari apa kita belajar Mandarin?",
+              "What day do we have Mandarin class?"
+            ],
+            [
+              "Siapa guru Mandarin kita?",
+              "Who is our Mandarin teacher?"
+            ]
+          ],
+          "meaningIndex": 1,
+          "replies": [
+            [
+              "星期四上中文课。",
+              "Xīngqīsì shàng Zhōngwén kè."
+            ],
+            [
+              "中文课在二楼。",
+              "Zhōngwén kè zài èr lóu."
+            ],
+            [
+              "我喜欢中文课。",
+              "Wǒ xǐhuan Zhōngwén kè."
+            ]
+          ],
+          "replyIndex": 0,
+          "replyMeaning": [
+            "Hari Kamis kita belajar Mandarin.",
+            "We have Mandarin class on Thursday."
+          ],
+          "why": [
+            "星期几 menanyakan hari. 星期四 berarti Kamis.",
+            "星期几 asks which day of the week. 星期四 means Thursday."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "klub",
+      "title": [
+        "Klub dan hobi",
+        "Clubs and hobbies"
+      ],
+      "goal": [
+        "Mengajak teman dan menjawab sesuai keadaan",
+        "Invite a friend and respond in context"
+      ],
+      "drills": [
+        {
+          "scene": [
+            "Temanmu mengajak bermain basket. Hari ini kamu punya waktu.",
+            "A friend asks you to play basketball. You are free today."
+          ],
+          "hanzi": "放学后一起打篮球，好吗？",
+          "pinyin": "Fàngxué hòu yìqǐ dǎ lánqiú, hǎo ma?",
+          "meanings": [
+            [
+              "Mau bermain basket bersama sepulang sekolah?",
+              "Want to play basketball together after school?"
+            ],
+            [
+              "Mau menonton basket besok?",
+              "Want to watch basketball tomorrow?"
+            ],
+            [
+              "Kamu biasanya bermain basket di mana?",
+              "Where do you usually play basketball?"
+            ]
+          ],
+          "meaningIndex": 0,
+          "replies": [
+            [
+              "我喜欢看书。",
+              "Wǒ xǐhuan kàn shū."
+            ],
+            [
+              "好啊，我今天有空。",
+              "Hǎo a, wǒ jīntiān yǒu kòng."
+            ],
+            [
+              "今天我没空。",
+              "Jīntiān wǒ méi kòng."
+            ]
+          ],
+          "replyIndex": 1,
+          "replyMeaning": [
+            "Boleh, hari ini aku ada waktu.",
+            "Sure, I’m free today."
+          ],
+          "why": [
+            "一起 berarti bersama. 有空 berarti punya waktu luang.",
+            "一起 means together. 有空 means to have free time."
+          ]
+        },
+        {
+          "scene": [
+            "Kalian memilih klub. Kamu ingin ikut klub musik karena suka menyanyi.",
+            "You’re choosing clubs. You want music because you like singing."
+          ],
+          "hanzi": "你为什么想参加音乐社？",
+          "pinyin": "Nǐ wèishénme xiǎng cānjiā yīnyuèshè?",
+          "meanings": [
+            [
+              "Kapan klub musik bertemu?",
+              "When does the music club meet?"
+            ],
+            [
+              "Kamu mau ikut klub apa?",
+              "Which club do you want to join?"
+            ],
+            [
+              "Kenapa kamu mau ikut klub musik?",
+              "Why do you want to join the music club?"
+            ]
+          ],
+          "meaningIndex": 2,
+          "replies": [
+            [
+              "因为我喜欢跑步。",
+              "Yīnwèi wǒ xǐhuan pǎobù."
+            ],
+            [
+              "音乐社在二楼。",
+              "Yīnyuèshè zài èr lóu."
+            ],
+            [
+              "因为我喜欢唱歌。",
+              "Yīnwèi wǒ xǐhuan chànggē."
+            ]
+          ],
+          "replyIndex": 2,
+          "replyMeaning": [
+            "Karena aku suka menyanyi.",
+            "Because I like singing."
+          ],
+          "why": [
+            "为什么 menanyakan alasan. Mulai jawabannya dengan 因为, yang berarti karena.",
+            "为什么 asks why. 因为 means because and introduces your reason."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arah",
+      "title": [
+        "Tanya arah di sekolah",
+        "Directions at school"
+      ],
+      "goal": [
+        "Menjelaskan letak ruangan dan arah berjalan",
+        "Describe where a room is and how to get there"
+      ],
+      "drills": [
+        {
+          "scene": [
+            "Seorang siswa baru bertanya. Perpustakaan ada di lantai dua.",
+            "A new student asks for help. The library is on the second floor."
+          ],
+          "hanzi": "请问，图书馆在哪儿？",
+          "pinyin": "Qǐngwèn, túshūguǎn zài nǎr?",
+          "meanings": [
+            [
+              "Perpustakaan buka jam berapa?",
+              "What time does the library open?"
+            ],
+            [
+              "Permisi, perpustakaan ada di mana?",
+              "Excuse me, where is the library?"
+            ],
+            [
+              "Bolehkah aku meminjam buku?",
+              "May I borrow a book?"
+            ]
+          ],
+          "meaningIndex": 1,
+          "replies": [
+            [
+              "在二楼。",
+              "Zài èr lóu."
+            ],
+            [
+              "八点开门。",
+              "Bā diǎn kāimén."
+            ],
+            [
+              "我有一本书。",
+              "Wǒ yǒu yì běn shū."
+            ]
+          ],
+          "replyIndex": 0,
+          "replyMeaning": [
+            "Di lantai dua.",
+            "On the second floor."
+          ],
+          "why": [
+            "请问 membuka pertanyaan dengan sopan. 二楼 berarti lantai dua.",
+            "请问 is a polite way to start a question. 二楼 means the second floor."
+          ]
+        },
+        {
+          "scene": [
+            "Dari sini, kantin bisa dicapai dengan berjalan lurus lalu belok kiri.",
+            "From here, go straight and turn left to reach the cafeteria."
+          ],
+          "hanzi": "请问，怎么去食堂？",
+          "pinyin": "Qǐngwèn, zěnme qù shítáng?",
+          "meanings": [
+            [
+              "Permisi, bagaimana cara ke kantin?",
+              "Excuse me, how do I get to the cafeteria?"
+            ],
+            [
+              "Permisi, kantin menjual apa?",
+              "Excuse me, what does the cafeteria sell?"
+            ],
+            [
+              "Permisi, mau makan di kantin?",
+              "Excuse me, do you want to eat at the cafeteria?"
+            ]
+          ],
+          "meaningIndex": 0,
+          "replies": [
+            [
+              "往右走，再上楼。",
+              "Wǎng yòu zǒu, zài shàng lóu."
+            ],
+            [
+              "一直走，然后左转。",
+              "Yìzhí zǒu, ránhòu zuǒ zhuǎn."
+            ],
+            [
+              "食堂今天不开门。",
+              "Shítáng jīntiān bù kāimén."
+            ]
+          ],
+          "replyIndex": 1,
+          "replyMeaning": [
+            "Jalan lurus, lalu belok kiri.",
+            "Go straight, then turn left."
+          ],
+          "why": [
+            "怎么去 menanyakan rute. 然后 menyambung langkah pertama dengan langkah berikutnya.",
+            "怎么去 asks how to get somewhere. 然后 connects the first step to the next."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "makanan",
+      "title": [
+        "Memesan makanan",
+        "Ordering food"
+      ],
+      "goal": [
+        "Memesan satu porsi dan menyesuaikan pesanan",
+        "Order a portion and customize it"
+      ],
+      "drills": [
+        {
+          "scene": [
+            "Di kantin, kamu ingin memesan semangkuk mi.",
+            "At the cafeteria, you want a bowl of noodles."
+          ],
+          "hanzi": "你好，你想吃什么？",
+          "pinyin": "Nǐ hǎo, nǐ xiǎng chī shénme?",
+          "meanings": [
+            [
+              "Halo, kamu mau minum apa?",
+              "Hello, what would you like to drink?"
+            ],
+            [
+              "Halo, kamu mau duduk di mana?",
+              "Hello, where would you like to sit?"
+            ],
+            [
+              "Halo, kamu mau makan apa?",
+              "Hello, what would you like to eat?"
+            ]
+          ],
+          "meaningIndex": 2,
+          "replies": [
+            [
+              "我要一碗面。",
+              "Wǒ yào yì wǎn miàn."
+            ],
+            [
+              "我要一杯水。",
+              "Wǒ yào yì bēi shuǐ."
+            ],
+            [
+              "我坐这儿。",
+              "Wǒ zuò zhèr."
+            ]
+          ],
+          "replyIndex": 0,
+          "replyMeaning": [
+            "Saya mau semangkuk mi.",
+            "I’d like a bowl of noodles."
+          ],
+          "why": [
+            "我要 memperkenalkan pesanan. 一碗 berarti satu mangkuk.",
+            "我要 introduces your order. 一碗 means one bowl."
+          ]
+        },
+        {
+          "scene": [
+            "Penjual bertanya soal cabai. Kamu ingin mi tanpa cabai.",
+            "The vendor asks about chili. You want noodles without it."
+          ],
+          "hanzi": "你要加辣椒吗？",
+          "pinyin": "Nǐ yào jiā làjiāo ma?",
+          "meanings": [
+            [
+              "Kamu mau tambah mi?",
+              "Would you like more noodles?"
+            ],
+            [
+              "Kamu mau ditambah cabai?",
+              "Would you like chili added?"
+            ],
+            [
+              "Kamu mau bayar sekarang?",
+              "Would you like to pay now?"
+            ]
+          ],
+          "meaningIndex": 1,
+          "replies": [
+            [
+              "好，再加一点。",
+              "Hǎo, zài jiā yìdiǎn."
+            ],
+            [
+              "我想喝茶。",
+              "Wǒ xiǎng hē chá."
+            ],
+            [
+              "请不要加辣椒。",
+              "Qǐng bú yào jiā làjiāo."
+            ]
+          ],
+          "replyIndex": 2,
+          "replyMeaning": [
+            "Tolong jangan tambah cabai.",
+            "Please don’t add chili."
+          ],
+          "why": [
+            "加 berarti menambahkan. 请不要 adalah cara sopan meminta sesuatu tidak ditambahkan.",
+            "加 means to add. 请不要 is a polite way to ask someone not to do something."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "belanja",
+      "title": [
+        "Belanja dan harga",
+        "Shopping and prices"
+      ],
+      "goal": [
+        "Menanyakan harga dan memilih yang lebih murah",
+        "Ask about price and choose the cheaper item"
+      ],
+      "drills": [
+        {
+          "scene": [
+            "Di toko alat tulis, kamu ingin tahu harga buku catatan.",
+            "At the stationery shop, you want to know the price of a notebook."
+          ],
+          "hanzi": "你好，你想买什么？",
+          "pinyin": "Nǐ hǎo, nǐ xiǎng mǎi shénme?",
+          "meanings": [
+            [
+              "Halo, kamu mau membeli apa?",
+              "Hello, what would you like to buy?"
+            ],
+            [
+              "Halo, kamu mau pergi ke mana?",
+              "Hello, where would you like to go?"
+            ],
+            [
+              "Halo, kamu bawa berapa buku?",
+              "Hello, how many books did you bring?"
+            ]
+          ],
+          "meaningIndex": 0,
+          "replies": [
+            [
+              "我想喝一杯水。",
+              "Wǒ xiǎng hē yì bēi shuǐ."
+            ],
+            [
+              "这本笔记本多少钱？",
+              "Zhè běn bǐjìběn duōshao qián?"
+            ],
+            [
+              "我有两本书。",
+              "Wǒ yǒu liǎng běn shū."
+            ]
+          ],
+          "replyIndex": 1,
+          "replyMeaning": [
+            "Berapa harga buku catatan ini?",
+            "How much is this notebook?"
+          ],
+          "why": [
+            "多少钱 menanyakan harga. 本 adalah kata penggolong untuk buku.",
+            "多少钱 asks how much something costs. 本 is the measure word for books."
+          ]
+        },
+        {
+          "scene": [
+            "Buku yang ini seharga dua belas yuan. Buku yang itu seharga delapan yuan.",
+            "This notebook costs twelve yuan. That one costs eight."
+          ],
+          "hanzi": "你要这本还是那本？",
+          "pinyin": "Nǐ yào zhè běn háishi nà běn?",
+          "meanings": [
+            [
+              "Kamu mau membayar dengan apa?",
+              "How would you like to pay?"
+            ],
+            [
+              "Kamu mau membeli berapa buku?",
+              "How many notebooks would you like?"
+            ],
+            [
+              "Kamu mau yang ini atau yang itu?",
+              "Would you like this one or that one?"
+            ]
+          ],
+          "meaningIndex": 2,
+          "replies": [
+            [
+              "我要那本，比较便宜。",
+              "Wǒ yào nà běn, bǐjiào piányi."
+            ],
+            [
+              "我要这本，比较便宜。",
+              "Wǒ yào zhè běn, bǐjiào piányi."
+            ],
+            [
+              "我要三杯水。",
+              "Wǒ yào sān bēi shuǐ."
+            ]
+          ],
+          "replyIndex": 0,
+          "replyMeaning": [
+            "Aku mau yang itu, lebih murah.",
+            "I’d like that one. It’s cheaper."
+          ],
+          "why": [
+            "还是 menawarkan dua pilihan dalam pertanyaan. 那本 menunjuk buku yang itu.",
+            "还是 presents alternatives in a question. 那本 refers to that book."
+          ]
+        }
+      ]
+    }
+  ]
+}

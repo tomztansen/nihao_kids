@@ -1,0 +1,67 @@
+.dialogue-screen {
+  gap: 16px;
+  color: var(--ink);
+}
+
+.dialogue-screen h2 { margin: 0; font-size: 1.5rem; font-weight: 600; }
+.dialogue-screen h3 { margin: 0; font-size: 1.125rem; font-weight: 600; }
+.dialogue-screen p { margin: 0; }
+.dialogue-screen:focus { outline: none; }
+.dialogue-header { display: flex; align-items: center; gap: 12px; }
+.dialogue-header h2 { overflow-wrap: anywhere; }
+.dialogue-meta { color: var(--muted-ink); font-size: .875rem; }
+
+.dialogue-paper {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+
+.dialogue-hanzi {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  font-weight: 500;
+  line-break: strict;
+  overflow-wrap: anywhere;
+}
+.dialogue-hanzi.display { color: var(--green); font-size: 1.75rem; }
+.dialogue-steps { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
+.dialogue-steps li { color: var(--muted-ink); border: 1px solid var(--line); padding: 8px 12px; border-radius: 8px; }
+.dialogue-steps [aria-current='step'] { background: var(--light-green); color: var(--green); border-color: var(--green); }
+
+.dialogue-rows { display: grid; gap: 8px; }
+.dialogue-row, .dialogue-control {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+  text-align: start;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.dialogue-row { display: grid; gap: 8px; overflow-wrap: anywhere; }
+.dialogue-unit { grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; }
+.dialogue-unit small { display: block; }
+.dialogue-row:enabled:hover, .dialogue-control:enabled:hover { border-color: var(--green); }
+.dialogue-row:disabled { cursor: default; color: var(--ink); }
+.dialogue-row.correct { background: var(--light-green); border-color: var(--green); }
+.dialogue-row.incorrect { border-color: #9a3c45; }
+.dialogue-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.dialogue-audio-status:empty { position: absolute; }
+.dialogue-control.primary { background: var(--green); border-color: var(--green); color: #fff; }
+.dialogue-control.primary:disabled { background: var(--surface); border-color: var(--line); color: var(--muted-ink); cursor: default; }
+
+@media (max-width: 420px) {
+  .dialogue-practice { gap: 12px; }
+  .dialogue-practice .dialogue-prompt { padding: 12px; gap: 8px; }
+  .dialogue-practice .dialogue-hanzi.display { font-size: 1.5rem; }
+  .dialogue-practice .dialogue-steps { margin-block: 0; }
+}
