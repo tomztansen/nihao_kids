@@ -170,24 +170,39 @@ class _GradeSelectionScreenState extends State<GradeSelectionScreen> {
                 const SizedBox(height: 12),
                 for (final grade in CurriculumData.gradeLevels)
                   _buildGradeCard(grade),
-                Card(
-                  margin: const EdgeInsets.only(bottom: 8),
-                  color: AppColors.cardSurface,
-                  elevation: 0,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    side: const BorderSide(color: AppColors.paperLine),
+                for (final grade in [7, 8, 9])
+                  Card(
+                    margin: const EdgeInsets.only(bottom: 8),
+                    color: AppColors.cardSurface,
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      side: const BorderSide(color: AppColors.paperLine),
+                    ),
+                    child: ListTile(
+                      leading: const Icon(Icons.forum_outlined,
+                          color: AppColors.secondaryGreen),
+                      title:
+                          Text(english ? 'Grade $grade' : 'SMP kelas $grade'),
+                      subtitle: Text(switch (grade) {
+                        8 => english
+                            ? 'Reasons and comparisons · 6 units'
+                            : 'Alasan dan perbandingan · 6 unit',
+                        9 => english
+                            ? 'Reading and short replies · 6 units'
+                            : 'Bacaan dan balasan singkat · 6 unit',
+                        _ => english
+                            ? 'Everyday Mandarin · 6 units'
+                            : 'Percakapan Mandarin · 6 unit',
+                      }),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () =>
+                          Navigator.of(context).push(MaterialPageRoute<void>(
+                        builder: (_) =>
+                            DialogueTrackScreen(trackId: 'smp$grade'),
+                      )),
+                    ),
                   ),
-                  child: ListTile(
-                    leading: const Icon(Icons.forum_outlined, color: AppColors.secondaryGreen),
-                    title: Text(english ? 'Grade 7' : 'SMP kelas 7'),
-                    subtitle: Text(english ? 'Everyday Mandarin · 6 units' : 'Percakapan Mandarin · 6 unit'),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
-                      builder: (_) => const DialogueTrackScreen(trackId: 'smp7'),
-                    )),
-                  ),
-                ),
                 Align(
                   alignment: AlignmentDirectional.centerStart,
                   child: TextButton.icon(

@@ -1,0 +1,723 @@
+{
+  "pinyinOnDemand": true,
+  "title": [
+    "Mandarin SMP kelas 9",
+    "Mandarin for Grade 9"
+  ],
+  "units": [
+    {
+      "id": "pengumuman",
+      "title": [
+        "Pengumuman sekolah",
+        "School announcements"
+      ],
+      "goal": [
+        "Menemukan perubahan jadwal dan merangkumnya",
+        "Find and summarize a schedule change"
+      ],
+      "drills": [
+        {
+          "scene": [
+            "Baca pengumuman klub dan sampaikan perubahannya kepada teman.",
+            "Read the club notice and tell a friend what changed."
+          ],
+          "hanzi": "原定周三下午的读书会改到周四。地点还是学校图书馆。参加的同学请带一本想介绍的书。",
+          "pinyin": "Yuándìng zhōusān xiàwǔ de dúshūhuì gǎi dào zhōusì. Dìdiǎn háishi xuéxiào túshūguǎn. Cānjiā de tóngxué qǐng dài yì běn xiǎng jièshào de shū.",
+          "question": [
+            "Hal apa yang berubah?",
+            "What changed?"
+          ],
+          "meanings": [
+            [
+              "Tempat dan barang yang dibawa",
+              "The place and what to bring"
+            ],
+            [
+              "Hari pertemuan",
+              "The day of the meeting"
+            ],
+            [
+              "Jenis kegiatan",
+              "The kind of activity"
+            ]
+          ],
+          "meaningIndex": 1,
+          "replies": [
+            [
+              "读书会改到周四，地点不变。",
+              "Dúshūhuì gǎi dào zhōusì, dìdiǎn bú biàn."
+            ],
+            [
+              "读书会取消了。",
+              "Dúshūhuì qǔxiāo le."
+            ],
+            [
+              "请大家星期三来。",
+              "Qǐng dàjiā xīngqīsān lái."
+            ]
+          ],
+          "replyIndex": 0,
+          "replyMeaning": [
+            "Klub baca pindah ke Kamis. Tempatnya tetap.",
+            "The book club moved to Thursday. The venue stays the same."
+          ],
+          "why": [
+            "改到 menunjukkan perubahan jadwal. 还是 menunjukkan tempatnya tetap sama.",
+            "改到 signals a rescheduling. 还是 shows the venue is still the same."
+          ],
+          "reading": true,
+          "fragments": [
+            "地点不变。",
+            "读书会",
+            "改到周四，"
+          ]
+        },
+        {
+          "scene": [
+            "Kamu mendengar pengumuman tentang pameran sekolah.",
+            "You hear an announcement about the school exhibition."
+          ],
+          "hanzi": "展览十点开始，不过负责布置的同学要提前半小时到。其他同学请从东门进。",
+          "pinyin": "Zhǎnlǎn shí diǎn kāishǐ, búguò fùzé bùzhì de tóngxué yào tíqián bàn xiǎoshí dào. Qítā tóngxué qǐng cóng dōngmén jìn.",
+          "question": [
+            "Kapan siswa yang bertugas menata ruangan harus tiba?",
+            "When should students setting up arrive?"
+          ],
+          "meanings": [
+            [
+              "Pukul 10.30",
+              "10:30"
+            ],
+            [
+              "Pukul 10.00",
+              "10:00"
+            ],
+            [
+              "Pukul 09.30",
+              "9:30"
+            ]
+          ],
+          "meaningIndex": 2,
+          "replies": [
+            [
+              "我负责布置，所以九点半到。",
+              "Wǒ fùzé bùzhì, suǒyǐ jiǔ diǎn bàn dào."
+            ],
+            [
+              "我负责布置，十点半才到。",
+              "Wǒ fùzé bùzhì, shí diǎn bàn cái dào."
+            ],
+            [
+              "大家都要提前一个小时到。",
+              "Dàjiā dōu yào tíqián yí ge xiǎoshí dào."
+            ]
+          ],
+          "replyIndex": 0,
+          "replyMeaning": [
+            "Aku bertugas menata, jadi aku tiba pukul 09.30.",
+            "I’m setting up, so I’ll arrive at 9:30."
+          ],
+          "why": [
+            "提前半小时 berarti setengah jam lebih awal. Aturan itu berlaku bagi yang menata ruangan.",
+            "提前半小时 means half an hour early. The rule is for the setup team."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pengalaman",
+      "title": [
+        "Menceritakan pengalaman",
+        "Telling a story"
+      ],
+      "goal": [
+        "Menyusun kejadian dan menjelaskan akibatnya",
+        "Sequence events and explain what happened"
+      ],
+      "drills": [
+        {
+          "scene": [
+            "Baca catatan perjalanan seorang siswa.",
+            "Read a student’s trip diary."
+          ],
+          "hanzi": "上周六我们去爬山。刚开始天气很好，后来突然下雨了。我们没有继续往上走，而是在山脚下吃了午饭。",
+          "pinyin": "Shàng zhōuliù wǒmen qù páshān. Gāng kāishǐ tiānqì hěn hǎo, hòulái tūrán xiàyǔ le. Wǒmen méiyǒu jìxù wǎng shàng zǒu, érshì zài shānjiǎo xià chī le wǔfàn.",
+          "question": [
+            "Mengapa mereka mengubah rencana?",
+            "Why did they change their plan?"
+          ],
+          "meanings": [
+            [
+              "Gunung ditutup",
+              "The mountain was closed"
+            ],
+            [
+              "Mereka lupa membawa makan siang",
+              "They forgot lunch"
+            ],
+            [
+              "Tiba-tiba turun hujan",
+              "It suddenly rained"
+            ]
+          ],
+          "meaningIndex": 2,
+          "replies": [
+            [
+              "因为下雨，我们就在山脚下吃午饭。",
+              "Yīnwèi xiàyǔ, wǒmen jiù zài shānjiǎo xià chī wǔfàn."
+            ],
+            [
+              "天气一直很好，我们到了山顶。",
+              "Tiānqì yìzhí hěn hǎo, wǒmen dào le shāndǐng."
+            ],
+            [
+              "我们走错了路，没吃午饭。",
+              "Wǒmen zǒu cuò le lù, méi chī wǔfàn."
+            ]
+          ],
+          "replyIndex": 0,
+          "replyMeaning": [
+            "Karena hujan, kami makan siang di kaki gunung.",
+            "Because it rained, we had lunch at the foot of the mountain."
+          ],
+          "why": [
+            "刚开始 dan 后来 menandai urutan kejadian. 而是 memperkenalkan tindakan pengganti.",
+            "刚开始 and 后来 mark the sequence. 而是 introduces what happened instead."
+          ],
+          "reading": true,
+          "fragments": [
+            "吃午饭。",
+            "因为下雨，",
+            "我们就在山脚下"
+          ]
+        },
+        {
+          "scene": [
+            "Temanmu menceritakan perjalanan ke rumah neneknya.",
+            "A friend tells you about a trip to visit their grandmother."
+          ],
+          "hanzi": "我本来想坐火车，没想到票已经卖完了。最后我坐长途汽车，虽然晚了一点，还是见到了奶奶。",
+          "pinyin": "Wǒ běnlái xiǎng zuò huǒchē, méi xiǎngdào piào yǐjīng mài wán le. Zuìhòu wǒ zuò chángtú qìchē, suīrán wǎn le yìdiǎn, háishi jiàndào le nǎinai.",
+          "question": [
+            "Apa hasil akhirnya?",
+            "What was the outcome?"
+          ],
+          "meanings": [
+            [
+              "Dia bertemu nenek setelah naik bus",
+              "They met their grandmother after taking a coach"
+            ],
+            [
+              "Dia tidak jadi pergi",
+              "They cancelled the trip"
+            ],
+            [
+              "Dia berangkat tepat waktu dengan kereta",
+              "They took the train and arrived on time"
+            ]
+          ],
+          "meaningIndex": 0,
+          "replies": [
+            [
+              "原来你改坐了长途汽车，最后还是见到了奶奶。",
+              "Yuánlái nǐ gǎi zuò le chángtú qìchē, zuìhòu háishi jiàndào le nǎinai."
+            ],
+            [
+              "原来你买到了火车票。",
+              "Yuánlái nǐ mǎidào le huǒchēpiào."
+            ],
+            [
+              "你最后没见到奶奶。",
+              "Nǐ zuìhòu méi jiàndào nǎinai."
+            ]
+          ],
+          "replyIndex": 0,
+          "replyMeaning": [
+            "Oh, kamu beralih naik bus antarkota dan akhirnya tetap bertemu nenek.",
+            "So you took a coach instead and still got to see your grandmother."
+          ],
+          "why": [
+            "本来 menandai rencana awal, sedangkan 最后 menandai hasil akhirnya.",
+            "本来 signals the original plan, while 最后 signals the outcome."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pendapat",
+      "title": [
+        "Menyampaikan pendapat",
+        "Giving an opinion"
+      ],
+      "goal": [
+        "Membedakan usulan dan mendukung pilihan dengan alasan",
+        "Distinguish proposals and support a choice with a reason"
+      ],
+      "drills": [
+        {
+          "scene": [
+            "Baca pesan kelompok yang sedang memilih cara belajar Mandarin.",
+            "Read a group chat about how to practice Mandarin."
+          ],
+          "hanzi": "有人建议看短视频，有人想练习对话。小林觉得视频可以学新词，不过如果想开口说话，每周和同学练一次更有用。",
+          "pinyin": "Yǒurén jiànyì kàn duǎn shìpín, yǒurén xiǎng liànxí duìhuà. Xiǎolín juéde shìpín kěyǐ xué xīncí, búguò rúguǒ xiǎng kāikǒu shuōhuà, měi zhōu hé tóngxué liàn yí cì gèng yǒuyòng.",
+          "question": [
+            "Apa yang Xiaolin anggap lebih berguna untuk mulai berbicara?",
+            "What does Xiaolin think is more useful for starting to speak?"
+          ],
+          "meanings": [
+            [
+              "Menonton lebih banyak video",
+              "Watching more videos"
+            ],
+            [
+              "Berlatih dengan teman seminggu sekali",
+              "Practicing with a classmate once a week"
+            ],
+            [
+              "Hanya membaca daftar kata",
+              "Only reading word lists"
+            ]
+          ],
+          "meaningIndex": 1,
+          "replies": [
+            [
+              "我同意，因为练对话可以多开口。",
+              "Wǒ tóngyì, yīnwèi liàn duìhuà kěyǐ duō kāikǒu."
+            ],
+            [
+              "我觉得看视频就够了。",
+              "Wǒ juéde kàn shìpín jiù gòu le."
+            ],
+            [
+              "我不同意每周练习。",
+              "Wǒ bù tóngyì měi zhōu liànxí."
+            ]
+          ],
+          "replyIndex": 0,
+          "replyMeaning": [
+            "Aku setuju karena latihan dialog memberi lebih banyak kesempatan bicara.",
+            "I agree because dialogue practice gives us more chances to speak."
+          ],
+          "why": [
+            "小林 menghargai video untuk kosakata, tetapi memilih dialog untuk latihan berbicara.",
+            "Xiaolin values video for vocabulary, but prefers dialogue for speaking practice."
+          ],
+          "reading": true,
+          "fragments": [
+            "因为",
+            "练对话可以多开口。",
+            "我同意，"
+          ]
+        },
+        {
+          "scene": [
+            "Kelompokmu perlu tempat yang tenang untuk membaca naskah bersama.",
+            "Your group needs somewhere quiet to read a script together."
+          ],
+          "hanzi": "操场有很多空位，但是有点儿吵。图书馆旁边有一间空教室，我们可以在那里排练。",
+          "pinyin": "Cāochǎng yǒu hěn duō kòngwèi, dànshì yǒudiǎnr chǎo. Túshūguǎn pángbiān yǒu yì jiān kōng jiàoshì, wǒmen kěyǐ zài nàli páiliàn.",
+          "question": [
+            "Mana tempat yang diusulkan untuk latihan?",
+            "Which place is suggested for practice?"
+          ],
+          "meanings": [
+            [
+              "Lapangan olahraga",
+              "The sports field"
+            ],
+            [
+              "Di dalam perpustakaan",
+              "Inside the library"
+            ],
+            [
+              "Kelas kosong di sebelah perpustakaan",
+              "An empty classroom beside the library"
+            ]
+          ],
+          "meaningIndex": 2,
+          "replies": [
+            [
+              "我建议在操场练，那里最安静。",
+              "Wǒ jiànyì zài cāochǎng liàn, nàli zuì ānjìng."
+            ],
+            [
+              "我觉得空教室更合适，因为那里比较安静。",
+              "Wǒ juéde kōng jiàoshì gèng héshì, yīnwèi nàli bǐjiào ānjìng."
+            ],
+            [
+              "我们去图书馆里面大声练吧。",
+              "Wǒmen qù túshūguǎn lǐmiàn dàshēng liàn ba."
+            ]
+          ],
+          "replyIndex": 1,
+          "replyMeaning": [
+            "Menurutku kelas kosong lebih cocok karena lebih tenang.",
+            "I think the empty classroom is more suitable because it’s quieter."
+          ],
+          "why": [
+            "更合适 berarti lebih cocok. Sebutkan kriteria yang membuat pilihanmu masuk akal.",
+            "更合适 means more suitable. State the criterion that justifies your choice."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ringkasan",
+      "title": [
+        "Merangkum hasil kegiatan",
+        "Summarizing an activity"
+      ],
+      "goal": [
+        "Mengambil gagasan utama dan membedakan rincian",
+        "Identify the main idea and distinguish supporting details"
+      ],
+      "drills": [
+        {
+          "scene": [
+            "Baca catatan singkat kegiatan bersih-bersih sekolah.",
+            "Read a short report about a school clean-up."
+          ],
+          "hanzi": "今天我们在河边捡垃圾。两个小组负责捡塑料瓶，另一个小组负责记录。活动结束时，我们一共捡了六十个瓶子。",
+          "pinyin": "Jīntiān wǒmen zài hébiān jiǎn lājī. Liǎng ge xiǎozǔ fùzé jiǎn sùliàopíng, lìng yí ge xiǎozǔ fùzé jìlù. Huódòng jiéshù shí, wǒmen yígòng jiǎn le liùshí ge píngzi.",
+          "question": [
+            "Apa ringkasan yang sesuai?",
+            "Which summary is accurate?"
+          ],
+          "meanings": [
+            [
+              "Siswa membersihkan tepi sungai dan mengumpulkan 60 botol",
+              "The students cleaned the riverbank and collected 60 bottles"
+            ],
+            [
+              "Tiga kelompok berjalan-jalan di sungai tanpa tugas",
+              "Three groups took a walk by the river without a task"
+            ],
+            [
+              "Satu kelompok mengumpulkan 16 botol",
+              "One group collected 16 bottles"
+            ]
+          ],
+          "meaningIndex": 0,
+          "replies": [
+            [
+              "我们在河边一共捡了六十个瓶子。",
+              "Wǒmen zài hébiān yígòng jiǎn le liùshí ge píngzi."
+            ],
+            [
+              "大家一共买了六十个瓶子。",
+              "Dàjiā yígòng mǎi le liùshí ge píngzi."
+            ],
+            [
+              "我们只捡了十六个瓶子。",
+              "Wǒmen zhǐ jiǎn le shíliù ge píngzi."
+            ]
+          ],
+          "replyIndex": 0,
+          "replyMeaning": [
+            "Di tepi sungai kami mengumpulkan total 60 botol.",
+            "At the riverbank we collected a total of sixty bottles."
+          ],
+          "why": [
+            "一共 menyatakan jumlah keseluruhan. Ringkasan memuat kegiatan dan hasil utamanya.",
+            "一共 gives the total. A summary includes the activity and its main result."
+          ],
+          "reading": true,
+          "fragments": [
+            "六十个瓶子。",
+            "一共捡了",
+            "我们在河边"
+          ]
+        },
+        {
+          "scene": [
+            "Dengarkan laporan teman tentang hasil survei kelas.",
+            "Listen to a classmate report the results of a survey."
+          ],
+          "hanzi": "三十个人回答了问卷。十八个人想增加体育课，八个人想增加音乐课，其他人还没有决定。",
+          "pinyin": "Sānshí ge rén huídá le wènjuàn. Shíbā ge rén xiǎng zēngjiā tǐyùkè, bā ge rén xiǎng zēngjiā yīnyuèkè, qítā rén hái méiyǒu juédìng.",
+          "question": [
+            "Berapa orang yang belum menentukan pilihan?",
+            "How many people have not decided?"
+          ],
+          "meanings": [
+            [
+              "8 orang",
+              "Eight"
+            ],
+            [
+              "4 orang",
+              "Four"
+            ],
+            [
+              "12 orang",
+              "Twelve"
+            ]
+          ],
+          "meaningIndex": 1,
+          "replies": [
+            [
+              "最多的人想增加音乐课。",
+              "Zuì duō de rén xiǎng zēngjiā yīnyuèkè."
+            ],
+            [
+              "所有人都已经决定了。",
+              "Suǒyǒu rén dōu yǐjīng juédìng le."
+            ],
+            [
+              "最多的人想增加体育课，还有四个人没决定。",
+              "Zuì duō de rén xiǎng zēngjiā tǐyùkè, hái yǒu sì ge rén méi juédìng."
+            ]
+          ],
+          "replyIndex": 2,
+          "replyMeaning": [
+            "Paling banyak yang ingin menambah pelajaran olahraga. Empat orang belum menentukan pilihan.",
+            "Most respondents wanted more PE. Four had not decided."
+          ],
+          "why": [
+            "Kurangi 18 dan 8 dari 30 untuk menemukan jumlah yang tidak disebut langsung.",
+            "Subtract eighteen and eight from thirty to infer the number that was not stated directly."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pesan",
+      "title": [
+        "Menulis pesan kelompok",
+        "Writing a group message"
+      ],
+      "goal": [
+        "Merangkum perubahan dan menyampaikan tindak lanjut",
+        "Summarize a change and tell the group what to do next"
+      ],
+      "drills": [
+        {
+          "scene": [
+            "Baca pesan guru dan teruskan instruksi utamanya kepada kelompokmu.",
+            "Read the teacher’s message and pass the key instruction to your group."
+          ],
+          "hanzi": "明天不用交纸质作业，因为我不在学校。请在星期五晚上九点前把电子版发到班级群里。",
+          "pinyin": "Míngtiān bú yòng jiāo zhǐzhì zuòyè, yīnwèi wǒ bú zài xuéxiào. Qǐng zài xīngqīwǔ wǎnshang jiǔ diǎn qián bǎ diànzǐbǎn fā dào bānjíqún li.",
+          "question": [
+            "Apa instruksi pengumpulan yang tepat?",
+            "Which submission instruction is correct?"
+          ],
+          "meanings": [
+            [
+              "Kumpulkan kertas di sekolah besok",
+              "Hand in the paper copy at school tomorrow"
+            ],
+            [
+              "Kirim file langsung ke guru setelah Jumat",
+              "Send the file privately to the teacher after Friday"
+            ],
+            [
+              "Kirim versi digital ke grup kelas sebelum Jumat pukul 21.00",
+              "Send the digital copy to the class group before 9 p.m. Friday"
+            ]
+          ],
+          "meaningIndex": 2,
+          "replies": [
+            [
+              "请在周五晚上九点前把电子版发到班级群里。",
+              "Qǐng zài zhōuwǔ wǎnshang jiǔ diǎn qián bǎ diànzǐbǎn fā dào bānjíqún li."
+            ],
+            [
+              "明天把纸质作业交到学校。",
+              "Míngtiān bǎ zhǐzhì zuòyè jiāo dào xuéxiào."
+            ],
+            [
+              "周六把文件发给老师。",
+              "Zhōuliù bǎ wénjiàn fā gěi lǎoshī."
+            ]
+          ],
+          "replyIndex": 0,
+          "replyMeaning": [
+            "Tolong kirim versi digital ke grup kelas sebelum Jumat pukul sembilan malam.",
+            "Please send the digital copy to the class group before nine on Friday night."
+          ],
+          "why": [
+            "Pesan tindak lanjut perlu memuat barang yang dikirim, tujuan, dan tenggatnya.",
+            "A follow-up message should include the item, where to send it, and the deadline."
+          ],
+          "reading": true,
+          "fragments": [
+            "发到班级群里。",
+            "请在周五晚上九点前",
+            "把电子版"
+          ]
+        },
+        {
+          "scene": [
+            "Temanmu perlu mengubah kesepakatan bertemu untuk proyek.",
+            "A classmate needs to reschedule your project meeting."
+          ],
+          "hanzi": "我下午三点有比赛，四点半以后才有空。要是你也方便，我们五点在校门口见，可以吗？",
+          "pinyin": "Wǒ xiàwǔ sān diǎn yǒu bǐsài, sì diǎn bàn yǐhòu cái yǒu kòng. Yàoshi nǐ yě fāngbiàn, wǒmen wǔ diǎn zài xiàoménkǒu jiàn, kěyǐ ma?",
+          "question": [
+            "Waktu dan tempat apa yang temanmu usulkan?",
+            "What time and place does your classmate propose?"
+          ],
+          "meanings": [
+            [
+              "Pukul 17.00 di gerbang sekolah",
+              "5 p.m. at the school gate"
+            ],
+            [
+              "Pukul 16.30 di lapangan",
+              "4:30 p.m. on the sports field"
+            ],
+            [
+              "Pukul 15.00 di ruang kelas",
+              "3 p.m. in the classroom"
+            ]
+          ],
+          "meaningIndex": 0,
+          "replies": [
+            [
+              "可以，五点校门口见。比赛加油！",
+              "Kěyǐ, wǔ diǎn xiàoménkǒu jiàn. Bǐsài jiāyóu!"
+            ],
+            [
+              "好，我三点在教室等你。",
+              "Hǎo, wǒ sān diǎn zài jiàoshì děng nǐ."
+            ],
+            [
+              "那就四点半在球场见。",
+              "Nà jiù sì diǎn bàn zài qiúchǎng jiàn."
+            ]
+          ],
+          "replyIndex": 0,
+          "replyMeaning": [
+            "Bisa. Sampai jumpa pukul lima di gerbang. Semangat bertanding!",
+            "Sure, see you at the gate at five. Good luck in the game!"
+          ],
+          "why": [
+            "四点半以后才有空 menyatakan kapan dia mulai luang. Usulan waktu bertemunya adalah 五点.",
+            "四点半以后才有空 gives the earliest availability. The proposed meeting time is 五点."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diskusi",
+      "title": [
+        "Menyepakati rencana bersama",
+        "Agreeing on a group plan"
+      ],
+      "goal": [
+        "Menimbang beberapa syarat dan mengusulkan kompromi",
+        "Weigh multiple constraints and suggest a compromise"
+      ],
+      "drills": [
+        {
+          "scene": [
+            "Baca pesan kelompok. Kalian harus memilih satu hari saat semua anggota bisa ikut.",
+            "Read the group chat. Choose one day when everyone can join."
+          ],
+          "hanzi": "小陈星期六要上课。小张星期天上午要照顾弟弟。我星期天下午有空，图书馆下午两点开门。",
+          "pinyin": "Xiǎo Chén xīngqīliù yào shàngkè. Xiǎo Zhāng xīngqītiān shàngwǔ yào zhàogù dìdi. Wǒ xīngqītiān xiàwǔ yǒu kòng, túshūguǎn xiàwǔ liǎng diǎn kāimén.",
+          "question": [
+            "Usulan mana yang sesuai dengan informasi di grup?",
+            "Which proposal fits the information in the chat?"
+          ],
+          "meanings": [
+            [
+              "Sabtu di perpustakaan",
+              "Saturday at the library"
+            ],
+            [
+              "Minggu pagi di perpustakaan",
+              "Sunday morning at the library"
+            ],
+            [
+              "Minggu pukul 14.00 di perpustakaan",
+              "Sunday at 2 p.m. at the library"
+            ]
+          ],
+          "meaningIndex": 2,
+          "replies": [
+            [
+              "我们星期天下午两点在图书馆见吧。",
+              "Wǒmen xīngqītiān xiàwǔ liǎng diǎn zài túshūguǎn jiàn ba."
+            ],
+            [
+              "我们星期六上午见吧。",
+              "Wǒmen xīngqīliù shàngwǔ jiàn ba."
+            ],
+            [
+              "我们星期天早上八点在图书馆见吧。",
+              "Wǒmen xīngqītiān zǎoshang bā diǎn zài túshūguǎn jiàn ba."
+            ]
+          ],
+          "replyIndex": 0,
+          "replyMeaning": [
+            "Kita bertemu Minggu pukul dua siang di perpustakaan, ya.",
+            "Let’s meet on Sunday at two in the afternoon at the library."
+          ],
+          "why": [
+            "Cocokkan kendala semua anggota, lalu pastikan tempatnya sudah buka.",
+            "Match everyone’s constraints, then check that the venue will be open."
+          ],
+          "reading": true,
+          "fragments": [
+            "见吧。",
+            "我们星期天下午",
+            "两点在图书馆"
+          ]
+        },
+        {
+          "scene": [
+            "Kelompokmu berdiskusi tentang bentuk presentasi untuk tugas akhir.",
+            "Your group is discussing the format for its final presentation."
+          ],
+          "hanzi": "我想做视频，可是我们只有两天，电脑也借不到。不如先做海报，再用手机录一段介绍。",
+          "pinyin": "Wǒ xiǎng zuò shìpín, kěshì wǒmen zhǐ yǒu liǎng tiān, diànnǎo yě jiè bu dào. Bùrú xiān zuò hǎibào, zài yòng shǒujī lù yí duàn jièshào.",
+          "question": [
+            "Mengapa temanmu mengusulkan poster dan rekaman HP?",
+            "Why does your classmate suggest a poster and a phone recording?"
+          ],
+          "meanings": [
+            [
+              "Video terlalu mahal untuk ditonton",
+              "Video costs too much to watch"
+            ],
+            [
+              "Waktu terbatas dan komputer tidak bisa dipinjam",
+              "Time is short and they cannot borrow a computer"
+            ],
+            [
+              "Sekolah mewajibkan poster",
+              "The school requires a poster"
+            ]
+          ],
+          "meaningIndex": 1,
+          "replies": [
+            [
+              "我同意。我们先分工做海报，明天再录介绍。",
+              "Wǒ tóngyì. Wǒmen xiān fēngōng zuò hǎibào, míngtiān zài lù jièshào."
+            ],
+            [
+              "我们等借到电脑再开始吧。",
+              "Wǒmen děng jièdào diànnǎo zài kāishǐ ba."
+            ],
+            [
+              "我们下周再想做什么。",
+              "Wǒmen xià zhōu zài xiǎng zuò shénme."
+            ]
+          ],
+          "replyIndex": 0,
+          "replyMeaning": [
+            "Aku setuju. Kita bagi tugas membuat poster dulu, lalu rekam pengantar besok.",
+            "I agree. Let’s divide the poster work first and record the introduction tomorrow."
+          ],
+          "why": [
+            "不如 menyarankan pilihan yang lebih praktis. Jawaban yang sesuai menanggapi kendala dan menyebut langkah berikutnya.",
+            "不如 suggests a more practical option. A suitable reply addresses the constraints and gives the next step."
+          ]
+        }
+      ]
+    }
+  ]
+}

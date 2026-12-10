@@ -1,7 +1,14 @@
 (() => {
-  const screen = document.getElementById('screen-smp7');
-  const entry = document.getElementById('open-smp7');
-  const trackId = 'smp7';
+  const screen = document.getElementById('screen-dialogue');
+  const entries = document.querySelectorAll('[data-dialogue-track]');
+  const tracks = new Map();
+  const names = {
+    smp7: ['SMP kelas 7', 'Grade 7', 'Percakapan Mandarin', 'Everyday Mandarin'],
+    smp8: ['SMP kelas 8', 'Grade 8', 'Alasan dan perbandingan', 'Reasons and comparisons'],
+    smp9: ['SMP kelas 9', 'Grade 9', 'Bacaan dan balasan singkat', 'Reading and short replies'],
+  };
+  let trackId = 'smp7';
+  let requestId = 0;
   const en = () => webLang === 'en';
   const translate = (pair) => pair[en() ? 1 : 0];
   const text = (id, english) => en() ? english : id;
@@ -14,6 +21,8 @@
   let selected = null;
   let score = 0;
   let transcript = false;
+  let showPinyin = true;
+  let assembled = [];
   let finished = false;
   let saveFailed = false;
   let audio;
@@ -68,21 +77,32 @@
       screen.querySelector('h2').focus({preventScroll: true});
     } else {
       showScreen('screen-grades');
-      entry.focus();
+      document.getElementById('open-' + trackId).focus();
     }
   }
 
-  async function open() {
-    showScreen('screen-smp7');
-    if (track || loadState === 'loading') return render();
+  async function open(id = trackId) {
+    const request = ++requestId;
+    stopAudio();
+    trackId = id;
+    track = tracks.get(id);
+    unit = undefined;
+    finished = false;
+    screen.setAttribute('aria-label', text(names[id][0], names[id][1]));
+    showScreen('screen-dialogue');
+    if (track) return render();
     loadState = 'loading';
     render();
     try {
-      const response = await fetch('../assets/lessons/smp7.json');
+      const response = await fetch(`../assets/lessons/${id}.json`);
       if (!response.ok) throw new Error(response.status);
-      track = await response.json();
+      const data = await response.json();
+      tracks.set(id, data);
+      if (request !== requestId) return;
+      track = data;
       loadState = 'ready';
     } catch (_) {
+      if (request !== requestId) return;
       loadState = 'error';
     }
     render();
@@ -95,6 +115,8 @@
     selected = null;
     score = 0;
     transcript = false;
+    showPinyin = !track.pinyinOnDemand;
+    assembled = [];
     finished = false;
     saveFailed = false;
     renderStep();
@@ -114,6 +136,8 @@
       drillIndex++;
       step = 0;
       transcript = false;
+      showPinyin = !track.pinyinOnDemand;
+      assembled = [];
     } else {
       try {
         const key = progressKey(unit);
@@ -132,7 +156,7 @@
     const header = element('header', '', 'dialogue-header');
     const back = button('←', close, 'back-btn');
     back.setAttribute('aria-label', text('Kembali', 'Back'));
-    const title = unit ? translate(unit.title) : track ? translate(track.title) : text('SMP kelas 7', 'Grade 7');
+    const title = unit ? translate(unit.title) : track ? translate(track.title) : text(names[trackId][0], names[trackId][1]);
     const heading = element('h2', title);
     heading.tabIndex = -1;
     header.append(back, heading);
@@ -140,7 +164,7 @@
     screen.replaceChildren(header);
 
     if (!track) {
-      if (loadState === 'error') screen.append(button(text('Muat ulang unit', 'Reload units'), open));
+      if (loadState === 'error') screen.append(button(text('Muat ulang unit', 'Reload units'), () => open()));
       else screen.append(element('p', text('Memuat unit', 'Loading units'), 'dialogue-meta'));
     } else if (finished) {
       const result = element('div', '', 'dialogue-paper');
@@ -177,7 +201,8 @@
     const drill = unit.drills[drillIndex];
     const replying = step === 2;
     const correct = replying ? drill.replyIndex : drill.meaningIndex;
-    const labels = en() ? ['Listen', 'Understand', 'Reply'] : ['Dengar', 'Pahami', 'Balas'];
+    const labels = en() ? [drill.reading ? 'Read' : 'Listen', 'Understand', 'Reply']
+      : [drill.reading ? 'Baca' : track.pinyinOnDemand ? 'Simak' : 'Dengar', 'Pahami', 'Balas'];
     const steps = element('ol', '', 'dialogue-steps');
     labels.forEach((label, index) => {
       const item = element('li', label);
@@ -188,8 +213,19 @@
     const playStatus = element('p', '', 'dialogue-meta dialogue-audio-status');
     playStatus.setAttribute('role', 'status');
     const controls = element('div', '', 'dialogue-actions');
-    controls.append(button(text('Putar dialog', 'Play dialogue'), () => play(false, playStatus)));
-    const showHanzi = transcript || replying || selected !== null;
+    const sourceAudio = drill.reading ? text('Dengarkan bacaan', 'Listen to the text') : text('Putar dialog', 'Play dialogue');
+    controls.append(button(sourceAudio, () => play(false, playStatus)));
+    const showHanzi = drill.reading || transcript || replying || selected !== null;
+    if (track.pinyinOnDemand && showHanzi) {
+      const label = showPinyin ? text('Sembunyikan pinyin', 'Hide pinyin') : text('Tampilkan pinyin', 'Show pinyin');
+      const toggle = button(label, () => {
+        showPinyin = !showPinyin;
+        render();
+        screen.querySelector('[data-pinyin]').focus();
+      });
+      toggle.dataset.pinyin = '';
+      controls.append(toggle);
+    }
     if (!showHanzi) controls.append(button(text('Tampilkan transkrip', 'Show transcript'), () => {
       transcript = true;
       render();
@@ -197,35 +233,48 @@
       prompt.tabIndex = -1;
       prompt.focus();
     }));
-    panel.append(element('p', translate(drill.scene)), controls);
-    if (showHanzi) panel.append(mandarin(drill.hanzi, drill.pinyin, true));
-    panel.append(playStatus);
-    screen.append(element('p', text(`Dialog ${drillIndex + 1} dari ${unit.drills.length}`, `Dialogue ${drillIndex + 1} of ${unit.drills.length}`), 'dialogue-meta'), steps, panel);
+    panel.append(element('p', translate(drill.scene)));
+    if (showHanzi) {
+      const prompt = mandarin(drill.hanzi, showPinyin ? drill.pinyin : '', true);
+      if (drill.reading) prompt.classList.add('dialogue-passage');
+      panel.append(prompt);
+    }
+    panel.append(controls, playStatus);
+    const count = track.pinyinOnDemand ? text('Latihan', 'Exercise') : text('Dialog', 'Dialogue');
+    const position = text(`${drillIndex + 1} dari ${unit.drills.length}`, `${drillIndex + 1} of ${unit.drills.length}`);
+    screen.append(element('p', count + ' ' + position, 'dialogue-meta'), steps, panel);
 
     if (step > 0) {
-      screen.append(element('h3', replying ? text('Pilih balasan dalam Mandarin', 'Choose a reply in Mandarin') : text('Apa maksud kalimat tadi?', 'What did you hear?')));
-      const options = element('div', '', 'dialogue-rows');
-      (replying ? drill.replies : drill.meanings).forEach((item, index) => {
-        const choice = button('', () => {
-          selected = index;
-          if (index === correct) score++;
-          render();
-          screen.querySelector('.dialogue-feedback').focus();
-        }, 'dialogue-row');
-        if (replying) choice.append(mandarin(...item));
-        else choice.textContent = translate(item);
-        choice.disabled = selected !== null;
-        choice.classList.toggle('correct', selected !== null && index === correct);
-        choice.classList.toggle('incorrect', index === selected && selected !== correct);
-        options.append(choice);
-      });
-      screen.append(options);
+      const composing = replying && Boolean(drill.fragments?.length);
+      const question = replying
+        ? composing ? text('Susun balasan', 'Build the reply') : text('Pilih balasan dalam Mandarin', 'Choose a reply in Mandarin')
+        : drill.question ? translate(drill.question) : text('Apa maksud kalimat tadi?', 'What did you hear?');
+      screen.append(element('h3', question));
+      if (composing) {
+        screen.append(composition(drill, correct));
+      } else {
+        const options = element('div', '', 'dialogue-rows');
+        (replying ? drill.replies : drill.meanings).forEach((item, index) => {
+          const choice = button('', () => answer(index, correct), 'dialogue-row');
+          if (replying) choice.append(mandarin(item[0], showPinyin ? item[1] : ''));
+          else choice.textContent = translate(item);
+          choice.disabled = selected !== null;
+          choice.classList.toggle('correct', selected !== null && index === correct);
+          choice.classList.toggle('incorrect', index === selected && selected !== correct);
+          options.append(choice);
+        });
+        screen.append(options);
+      }
       if (selected !== null) {
         const feedback = element('div', '', 'dialogue-paper dialogue-feedback');
         feedback.tabIndex = -1;
         feedback.append(element('h3', selected === correct ? text('Benar', 'Correct') : text('Perhatikan jawabannya', 'Review the answer')),
           element('p', translate(replying ? drill.replyMeaning : drill.meanings[correct])),
           element('p', translate(drill.why)));
+        if (composing) {
+          const [hanzi, pinyin] = drill.replies[correct];
+          feedback.append(mandarin(hanzi, showPinyin ? pinyin : ''));
+        }
         if (replying) feedback.append(button(text('Dengarkan balasan', 'Hear the reply'), () => play(true, playStatus)));
         screen.append(feedback);
       }
@@ -240,11 +289,64 @@
     screen.append(next);
   }
 
-  entry.addEventListener('click', open);
+  function answer(index, correct) {
+    if (selected !== null) return;
+    selected = index;
+    if (index === correct) score++;
+    render();
+    screen.querySelector('.dialogue-feedback').focus();
+  }
+
+  function composition(drill, correct) {
+    const panel = element('div', '', 'dialogue-paper');
+    const draft = element('p', '', 'dialogue-hanzi');
+    draft.setAttribute('role', 'status');
+    const pieces = element('div', '', 'dialogue-actions');
+    const actions = element('div', '', 'dialogue-actions');
+    const check = button(text('Periksa balasan', 'Check reply'), () => {
+      answer(assembled.join('') === drill.replies[correct][0] ? correct : -1, correct);
+    });
+    const undo = button(text('Hapus bagian terakhir', 'Undo last'), () => {
+      const removed = assembled.pop();
+      update();
+      chips.find(chip => chip.textContent === removed)?.focus();
+    });
+    const chips = drill.fragments.map(fragment => {
+      const chip = button(fragment, () => {
+        assembled.push(fragment);
+        update();
+        (chips.find(piece => !piece.disabled) ?? check).focus();
+      });
+      chip.lang = 'zh-Hans';
+      return chip;
+    });
+    function update() {
+      const value = assembled.join('');
+      draft.textContent = value || text('Ketuk bagian kalimat sesuai urutan', 'Tap the phrases in order');
+      draft.lang = value ? 'zh-Hans' : webLang;
+      chips.forEach(chip => {
+        const used = assembled.includes(chip.textContent);
+        chip.disabled = selected !== null || used;
+        chip.setAttribute('aria-pressed', String(used));
+      });
+      undo.disabled = assembled.length === 0;
+      check.disabled = assembled.length !== chips.length;
+    }
+    pieces.append(...chips);
+    actions.append(undo, check);
+    panel.append(element('p', translate(drill.replyMeaning)), draft, pieces);
+    if (selected === null) panel.append(actions);
+    update();
+    return panel;
+  }
+
+  entries.forEach(entry => entry.addEventListener('click', () => open(entry.dataset.dialogueTrack)));
   document.addEventListener('nihao:language', () => {
-    document.getElementById('smp7-label').textContent = text('SMP kelas 7', 'Grade 7');
-    document.getElementById('smp7-subtitle').textContent = text('Percakapan Mandarin · 6 unit', 'Everyday Mandarin · 6 units');
-    screen.setAttribute('aria-label', text('Mandarin SMP kelas 7', 'Mandarin for Grade 7'));
+    for (const [id, labels] of Object.entries(names)) {
+      document.getElementById(id + '-label').textContent = text(labels[0], labels[1]);
+      document.getElementById(id + '-subtitle').textContent = text(labels[2] + ' · 6 unit', labels[3] + ' · 6 units');
+    }
+    screen.setAttribute('aria-label', text(names[trackId][0], names[trackId][1]));
     if (screen.classList.contains('active')) render();
   });
 })();

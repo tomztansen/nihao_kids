@@ -21,16 +21,22 @@ class MandarinLine {
 class DialogueDrill {
   final DialogueText scene;
   final MandarinLine prompt;
+  final bool reading;
+  final DialogueText? question;
   final List<DialogueText> meanings;
   final int meaningIndex;
   final List<MandarinLine> replies;
   final int replyIndex;
   final DialogueText replyMeaning;
   final DialogueText explanation;
+  final List<String> fragments;
 
   DialogueDrill.fromJson(Map<String, dynamic> json)
       : scene = DialogueText(json['scene']),
         prompt = MandarinLine(json['hanzi'], json['pinyin']),
+        reading = json['reading'] == true,
+        question =
+            json['question'] == null ? null : DialogueText(json['question']),
         meanings = (json['meanings'] as List)
             .map((item) => DialogueText(item))
             .toList(),
@@ -40,7 +46,8 @@ class DialogueDrill {
             .toList(),
         replyIndex = json['replyIndex'],
         replyMeaning = DialogueText(json['replyMeaning']),
-        explanation = DialogueText(json['why']);
+        explanation = DialogueText(json['why']),
+        fragments = List<String>.from(json['fragments'] ?? const []);
 }
 
 class DialogueUnit {
@@ -64,9 +71,11 @@ class DialogueTrack {
   final String id;
   final DialogueText title;
   final List<DialogueUnit> units;
+  final bool pinyinOnDemand;
 
   DialogueTrack._(this.id, Map<String, dynamic> json)
       : title = DialogueText(json['title']),
+        pinyinOnDemand = json['pinyinOnDemand'] == true,
         units = (json['units'] as List)
             .map((item) => DialogueUnit.fromJson(item))
             .toList();

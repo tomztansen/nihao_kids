@@ -30,6 +30,7 @@
   overflow-wrap: anywhere;
 }
 .dialogue-hanzi.display { color: var(--green); font-size: 1.75rem; }
+.dialogue-passage .dialogue-hanzi.display { font-size: 1.375rem; font-weight: 500; }
 .dialogue-steps { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
 .dialogue-steps li { color: var(--muted-ink); border: 1px solid var(--line); padding: 8px 12px; border-radius: 8px; }
 .dialogue-steps [aria-current='step'] { background: var(--light-green); color: var(--green); border-color: var(--green); }
@@ -58,10 +59,12 @@
 .dialogue-audio-status:empty { position: absolute; }
 .dialogue-control.primary { background: var(--green); border-color: var(--green); color: #fff; }
 .dialogue-control.primary:disabled { background: var(--surface); border-color: var(--line); color: var(--muted-ink); cursor: default; }
+.dialogue-control[aria-pressed='true'] { background: var(--paper); color: var(--muted-ink); cursor: default; }
 
 @media (max-width: 420px) {
   .dialogue-practice { gap: 12px; }
   .dialogue-practice .dialogue-prompt { padding: 12px; gap: 8px; }
   .dialogue-practice .dialogue-hanzi.display { font-size: 1.5rem; }
+  .dialogue-practice .dialogue-passage .dialogue-hanzi.display { font-size: 1.25rem; }
   .dialogue-practice .dialogue-steps { margin-block: 0; }
 }

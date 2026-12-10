@@ -1,0 +1,687 @@
+{
+  "pinyinOnDemand": true,
+  "title": [
+    "Mandarin SMP kelas 8",
+    "Mandarin for Grade 8"
+  ],
+  "units": [
+    {
+      "id": "rute",
+      "title": [
+        "Memilih rute bus",
+        "Choosing a bus route"
+      ],
+      "goal": [
+        "Membandingkan waktu perjalanan dan mengikuti petunjuk",
+        "Compare travel times and follow directions"
+      ],
+      "drills": [
+        {
+          "scene": [
+            "Kamu perlu tiba sebelum pukul delapan. Pilih rute yang lebih cepat.",
+            "You need to arrive before eight. Choose the faster route."
+          ],
+          "hanzi": "坐三路车要二十分钟，坐五路车要半个小时。",
+          "pinyin": "Zuò sān lù chē yào èrshí fēnzhōng, zuò wǔ lù chē yào bàn ge xiǎoshí.",
+          "question": [
+            "Bus mana yang lebih cepat?",
+            "Which bus is faster?"
+          ],
+          "meanings": [
+            [
+              "Bus 3",
+              "Bus 3"
+            ],
+            [
+              "Bus 5",
+              "Bus 5"
+            ],
+            [
+              "Waktunya sama",
+              "They take the same time"
+            ]
+          ],
+          "meaningIndex": 0,
+          "replies": [
+            [
+              "我等五路车吧。",
+              "Wǒ děng wǔ lù chē ba."
+            ],
+            [
+              "我坐三路车，因为更快。",
+              "Wǒ zuò sān lù chē, yīnwèi gèng kuài."
+            ],
+            [
+              "我打算走半个小时。",
+              "Wǒ dǎsuàn zǒu bàn ge xiǎoshí."
+            ]
+          ],
+          "replyIndex": 1,
+          "replyMeaning": [
+            "Aku naik bus 3 karena lebih cepat.",
+            "I’ll take bus 3 because it’s faster."
+          ],
+          "why": [
+            "半个小时 adalah 30 menit. 更快 dipakai untuk menyatakan pilihan yang lebih cepat.",
+            "半个小时 means 30 minutes. 更快 describes the faster choice."
+          ]
+        },
+        {
+          "scene": [
+            "Kamu turun dari bus dan mencari gedung olahraga.",
+            "You get off the bus and look for the sports centre."
+          ],
+          "hanzi": "下车以后，先过马路，再往右走。体育馆就在银行旁边。",
+          "pinyin": "Xià chē yǐhòu, xiān guò mǎlù, zài wǎng yòu zǒu. Tǐyùguǎn jiù zài yínháng pángbiān.",
+          "question": [
+            "Apa langkah pertama setelah turun?",
+            "What comes first after getting off?"
+          ],
+          "meanings": [
+            [
+              "Berjalan ke kiri",
+              "Walk left"
+            ],
+            [
+              "Masuk bank",
+              "Go into the bank"
+            ],
+            [
+              "Menyeberang jalan",
+              "Cross the road"
+            ]
+          ],
+          "meaningIndex": 2,
+          "replies": [
+            [
+              "我先过马路，再往右走。",
+              "Wǒ xiān guò mǎlù, zài wǎng yòu zǒu."
+            ],
+            [
+              "我先往右走，再过马路。",
+              "Wǒ xiān wǎng yòu zǒu, zài guò mǎlù."
+            ],
+            [
+              "体育馆在银行里面。",
+              "Tǐyùguǎn zài yínháng lǐmiàn."
+            ]
+          ],
+          "replyIndex": 0,
+          "replyMeaning": [
+            "Aku menyeberang dulu, lalu berjalan ke kanan.",
+            "I’ll cross first, then walk to the right."
+          ],
+          "why": [
+            "先 menandai langkah pertama. 再 menandai langkah setelahnya.",
+            "先 marks the first step. 再 marks what comes next."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu",
+      "title": [
+        "Membandingkan menu",
+        "Comparing menus"
+      ],
+      "goal": [
+        "Memilih makanan berdasarkan harga dan selera",
+        "Choose food by price and preference"
+      ],
+      "drills": [
+        {
+          "scene": [
+            "Kamu membawa 12 yuan dan ingin membeli satu porsi.",
+            "You have 12 yuan and want one portion."
+          ],
+          "hanzi": "牛肉面十五块，鸡蛋饭十二块。今天买饭还送一杯水。",
+          "pinyin": "Niúròumiàn shíwǔ kuài, jīdànfàn shí'èr kuài. Jīntiān mǎi fàn hái sòng yì bēi shuǐ.",
+          "question": [
+            "Pilihan mana yang sesuai dengan uangmu?",
+            "Which choice fits your budget?"
+          ],
+          "meanings": [
+            [
+              "Mi sapi",
+              "Beef noodles"
+            ],
+            [
+              "Nasi telur",
+              "Egg rice"
+            ],
+            [
+              "Keduanya bisa dibeli",
+              "Either is affordable"
+            ]
+          ],
+          "meaningIndex": 1,
+          "replies": [
+            [
+              "我要牛肉面，再加一杯茶。",
+              "Wǒ yào niúròumiàn, zài jiā yì bēi chá."
+            ],
+            [
+              "两个都要。",
+              "Liǎng ge dōu yào."
+            ],
+            [
+              "我要鸡蛋饭，正好十二块。",
+              "Wǒ yào jīdànfàn, zhènghǎo shí'èr kuài."
+            ]
+          ],
+          "replyIndex": 2,
+          "replyMeaning": [
+            "Saya pilih nasi telur, pas 12 yuan.",
+            "I’ll have egg rice. It’s exactly twelve yuan."
+          ],
+          "why": [
+            "块 di sini berarti yuan. 正好 berarti pas atau tepat sesuai jumlahnya.",
+            "块 means yuan here. 正好 means exactly right for the amount you have."
+          ]
+        },
+        {
+          "scene": [
+            "Kamu tidak bisa makan pedas. Penjual menawarkan dua jenis pangsit.",
+            "You cannot eat spicy food. The vendor offers two kinds of dumplings."
+          ],
+          "hanzi": "这个比那个辣，不过那个没有肉。",
+          "pinyin": "Zhè ge bǐ nà ge là, búguò nà ge méiyǒu ròu.",
+          "question": [
+            "Apa yang disebutkan tentang pangsit yang ini?",
+            "What does the vendor say about this one?"
+          ],
+          "meanings": [
+            [
+              "Lebih pedas",
+              "It is spicier"
+            ],
+            [
+              "Tidak ada daging",
+              "It has no meat"
+            ],
+            [
+              "Lebih murah",
+              "It is cheaper"
+            ]
+          ],
+          "meaningIndex": 0,
+          "replies": [
+            [
+              "这个更辣，我就要这个。",
+              "Zhè ge gèng là, wǒ jiù yào zhè ge."
+            ],
+            [
+              "我不能吃辣，有不辣的吗？",
+              "Wǒ bù néng chī là, yǒu bú là de ma?"
+            ],
+            [
+              "我再买一杯辣的水。",
+              "Wǒ zài mǎi yì bēi là de shuǐ."
+            ]
+          ],
+          "replyIndex": 1,
+          "replyMeaning": [
+            "Saya tidak bisa makan pedas. Ada yang tidak pedas?",
+            "I can’t eat spicy food. Do you have a non-spicy option?"
+          ],
+          "why": [
+            "A 比 B 辣 berarti A lebih pedas dari B. Kalimat itu belum menjamin B sama sekali tidak pedas.",
+            "A 比 B 辣 means A is spicier than B. This does not tell you whether B is completely mild."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alasan",
+      "title": [
+        "Menjelaskan pilihan klub",
+        "Explaining a club choice"
+      ],
+      "goal": [
+        "Memberi alasan dan mengatasi bentrok jadwal",
+        "Give reasons and handle scheduling conflicts"
+      ],
+      "drills": [
+        {
+          "scene": [
+            "Kamu suka membuat video dan hanya luang pada Jumat.",
+            "You like making videos and are only free on Fridays."
+          ],
+          "hanzi": "摄影社星期五活动，音乐社星期三活动。你想参加哪个？",
+          "pinyin": "Shèyǐngshè xīngqīwǔ huódòng, yīnyuèshè xīngqīsān huódòng. Nǐ xiǎng cānjiā nǎ ge?",
+          "question": [
+            "Klub mana yang sesuai jadwalmu?",
+            "Which club fits your schedule?"
+          ],
+          "meanings": [
+            [
+              "Klub musik",
+              "Music club"
+            ],
+            [
+              "Kedua klub",
+              "Both clubs"
+            ],
+            [
+              "Klub fotografi",
+              "Photography club"
+            ]
+          ],
+          "meaningIndex": 2,
+          "replies": [
+            [
+              "我想参加摄影社，因为我星期五有空。",
+              "Wǒ xiǎng cānjiā shèyǐngshè, yīnwèi wǒ xīngqīwǔ yǒu kòng."
+            ],
+            [
+              "我想参加音乐社，因为我星期三有空。",
+              "Wǒ xiǎng cānjiā yīnyuèshè, yīnwèi wǒ xīngqīsān yǒu kòng."
+            ],
+            [
+              "我星期五也没空。",
+              "Wǒ xīngqīwǔ yě méi kòng."
+            ]
+          ],
+          "replyIndex": 0,
+          "replyMeaning": [
+            "Aku ingin ikut klub fotografi karena Jumat aku luang.",
+            "I’d like to join the photography club because I’m free on Friday."
+          ],
+          "why": [
+            "因为 menghubungkan pilihan dengan alasan. Cocokkan hari kegiatan dengan waktu luangmu.",
+            "因为 connects a choice to its reason. Check the meeting day against your availability."
+          ]
+        },
+        {
+          "scene": [
+            "Kamu tidak bisa datang hari ini, tetapi bisa datang besok.",
+            "You cannot attend today, but you are free tomorrow."
+          ],
+          "hanzi": "今天的练习改到下午四点。如果你来不了，可以明天补练。",
+          "pinyin": "Jīntiān de liànxí gǎi dào xiàwǔ sì diǎn. Rúguǒ nǐ lái bu liǎo, kěyǐ míngtiān bǔliàn.",
+          "question": [
+            "Apa pilihan jika kamu tak bisa hadir hari ini?",
+            "What can you do if you cannot attend today?"
+          ],
+          "meanings": [
+            [
+              "Datang latihan pengganti besok",
+              "Make up the practice tomorrow"
+            ],
+            [
+              "Datang pagi ini",
+              "Attend this morning"
+            ],
+            [
+              "Menunggu minggu depan",
+              "Wait until next week"
+            ]
+          ],
+          "meaningIndex": 0,
+          "replies": [
+            [
+              "我四点已经到了。",
+              "Wǒ sì diǎn yǐjīng dào le."
+            ],
+            [
+              "我今天来不了，明天来补练。",
+              "Wǒ jīntiān lái bu liǎo, míngtiān lái bǔliàn."
+            ],
+            [
+              "明天我也不来。",
+              "Míngtiān wǒ yě bù lái."
+            ]
+          ],
+          "replyIndex": 1,
+          "replyMeaning": [
+            "Hari ini aku tidak bisa datang. Besok aku ikut latihan pengganti.",
+            "I can’t come today. I’ll do the makeup practice tomorrow."
+          ],
+          "why": [
+            "如果 menyatakan syarat. 来不了 berarti tidak bisa datang.",
+            "如果 introduces a condition. 来不了 means you cannot attend."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "petunjuk",
+      "title": [
+        "Mengerjakan proyek",
+        "Working on a project"
+      ],
+      "goal": [
+        "Mengikuti urutan tugas dan mengonfirmasi instruksi",
+        "Follow task order and confirm instructions"
+      ],
+      "drills": [
+        {
+          "scene": [
+            "Kelompokmu membuat poster untuk kelas Mandarin.",
+            "Your group is making a poster for Mandarin class."
+          ],
+          "hanzi": "大家先选主题，再找三张图片。找到图片以后，我们一起写标题。",
+          "pinyin": "Dàjiā xiān xuǎn zhǔtí, zài zhǎo sān zhāng túpiàn. Zhǎodào túpiàn yǐhòu, wǒmen yìqǐ xiě biāotí.",
+          "question": [
+            "Kapan kelompok menulis judul?",
+            "When does the group write the title?"
+          ],
+          "meanings": [
+            [
+              "Sebelum memilih tema",
+              "Before choosing a topic"
+            ],
+            [
+              "Sesudah menemukan gambar",
+              "After finding the pictures"
+            ],
+            [
+              "Bersamaan dengan memilih tema",
+              "While choosing a topic"
+            ]
+          ],
+          "meaningIndex": 1,
+          "replies": [
+            [
+              "我们先写标题，最后选主题。",
+              "Wǒmen xiān xiě biāotí, zuìhòu xuǎn zhǔtí."
+            ],
+            [
+              "我们只找一张图片。",
+              "Wǒmen zhǐ zhǎo yì zhāng túpiàn."
+            ],
+            [
+              "找到三张图片以后，再一起写标题。",
+              "Zhǎodào sān zhāng túpiàn yǐhòu, zài yìqǐ xiě biāotí."
+            ]
+          ],
+          "replyIndex": 2,
+          "replyMeaning": [
+            "Setelah menemukan tiga gambar, baru kita menulis judul bersama.",
+            "After finding three pictures, we’ll write the title together."
+          ],
+          "why": [
+            "以后 menandai tindakan sesudah sesuatu selesai. 张 adalah penggolong untuk gambar.",
+            "以后 marks what happens after an action. 张 is the measure word used for pictures."
+          ]
+        },
+        {
+          "scene": [
+            "Kelompokmu punya poster kertas dan file presentasi.",
+            "Your group has a paper poster and a presentation file."
+          ],
+          "hanzi": "海报明天带到教室，电子版今天晚上八点前发给我。",
+          "pinyin": "Hǎibào míngtiān dài dào jiàoshì, diànzǐbǎn jīntiān wǎnshang bā diǎn qián fā gěi wǒ.",
+          "question": [
+            "Apa yang harus dikirim sebelum pukul delapan malam ini?",
+            "What must be sent before eight tonight?"
+          ],
+          "meanings": [
+            [
+              "Poster kertas",
+              "The paper poster"
+            ],
+            [
+              "Alamat ruang kelas",
+              "The classroom address"
+            ],
+            [
+              "Versi digital",
+              "The digital version"
+            ]
+          ],
+          "meaningIndex": 2,
+          "replies": [
+            [
+              "我今晚八点前发电子版。",
+              "Wǒ jīnwǎn bā diǎn qián fā diànzǐbǎn."
+            ],
+            [
+              "我明晚才发电子版。",
+              "Wǒ míngwǎn cái fā diànzǐbǎn."
+            ],
+            [
+              "我今晚把海报带到教室。",
+              "Wǒ jīnwǎn bǎ hǎibào dài dào jiàoshì."
+            ]
+          ],
+          "replyIndex": 0,
+          "replyMeaning": [
+            "Malam ini aku kirim versi digital sebelum pukul delapan.",
+            "I’ll send the digital version before eight tonight."
+          ],
+          "why": [
+            "八点前 berarti sebelum pukul delapan. Bedakan tindakan 发 (mengirim) dengan 带 (membawa).",
+            "八点前 means before eight. Notice the difference between 发 (send) and 带 (bring)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cuaca",
+      "title": [
+        "Menyesuaikan rencana",
+        "Adjusting plans"
+      ],
+      "goal": [
+        "Memahami syarat dan rencana cadangan",
+        "Understand conditions and backup plans"
+      ],
+      "drills": [
+        {
+          "scene": [
+            "Kalian merencanakan piknik hari Minggu. Prakiraan menyebut hujan.",
+            "You are planning a Sunday picnic. The forecast suggests rain."
+          ],
+          "hanzi": "如果星期天下雨，我们就去博物馆；如果不下雨，就去公园。",
+          "pinyin": "Rúguǒ xīngqītiān xiàyǔ, wǒmen jiù qù bówùguǎn; rúguǒ bú xiàyǔ, jiù qù gōngyuán.",
+          "question": [
+            "Ke mana kalian pergi jika hujan?",
+            "Where will you go if it rains?"
+          ],
+          "meanings": [
+            [
+              "Museum",
+              "Museum"
+            ],
+            [
+              "Taman",
+              "Park"
+            ],
+            [
+              "Perpustakaan",
+              "Library"
+            ]
+          ],
+          "meaningIndex": 0,
+          "replies": [
+            [
+              "一下雨，我们就去公园。",
+              "Yí xiàyǔ, wǒmen jiù qù gōngyuán."
+            ],
+            [
+              "不管下不下雨，都去公园。",
+              "Bùguǎn xià bu xiàyǔ, dōu qù gōngyuán."
+            ],
+            [
+              "好，下雨的话就去博物馆。",
+              "Hǎo, xiàyǔ de huà jiù qù bówùguǎn."
+            ]
+          ],
+          "replyIndex": 2,
+          "replyMeaning": [
+            "Baik. Kalau hujan, kita ke museum.",
+            "All right. If it rains, we’ll go to the museum."
+          ],
+          "why": [
+            "如果……就…… menghubungkan syarat dengan akibatnya. 下雨的话 juga berarti kalau hujan.",
+            "如果…就… links a condition to its outcome. 下雨的话 also means if it rains."
+          ]
+        },
+        {
+          "scene": [
+            "Kamu berniat bermain di luar dan sedang menyiapkan tas.",
+            "You plan to play outside and are packing your bag."
+          ],
+          "hanzi": "下午可能下雨，出门的时候记得带伞。虽然早上很热，晚上会凉一点。",
+          "pinyin": "Xiàwǔ kěnéng xiàyǔ, chūmén de shíhou jìde dài sǎn. Suīrán zǎoshang hěn rè, wǎnshang huì liáng yìdiǎn.",
+          "question": [
+            "Mengapa kamu perlu membawa payung?",
+            "Why should you take an umbrella?"
+          ],
+          "meanings": [
+            [
+              "Malam akan dingin",
+              "It will be cold tonight"
+            ],
+            [
+              "Sore mungkin hujan",
+              "It may rain in the afternoon"
+            ],
+            [
+              "Pagi akan hujan lebat",
+              "It will rain heavily in the morning"
+            ]
+          ],
+          "meaningIndex": 1,
+          "replies": [
+            [
+              "我带把伞，因为下午可能下雨。",
+              "Wǒ dài bǎ sǎn, yīnwèi xiàwǔ kěnéng xiàyǔ."
+            ],
+            [
+              "我晚上才出门，所以早上带伞。",
+              "Wǒ wǎnshang cái chūmén, suǒyǐ zǎoshang dài sǎn."
+            ],
+            [
+              "下午一定不下雨。",
+              "Xiàwǔ yídìng bú xiàyǔ."
+            ]
+          ],
+          "replyIndex": 0,
+          "replyMeaning": [
+            "Aku bawa payung karena sore mungkin hujan.",
+            "I’ll take an umbrella because it might rain in the afternoon."
+          ],
+          "why": [
+            "可能 berarti mungkin. Itu berbeda dari 一定, yang berarti pasti.",
+            "可能 means possibly. 一定 means definitely."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toko",
+      "title": [
+        "Memilih barang yang sesuai",
+        "Choosing the right item"
+      ],
+      "goal": [
+        "Menimbang harga dan kebutuhan dalam satu jawaban",
+        "Weigh price and needs in one reply"
+      ],
+      "drills": [
+        {
+          "scene": [
+            "Kamu perlu tas yang muat banyak buku dan punya 90 yuan.",
+            "You need a bag that holds many books and have 90 yuan."
+          ],
+          "hanzi": "黑色的书包八十块，又大又轻。蓝色的六十块，可是有点小。",
+          "pinyin": "Hēisè de shūbāo bāshí kuài, yòu dà yòu qīng. Lánsè de liùshí kuài, kěshì yǒudiǎn xiǎo.",
+          "question": [
+            "Tas mana yang lebih cocok untuk kebutuhanmu?",
+            "Which bag better meets your needs?"
+          ],
+          "meanings": [
+            [
+              "Biru karena lebih besar",
+              "Blue, because it is larger"
+            ],
+            [
+              "Keduanya melebihi anggaran",
+              "Both are over budget"
+            ],
+            [
+              "Hitam karena besar dan muat dalam anggaran",
+              "Black, because it’s big and within budget"
+            ]
+          ],
+          "meaningIndex": 2,
+          "replies": [
+            [
+              "我要黑色的，因为能装更多书。",
+              "Wǒ yào hēisè de, yīnwèi néng zhuāng gèng duō shū."
+            ],
+            [
+              "我要蓝色的，因为它更大。",
+              "Wǒ yào lánsè de, yīnwèi tā gèng dà."
+            ],
+            [
+              "黑色的超过九十块。",
+              "Hēisè de chāoguò jiǔshí kuài."
+            ]
+          ],
+          "replyIndex": 0,
+          "replyMeaning": [
+            "Saya pilih yang hitam karena bisa memuat lebih banyak buku.",
+            "I’ll choose the black one because it holds more books."
+          ],
+          "why": [
+            "又大又轻 berarti besar sekaligus ringan. 八十块 masih di bawah anggaran 90 yuan.",
+            "又大又轻 means both big and light. Eighty yuan is below your budget of ninety."
+          ]
+        },
+        {
+          "scene": [
+            "Kamu mau sepatu ukuran 38 dan tidak keberatan datang besok.",
+            "You want size 38 shoes and can come back tomorrow."
+          ],
+          "hanzi": "这双鞋太小了。大一号的今天没有，明天上午会到。",
+          "pinyin": "Zhè shuāng xié tài xiǎo le. Dà yí hào de jīntiān méiyǒu, míngtiān shàngwǔ huì dào.",
+          "question": [
+            "Kapan ukuran yang lebih besar tersedia?",
+            "When will the larger size arrive?"
+          ],
+          "meanings": [
+            [
+              "Sore ini",
+              "This afternoon"
+            ],
+            [
+              "Besok pagi",
+              "Tomorrow morning"
+            ],
+            [
+              "Minggu depan",
+              "Next week"
+            ]
+          ],
+          "meaningIndex": 1,
+          "replies": [
+            [
+              "我现在就买这双小的。",
+              "Wǒ xiànzài jiù mǎi zhè shuāng xiǎo de."
+            ],
+            [
+              "我今天晚上来拿大一号的。",
+              "Wǒ jīntiān wǎnshang lái ná dà yí hào de."
+            ],
+            [
+              "那我明天上午再来试。",
+              "Nà wǒ míngtiān shàngwǔ zài lái shì."
+            ]
+          ],
+          "replyIndex": 2,
+          "replyMeaning": [
+            "Kalau begitu, besok pagi saya datang lagi untuk mencoba.",
+            "Then I’ll come back tomorrow morning to try them on."
+          ],
+          "why": [
+            "大一号 berarti satu ukuran lebih besar. 再来试 berarti datang lagi untuk mencoba.",
+            "大一号 means one size larger. 再来试 means come back and try it on."
+          ]
+        }
+      ]
+    }
+  ]
+}

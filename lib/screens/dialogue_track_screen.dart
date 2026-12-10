@@ -155,11 +155,15 @@ class _DialoguePracticeState extends State<_DialoguePractice> {
   int? _selection;
   var _score = 0;
   var _showTranscript = false;
+  late bool _showPinyin = !widget.track.pinyinOnDemand;
+  final List<String> _assembled = [];
   var _saving = false;
   var _saveFailed = false;
   var _finished = false;
 
   DialogueDrill get _drill => widget.unit.drills[_drillIndex];
+  bool get _composing => _step == _Step.reply && _drill.fragments.isNotEmpty;
+  MandarinLine get _modelReply => _drill.replies[_drill.replyIndex];
   int get _correct =>
       _step == _Step.reply ? _drill.replyIndex : _drill.meaningIndex;
   bool get _lastStep =>
@@ -212,6 +216,8 @@ class _DialoguePracticeState extends State<_DialoguePractice> {
           break;
         case _Step.reply:
           _drillIndex++;
+          _assembled.clear();
+          _showPinyin = !widget.track.pinyinOnDemand;
           _step = _Step.listen;
           _showTranscript = false;
           break;
@@ -227,9 +233,20 @@ class _DialoguePracticeState extends State<_DialoguePractice> {
       builder: (context, _, __) {
         final en = localization.isEnglish;
         final labels = en
-            ? ['Listen', 'Understand', 'Reply']
-            : ['Dengar', 'Pahami', 'Balas'];
+            ? [_drill.reading ? 'Read' : 'Listen', 'Understand', 'Reply']
+            : [
+                _drill.reading
+                    ? 'Baca'
+                    : widget.track.pinyinOnDemand
+                        ? 'Simak'
+                        : 'Dengar',
+                'Pahami',
+                'Balas'
+              ];
         final title = widget.unit.title.inLanguage(en);
+        final counterLabel = widget.track.pinyinOnDemand
+            ? (en ? 'Exercise' : 'Latihan')
+            : (en ? 'Dialogue' : 'Dialog');
         return Scaffold(
           appBar: AppBar(
               title: Text(en ? 'Dialogue practice' : 'Latihan dialog'),
@@ -240,7 +257,7 @@ class _DialoguePracticeState extends State<_DialoguePractice> {
               key: ValueKey((_drillIndex, _step, _finished)),
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
               children: [
-                Text(title, style: Theme.of(context).textTheme.headlineSmall),
+                Text(title, style: Theme.of(context).textTheme.titleLarge),
                 const SizedBox(height: 8),
                 if (_finished)
                   _PaperPanel(
@@ -256,9 +273,7 @@ class _DialoguePracticeState extends State<_DialoguePractice> {
                       ]))
                 else ...[
                   Text(
-                      en
-                          ? 'Dialogue ${_drillIndex + 1} of ${widget.unit.drills.length}'
-                          : 'Dialog ${_drillIndex + 1} dari ${widget.unit.drills.length}',
+                      '$counterLabel ${_drillIndex + 1} ${en ? 'of' : 'dari'} ${widget.unit.drills.length}',
                       style: const TextStyle(color: AppColors.mutedInk)),
                   const SizedBox(height: 12),
                   Wrap(spacing: 8, runSpacing: 4, children: [
@@ -288,44 +303,61 @@ class _DialoguePracticeState extends State<_DialoguePractice> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                         Text(_drill.scene.inLanguage(en)),
-                        const SizedBox(height: 12),
-                        OutlinedButton.icon(
-                          onPressed: _play,
-                          icon: const Icon(Icons.volume_up_outlined, size: 20),
-                          label: Text(en ? 'Play dialogue' : 'Putar dialog'),
+                        const SizedBox(height: 8),
+                        _prompt(),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 4,
+                          children: [
+                            OutlinedButton.icon(
+                              onPressed: _play,
+                              icon: const Icon(Icons.volume_up_outlined,
+                                  size: 20),
+                              label: Text(_drill.reading
+                                  ? (en
+                                      ? 'Listen to the text'
+                                      : 'Dengarkan bacaan')
+                                  : (en ? 'Play dialogue' : 'Putar dialog')),
+                            ),
+                            if (!_promptVisible)
+                              TextButton(
+                                onPressed: () =>
+                                    setState(() => _showTranscript = true),
+                                child: Text(en
+                                    ? 'Show transcript'
+                                    : 'Tampilkan transkrip'),
+                              ),
+                            if (widget.track.pinyinOnDemand &&
+                                (_promptVisible || _step == _Step.reply))
+                              TextButton(
+                                onPressed: () =>
+                                    setState(() => _showPinyin = !_showPinyin),
+                                child: Text(_showPinyin
+                                    ? (en
+                                        ? 'Hide pinyin'
+                                        : 'Sembunyikan pinyin')
+                                    : (en
+                                        ? 'Show pinyin'
+                                        : 'Tampilkan pinyin')),
+                              ),
+                          ],
                         ),
-                        if (_showTranscript ||
-                            _step == _Step.reply ||
-                            _selection != null) ...[
-                          const SizedBox(height: 12),
-                          _MandarinText(_drill.prompt, large: true),
-                        ] else
-                          TextButton(
-                            onPressed: () =>
-                                setState(() => _showTranscript = true),
-                            child: Text(
-                                en ? 'Show transcript' : 'Tampilkan transkrip'),
-                          ),
                       ])),
                   if (_step != _Step.listen) ...[
                     const SizedBox(height: 16),
-                    Text(
-                        _step == _Step.understand
-                            ? (en
-                                ? 'What did you hear?'
-                                : 'Apa maksud kalimat tadi?')
-                            : (en
-                                ? 'Choose a reply in Mandarin'
-                                : 'Pilih balasan dalam Mandarin'),
+                    Text(_stepTitle(en),
                         style: Theme.of(context).textTheme.titleMedium),
                     const SizedBox(height: 8),
-                    for (var index = 0;
-                        index <
-                            (_step == _Step.reply
-                                ? _drill.replies.length
-                                : _drill.meanings.length);
-                        index++)
-                      _option(index, en),
+                    if (_composing)
+                      _composition(en)
+                    else
+                      for (var index = 0;
+                          index <
+                              (_step == _Step.reply
+                                  ? _drill.replies.length
+                                  : _drill.meanings.length);
+                          index++)
+                        _option(index, en),
                     if (_selection != null) _feedback(en),
                   ],
                   if (_saveFailed)
@@ -362,6 +394,87 @@ class _DialoguePracticeState extends State<_DialoguePractice> {
     );
   }
 
+  bool get _promptVisible =>
+      _drill.reading ||
+      _showTranscript ||
+      _step == _Step.reply ||
+      _selection != null;
+
+  Widget _prompt() => _promptVisible
+      ? Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: _MandarinText(_drill.prompt,
+              large: true, showPinyin: _showPinyin, passage: _drill.reading),
+        )
+      : const SizedBox.shrink();
+
+  String _stepTitle(bool en) {
+    if (_step == _Step.understand) {
+      return _drill.question?.inLanguage(en) ??
+          (en ? 'What did you hear?' : 'Apa maksud kalimat tadi?');
+    }
+    return _composing
+        ? (en ? 'Build the reply' : 'Susun balasan')
+        : (en ? 'Choose a reply in Mandarin' : 'Pilih balasan dalam Mandarin');
+  }
+
+  Widget _composition(bool en) {
+    final checked = _selection != null;
+    return _PaperPanel(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(_drill.replyMeaning.inLanguage(en)),
+          const SizedBox(height: 8),
+          Semantics(
+            liveRegion: true,
+            child: _assembled.isEmpty
+                ? Text(
+                    en
+                        ? 'Tap the phrases in order'
+                        : 'Ketuk bagian kalimat sesuai urutan',
+                    style: const TextStyle(color: AppColors.mutedInk))
+                : _MandarinText(MandarinLine(_assembled.join(), '')),
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            children: [
+              for (final fragment in _drill.fragments)
+                OutlinedButton(
+                  onPressed: checked || _assembled.contains(fragment)
+                      ? null
+                      : () => setState(() => _assembled.add(fragment)),
+                  child: _MandarinText(MandarinLine(fragment, '')),
+                ),
+            ],
+          ),
+          if (!checked)
+            Wrap(
+              spacing: 8,
+              children: [
+                TextButton(
+                  onPressed: _assembled.isEmpty
+                      ? null
+                      : () => setState(_assembled.removeLast),
+                  child: Text(en ? 'Undo last' : 'Hapus bagian terakhir'),
+                ),
+                OutlinedButton(
+                  onPressed: _assembled.length != _drill.fragments.length
+                      ? null
+                      : () => _answer(_assembled.join() == _modelReply.hanzi
+                          ? _correct
+                          : -1),
+                  child: Text(en ? 'Check reply' : 'Periksa balasan'),
+                ),
+              ],
+            ),
+        ],
+      ),
+    );
+  }
+
   Widget _option(int index, bool en) {
     final selected = _selection == index;
     final correct = _selection != null && index == _correct;
@@ -390,7 +503,7 @@ class _DialoguePracticeState extends State<_DialoguePractice> {
                 RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
           ),
           child: _step == _Step.reply
-              ? _MandarinText(_drill.replies[index])
+              ? _MandarinText(_drill.replies[index], showPinyin: _showPinyin)
               : Text(_drill.meanings[index].inLanguage(en)),
         ),
       ),
@@ -412,6 +525,7 @@ class _DialoguePracticeState extends State<_DialoguePractice> {
                     fontWeight: FontWeight.w600,
                     color: right ? AppColors.secondaryGreen : AppColors.tone1)),
             const SizedBox(height: 8),
+            if (_composing) _MandarinText(_modelReply, showPinyin: _showPinyin),
             Text(_step == _Step.reply
                 ? _drill.replyMeaning.inLanguage(en)
                 : _drill.meanings[_correct].inLanguage(en)),
@@ -430,8 +544,11 @@ class _DialoguePracticeState extends State<_DialoguePractice> {
 class _MandarinText extends StatelessWidget {
   final MandarinLine line;
   final bool large;
+  final bool showPinyin;
+  final bool passage;
 
-  const _MandarinText(this.line, {this.large = false});
+  const _MandarinText(this.line,
+      {this.large = false, this.showPinyin = true, this.passage = false});
 
   @override
   Widget build(BuildContext context) => Column(
@@ -441,12 +558,16 @@ class _MandarinText extends StatelessWidget {
           Text(line.hanzi,
               locale: const Locale('zh', 'CN'),
               style: TextStyle(
-                fontSize: large ? 28 : 18,
+                fontSize: passage
+                    ? 22
+                    : large
+                        ? 28
+                        : 18,
                 height: 1.5,
                 fontWeight: FontWeight.w500,
                 color: large ? AppColors.secondaryGreen : AppColors.pandaBlack,
               )),
-          if (line.pinyin.isNotEmpty)
+          if (showPinyin && line.pinyin.isNotEmpty)
             Text(line.pinyin,
                 style:
                     const TextStyle(fontSize: 14, color: AppColors.mutedInk)),
